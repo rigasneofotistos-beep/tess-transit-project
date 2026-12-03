@@ -22,7 +22,8 @@ useful to others (Zenodo DOI, possibly a Research Note).
 - Never remove data without an independent reason (quality flag, known event). Report outliers, don't drop them.
 - Separate clearly: established / likely / hypothesis.
 - Be strict. Agreement with literature is a check, not proof. Report disagreements, don't tune them away.
-- Seeds fixed, results saved to results/<planet>.json and transit times to CSV.
+- Seeds fixed. Results: one file per sector, results/<planet>_s<sector>[_variant].json
+  (e.g. wasp-19_s36.json, wasp-19_s9_sap.json). Transit times to CSV.
 
 ## Project rules
 - Don't edit 01_first_lightcurve.ipynb or 02_WASP19b_lightcurve.ipynb (reference notebooks).
