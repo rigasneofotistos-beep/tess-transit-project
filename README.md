@@ -10,6 +10,7 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [WASP-4 b](#wasp-4-b--a-period-change-cause-disputed) | `planets/WASP-4b.ipynb` | Period decreasing (−4.8 ± 0.3 ms/yr, ΔBIC 253); cause not decided by timing |
 | [WASP-43 b](#wasp-43-b--the-null-test) | `planets/WASP-43b.ipynb` | No period change (−0.4 ± 0.2 ms/yr), as expected |
 | [HAT-P-12 b](#hat-p-12-b--a-longer-period-32-d) | `planets/HAT-P-12b.ipynb` | No period change (−1.1 ± 3.5 ms/yr) |
+| [TrES-1 b](#tres-1-b) | `planets/TrES-1b.ipynb` | Period likely decreasing (−12.9 ± 1.9 ms/yr, ΔBIC 40), but not robust (ΔBIC 9.5 with errors scaled) |
 
 **Setup:** Python 3.12, `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`.
 
@@ -151,6 +152,31 @@ Only 2–6 complete transits per sector, so the transit shape is less precise; a
 
 ### A pipeline bug found on the way
 On WASP-43 b, Stage 8 first timed 0 transits in Sectors 62, 89 and 100. The ephemeris from one sector, extrapolated over ~1,800 orbits, predicted them ~15 min late, outside the ±14 min timing scan, and those transits were skipped. Stage 8 now refits the ephemeris after each sector and prints how far each sector lies from its prediction; all planets were re-run.
+
+On TrES-1 b the same failure came from the main sector itself: Sector 14 has only 5 transits (P error 6.8 × 10⁻⁵ d), and its ephemeris missed Sector 40 by ~25 min, so every later sector gave 0 transits. The scan half-width is now 5σ of the predicted mid-time (from the ephemeris covariance), never less than the old ±0.01 d; a wide scan first uses a coarse grid and then the usual fine one around the minimum. The scan width per sector is printed.
+
+---
+
+## Group B: further decay candidates
+
+Same pipeline. Limb darkening is now computed for every Group B star the same way: Claret (2017) TESS table (ATLAS, quadratic, least squares, ξ = 2 km/s), interpolated in Teff, log g and [Fe/H] by `ld_claret.py` (grid downloaded once to `data/ld/`). Check: for WASP-18 it gives (0.227, 0.311) vs (0.219, 0.313) quoted by Shporer et al. (2019).
+
+| Planet | P [d] | Shape sector | Shape vs literature | TESS times (span) | dP/dt TESS only [ms/yr] | + published times (span) | dP/dt all [ms/yr] | ΔBIC |
+|---|---|---|---|---|---|---|---|---|
+| TrES-1 b | 3.03 | 14 | all ≤ 1.5σ (Torres et al. 2008) | 54 (5.0 yr) | −10 ± 28 | 95 (21.0 yr) | −12.9 ± 1.9 | 39.7 |
+
+### TrES-1 b
+Published rates disagree: −18.4 ± 3.7 ms/yr (Ivshina & Winn 2022), −16.4 ± 4.9 (Doomed Worlds, 2024), −7.1 ± 1.5 (Hagey et al. 2025, who prefer apsidal precession). The transit shape from Sector 14 agrees with Torres et al. (2008) within 1.5σ. TESS alone (54 transits, 8 sectors) shows no curvature (−10 ± 28 ms/yr). With the 41 published times the period decreases at −12.9 ± 1.9 ms/yr (ΔBIC 39.7), between the published values, but the fit is poor (reduced χ² 4.2):
+
+- errors × √χ²r (2.05): −12.9 ± 4.0 ms/yr, ΔBIC 9.5, below the threshold of 10;
+- without the 4 points > 5σ: −10.8 ± 2.0 ms/yr, ΔBIC 25;
+- published times only: −65 ± 6 ms/yr (reduced χ² 6.5), far from every other value: the pre-TESS times alone are not described by a steady quadratic.
+
+**Likely:** the period of TrES-1 b is decreasing by roughly 10–13 ms/yr. **Not established:** the evidence drops below ΔBIC 10 once the errors are scaled to the scatter, and the published times alone disagree strongly. Timing cannot separate decay from precession here.
+
+| Planet | All times | Errors × √χ²r | Without points > 5σ | Published times only |
+|---|---|---|---|---|
+| TrES-1 b | −12.9 ± 1.9 | −12.9 ± 4.0 (ΔBIC 9.5) | −10.8 ± 2.0 (4 removed) | −65.0 ± 6.1 |
 
 ---
 

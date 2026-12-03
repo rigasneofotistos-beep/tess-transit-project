@@ -101,9 +101,15 @@ def transit_times(t, f, e, T0, P, k, a, b, f0, u1, u2, half, need, cadence_s,
 
     half: data kept either side of each predicted mid-time [d]
     need: data must reach at least this far either side of mid-time [d] (complete transit)
+    scan: search +/- this far around the prediction [d]. Above 0.01 d a coarse pass (step 0.0005 d) finds the
+          minimum first, then the usual fine +/-0.01 d scan runs around it.
     Returns array of (epoch, t_mid, error) with error from delta-chi2 = 1, inflated if chi2_r > 1.
     """
-    shifts = np.arange(-scan, scan, step)
+    def chi2(ts, fs, es, tc, shifts):
+        return np.array([np.sum(((fs - f0 * transit_model(ts - tc - d, k, a, b, P, u1, u2)) / es) ** 2)
+                         for d in shifts])
+
+    fine = np.arange(-0.01, 0.01, step)
     out = []
     for ep in range(int(np.floor((t.min() - T0) / P)), int(np.ceil((t.max() - T0) / P)) + 1):
         tc = T0 + ep * P
@@ -111,8 +117,12 @@ def transit_times(t, f, e, T0, P, k, a, b, f0, u1, u2, half, need, cadence_s,
         ts, fs, es = t[s], f[s], e[s]
         if len(ts) < 0.7 * (2 * half * 1440 / (cadence_s / 60)) or ts.min() > tc - need or ts.max() < tc + need:
             continue                                           # incomplete transit
-        chi = np.array([np.sum(((fs - f0 * transit_model(ts - tc - d, k, a, b, P, u1, u2)) / es) ** 2)
-                        for d in shifts])
+        if scan > 0.01:
+            coarse = np.arange(-scan, scan, 0.0005)
+            shifts = coarse[np.argmin(chi2(ts, fs, es, tc, coarse))] + fine
+        else:
+            shifts = np.arange(-scan, scan, step)
+        chi = chi2(ts, fs, es, tc, shifts)
         j = np.argmin(chi)
         if j < 3 or j > len(shifts) - 4:
             continue                                           # minimum at the edge: unreliable
@@ -432,6 +442,7 @@ class Run:
         coef, cov = np.polyfit(E, T, 1, w=1 / Te, cov="unscaled")
         self.P_new, self.T0_new = coef
         self.P_err, self.T0_err = np.sqrt(np.diag(cov))
+        self.eph_cov = cov                                  # (P, T0) covariance, used for the Stage 8 scan width
         oc = T - (self.T0_new + self.P_new * E)
         self.n_timed = len(E)
         print(f"P  = {self.P_new:.6f} +/- {self.P_err:.6f} d   (literature {c.lit_P[0]} +/- {c.lit_P[1]})")
@@ -556,7 +567,10 @@ class Run:
         # on all TESS times so far after each one. A one-sector period extrapolated over years can drift by
         # more than the +/-0.01 d timing scan (found on WASP-43 b: Sector 9 alone predicted Sector 62 ~15 min
         # late, so no transit was timed). Epoch 0 stays at T0_new, so the epoch numbering does not change.
+        # The scan half-width is 5 sigma of the predicted mid-time (from the ephemeris covariance), at least
+        # 0.01 d: on TrES-1 b, Sector 14 alone (P error 6.8e-5 d) predicted Sector 40 ~35 min off.
         T0r, Pr = self.T0_new, self.P_new
+        cov = self.eph_cov                                  # order (P, T0), as np.polyfit
         for s in sorted(sectors, key=lambda x: (abs(x - c.sector), x)):
             try:
                 l = self._download(s)
@@ -565,16 +579,19 @@ class Run:
             l = self._flatten(l.remove_nans().normalize(), T0r, Pr, self.mask)
             ts, fs, es = arr(l.time), arr(l.flux), arr(l.flux_err)
             g = np.isfinite(fs) & np.isfinite(es) & (es > 0)
+            Em = np.round((np.median(ts[g]) - T0r) / Pr)
+            sig = np.sqrt(Em ** 2 * cov[0, 0] + 2 * Em * cov[0, 1] + cov[1, 1])
+            scan = max(0.01, 5 * sig)
             r = transit_times(ts[g], fs[g], es[g], T0r, Pr, k, a, b, f0, c.u1, c.u2,
-                              self.timing_half, self.timing_need, c.exptime)
-            msg = f"Sector {s}: {len(r)} transits"
+                              self.timing_half, self.timing_need, c.exptime, scan=scan)
+            msg = f"Sector {s}: {len(r)} transits | prediction 1 sigma {sig * 1440:.1f} min, scan +/-{scan * 1440:.0f} min"
             if len(r):
                 all_tt.append(r); all_sec += [s] * len(r)
                 off = (r[:, 1] - (T0r + r[:, 0] * Pr)) * 1440
                 msg += f" | median offset from predicted {np.median(off):+.1f} min"
                 TTs = np.vstack(all_tt)
                 if len(np.unique(TTs[:, 0])) >= 2:
-                    Pr, T0r = np.polyfit(TTs[:, 0], TTs[:, 1], 1, w=1 / TTs[:, 2])
+                    (Pr, T0r), cov = np.polyfit(TTs[:, 0], TTs[:, 1], 1, w=1 / TTs[:, 2], cov="unscaled")
             print(msg)
         TT = np.vstack(all_tt); sec = np.array(all_sec)
         o = np.argsort(TT[:, 0]); TT, sec = TT[o], sec[o]                 # back to time order

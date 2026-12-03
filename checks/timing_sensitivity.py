@@ -15,7 +15,8 @@ import tess_pipeline as tp
 
 ROOT = Path(__file__).resolve().parents[1]
 LIT = "data/literature/ivshina_winn2022_table4.csv"
-PLANETS = {"wasp-19": "WASP-019", "wasp-4": "WASP-004", "wasp-12": "WASP-012", "wasp-43": "WASP-043", "hat-p-12": "HAT-P-12"}
+PLANETS = {"wasp-19": "WASP-019", "wasp-4": "WASP-004", "wasp-12": "WASP-012", "wasp-43": "WASP-043", "hat-p-12": "HAT-P-12",
+           "tres-1": "TrES-1"}
 
 
 def fit(E, T, Te):
@@ -23,7 +24,10 @@ def fit(E, T, Te):
         return tp.fit_period_change(E, T, Te, "")
 
 
+only = sys.argv[1:]                 # optional: planet slugs to run, e.g. tres-1
 for slug, system in PLANETS.items():
+    if only and slug not in only:
+        continue
     tt = np.loadtxt(ROOT / f"results/{slug}_transit_times.csv", delimiter=",", skiprows=1)
     E, T, Te = tt[:, 0], tt[:, 1], tt[:, 2]
     with contextlib.redirect_stdout(io.StringIO()):
