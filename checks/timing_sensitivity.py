@@ -1,0 +1,47 @@
+r"""Run: .venv\Scripts\python.exe checks\timing_sensitivity.py
+
+How robust is a period change found with literature + TESS times? A sensitivity test only: the published
+result keeps every point. Variants:
+  1. as published (all points, quoted errors)
+  2. errors of every point inflated by sqrt(reduced chi2) of the quadratic fit (dP/dt error and dBIC rescaled)
+  3. without points > 5 sigma from the quadratic (only to see whether a few points drive the result)
+  4. literature times only (no TESS)
+"""
+import sys, io, contextlib
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import tess_pipeline as tp
+
+ROOT = Path(__file__).resolve().parents[1]
+LIT = "data/literature/ivshina_winn2022_table4.csv"
+PLANETS = {"wasp-19": "WASP-019", "wasp-4": "WASP-004", "wasp-12": "WASP-012", "wasp-43": "WASP-043", "hat-p-12": "HAT-P-12"}
+
+
+def fit(E, T, Te):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return tp.fit_period_change(E, T, Te, "")
+
+
+for slug, system in PLANETS.items():
+    tt = np.loadtxt(ROOT / f"results/{slug}_transit_times.csv", delimiter=",", skiprows=1)
+    E, T, Te = tt[:, 0], tt[:, 1], tt[:, 2]
+    with contextlib.redirect_stdout(io.StringIO()):
+        Tl, Tel, _ = tp.load_literature_times(LIT, system)
+    P, T0 = fit(E, T, Te)["c_lin"]
+    El = np.round((Tl - T0) / P)
+    Ea, Ta, Tea = np.concatenate([El, E]), np.concatenate([Tl, T]), np.concatenate([Tel, Te])
+    f1 = fit(Ea, Ta, Tea)
+    s = np.sqrt(f1["chi2r_quad"])
+    z = (Ta - np.polyval(f1["c_quad"], Ea)) / Tea
+    keep = np.abs(z) <= 5
+    f3 = fit(Ea[keep], Ta[keep], Tea[keep])
+    f4 = fit(El, Tl, Tel)
+    d, e = f1["dPdt_ms_yr"]
+    print(f"\n{slug}: {len(Ea)} times ({len(El)} literature)")
+    print(f"  1 as published          dP/dt = {d:6.1f} +/- {e:4.1f} ms/yr | dBIC {f1['dBIC']:7.1f} | chi2r {f1['chi2r_quad']:.2f}")
+    print(f"  2 errors x {s:.2f}         dP/dt = {d:6.1f} +/- {e * s:4.1f} ms/yr | dBIC {f1['dBIC'] / s**2:7.1f}")
+    d3, e3 = f3["dPdt_ms_yr"]
+    print(f"  3 without {np.sum(~keep):2d} pts > 5sig dP/dt = {d3:6.1f} +/- {e3:4.1f} ms/yr | dBIC {f3['dBIC']:7.1f} | chi2r {f3['chi2r_quad']:.2f}")
+    d4, e4 = f4["dPdt_ms_yr"]
+    print(f"  4 literature only       dP/dt = {d4:6.1f} +/- {e4:4.1f} ms/yr | dBIC {f4['dBIC']:7.1f} | chi2r {f4['chi2r_quad']:.2f}")

@@ -5,7 +5,11 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | Planet | Notebook | Main result |
 |---|---|---|
 | [WASP-18 b](#wasp-18-b) | `01_first_lightcurve.ipynb` | Rp/Rs, a/Rs, b within 0.5σ of Deline et al. (2025) |
-| [WASP-19 b](#wasp-19-b) | `03_WASP19b_pipeline.ipynb` | 198 transit times 2019–2026: no orbital decay (dP/dt = 0.4 ± 2.9 ms/yr) |
+| [WASP-19 b](#wasp-19-b) | `03_WASP19b_pipeline.ipynb`, `planets/WASP-19b.ipynb` | TESS alone (205 times): no decay (−2.4 ± 2.8 ms/yr); with published times a period change that is not robust |
+| [WASP-12 b](#wasp-12-b--validation) | `planets/WASP-12b.ipynb` | Known decay recovered: −31.2 ± 0.8 ms/yr (literature −29.8 ± 0.9) |
+| [WASP-4 b](#wasp-4-b--a-period-change-cause-disputed) | `planets/WASP-4b.ipynb` | Period decreasing (−4.8 ± 0.3 ms/yr, ΔBIC 253); cause not decided by timing |
+| [WASP-43 b](#wasp-43-b--the-null-test) | `planets/WASP-43b.ipynb` | No period change (−0.4 ± 0.2 ms/yr), as expected |
+| [HAT-P-12 b](#hat-p-12-b--a-longer-period-32-d) | `planets/HAT-P-12b.ipynb` | No period change (−1.1 ± 3.5 ms/yr) |
 
 **Setup:** Python 3.12, `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`.
 
@@ -73,7 +77,18 @@ The pipeline in `03_WASP19b_pipeline.ipynb` is written so that only a Config cel
 | Impact parameter b | 0.653 ± 0.016 | 0.638 ± 0.017 | 0.7σ |
 | Inclination i [°] | 79.37 ± 0.43 | 79.80 ± 0.44 | 0.7σ |
 
-**No orbital decay in TESS alone.** 198 transits over 6.9 years give P = 0.78883895 ± 0.00000003 d, with timing scatter matching the error bars (reduced χ² = 1.06). The fitted period change is dP/dt = 0.4 ± 2.9 ms/yr, consistent with zero, and a changing period is not preferred (ΔBIC = −5.3). Decay faster than about 6 ms/yr (2σ) is excluded; for comparison, WASP-12 b's orbit shrinks by about 29 ms/yr.
+**No orbital decay in TESS alone.** 205 transits over 6.9 years give P = 0.78883892 ± 0.00000003 d, with timing scatter close to the error bars (reduced χ² = 1.11). The fitted period change is dP/dt = −2.4 ± 2.8 ms/yr, consistent with zero, and a changing period is not preferred (ΔBIC = −4.6). Decay faster than about 8 ms/yr (2σ) is excluded; for comparison, WASP-12 b's orbit shrinks by about 30 ms/yr. (Run with `planets/WASP-19b.ipynb`. Notebook 03 gave 198 transits and 0.4 ± 2.9 ms/yr: it missed 7 transits in Sector 62, because of the ephemeris bug described under Group A.)
+
+**With published times (2008–2018) a period change appears, but it is not a clean decay signal.** Adding 87 published times (Ivshina & Winn 2022) gives dP/dt = −3.8 ± 0.3 ms/yr, ΔBIC = 170, but the quadratic fits poorly (reduced χ² = 2.48), and `checks/timing_sensitivity.py` shows:
+- the published times alone show no curvature (−0.6 ± 1.3 ms/yr), and neither does TESS alone (−2.4 ± 2.8);
+- the signal comes from joining the two eras;
+- with errors inflated by √χ² it stays (ΔBIC 69); without the 4 points > 5σ it drops to −2.8 ± 0.4.
+
+Grading:
+
+- **Established:** a constant period does not fit all times within their quoted errors.
+- **Likely:** this is not steady orbital decay, since neither era shows curvature on its own.
+- **Hypothesis:** a timing offset between the ground-based and TESS times, or underestimated published errors, or a non-quadratic variation. I have not yet compared this with a published dP/dt for WASP-19 b.
 
 ![O − C 2019–2026](figures/wasp-19/s8_multisector_oc.png)
 
@@ -95,8 +110,47 @@ The default remains the SPOC PDCSAP flux: the method choice moves Rp/Rs by only 
 
 ### Limitations and next steps
 - Limb darkening is fixed (Claret 2018) and there is no correlated-noise model, so uncertainties are probably somewhat underestimated.
-- The decay limit uses TESS only; adding published ground-based times from 2010 onwards would tighten it considerably.
-- Next: turn the pipeline into a reusable module and validate the decay test on WASP-12 b, whose orbital decay is well established.
+- Done since: the pipeline is now the module `tess_pipeline.py`, and the decay test was validated on WASP-12 b (below).
+
+---
+
+## Group A: decay candidates run through the module
+
+From here on every planet runs through `tess_pipeline.py`; a notebook in `planets/` only sets the Config (target, sector, limb darkening, literature values, published transit times). Stage 8 times every complete transit in all 2-min TESS sectors and, separately, adds published pre-TESS transit times from the Ivshina & Winn (2022) database (their own TESS times are dropped so nothing is counted twice). A changing period is claimed only if ΔBIC > 10.
+
+| Planet | P [d] | Shape sector | Shape vs literature | TESS times (span) | dP/dt TESS only [ms/yr] | + published times (span) | dP/dt all [ms/yr] | ΔBIC |
+|---|---|---|---|---|---|---|---|---|
+| WASP-12 b | 1.09 | 20 | all ≤ 0.4σ (Wong et al. 2022) | 119 (3.9 yr) | −24.0 ± 13.1 | 226 (15.8 yr) | **−31.2 ± 0.8** | **1433** |
+| WASP-4 b | 1.34 | 2 | all ≤ 0.7σ (Turner et al. 2022) | 120 (8.0 yr) | −0.3 ± 3.9 | 183 (18.9 yr) | −4.8 ± 0.3 | 253 |
+| WASP-43 b | 0.81 | 9 | a/Rs, b, i 2.8–2.9σ (Davoudi et al. 2021) | 136 (7.0 yr) | −0.8 ± 1.6 | 253 (15.2 yr) | −0.4 ± 0.2 | −2.3 |
+| HAT-P-12 b | 3.21 | 23 | all ≤ 1.3σ (Hartman et al. 2009) | 22 (4.1 yr) | +43 ± 81 | 69 (13.9 yr) | −1.1 ± 3.5 | −4.1 |
+
+**Robustness** (`checks/timing_sensitivity.py`; the results above keep every point):
+
+| Planet | All times | Errors × √χ²r | Without points > 5σ | Published times only |
+|---|---|---|---|---|
+| WASP-12 b | −31.2 ± 0.8 | −31.2 ± 0.9 (ΔBIC 1205) | −31.2 ± 0.8 (none) | −31.4 ± 2.6 |
+| WASP-19 b | −3.8 ± 0.3 | −3.8 ± 0.4 (ΔBIC 69) | −2.8 ± 0.4 (4 removed) | −0.6 ± 1.3 |
+| WASP-4 b | −4.8 ± 0.3 | −4.8 ± 0.4 (ΔBIC 139) | −4.8 ± 0.3 (none) | −8.2 ± 1.0 |
+| WASP-43 b | −0.4 ± 0.2 | −0.4 ± 0.5 (ΔBIC −0.6) | −0.8 ± 0.2 (10 removed) | +3.1 ± 0.8 |
+| HAT-P-12 b | −1.1 ± 3.5 | −1.1 ± 7.3 (ΔBIC −1.0) | +1.2 ± 3.7 (4 removed) | −7.7 ± 11.3 |
+
+Only WASP-12 b gives the same answer in every variant. That is what a real, steady decay should look like.
+
+### WASP-12 b — validation
+The one hot Jupiter with well-established orbital decay (Wong et al. 2022: −29.81 ± 0.94 ms/yr). TESS alone (3.9 yr) gives a consistent but non-significant value; with the published times since 2008 the pipeline finds −31.2 ± 0.8 ms/yr (1.1σ from Wong et al.). The decay test is validated. On this planet a wide fit window (±2.5 × T14) left a 6.6σ curvature in the residuals, probably from the planet's phase curve; the default window is now ±1.5 × T14 (`checks/wasp12_window_test.py`).
+
+### WASP-4 b — a period change, cause disputed
+The combined data show a decreasing period (ΔBIC = 253), but a quadratic ephemeris does not fit well (reduced χ² = 1.82, with no single outlier), and TESS alone over 8 years shows no curvature (−0.3 ± 3.9 ms/yr, 1.8σ from Turner et al.'s −7.33 ± 0.71). Published work is split between orbital decay (Turner et al. 2022; Baştürk et al. 2025) and a light-travel-time effect from a distant companion seen in radial velocities (Winn & Stefánsson 2025). Transit times alone cannot separate these; I report the period change, not its cause.
+
+### WASP-43 b — the null test
+An early claim of orbital decay was later ruled out (Garai et al. 2021: −0.6 ± 1.2 ms/yr). The pipeline agrees: no significant period change with TESS alone or with the published times. The transit shape (Sector 9) differs from Davoudi et al. (2021) by 2.9σ in a/Rs and i, but agrees with Garai et al. (2021: a/Rs = 4.733, i = 81.68°); the two published analyses disagree with each other at that level. Ten published times lie more than 5σ from the ephemeris (reported in the notebook, kept), and the combined fit has reduced χ² ≈ 4: several published timing errors (1–2 s) are probably too small.
+
+### HAT-P-12 b — a longer period (3.2 d)
+Only 2–6 complete transits per sector, so the transit shape is less precise; all parameters agree with Hartman et al. (2009) within 1.3σ. The default BLS search range (0.5–3 d) had to be widened. No period change is detected. Parthasarathy et al. (2025) also consider decay unlikely for this planet.
+
+### A pipeline bug found on the way
+On WASP-43 b, Stage 8 first timed 0 transits in Sectors 62, 89 and 100. The ephemeris from one sector, extrapolated over ~1,800 orbits, predicted them ~15 min late, outside the ±14 min timing scan, and those transits were skipped. Stage 8 now refits the ephemeris after each sector and prints how far each sector lies from its prediction; all planets were re-run.
 
 ---
 

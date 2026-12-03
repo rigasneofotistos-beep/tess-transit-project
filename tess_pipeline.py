@@ -552,20 +552,32 @@ class Run:
             sectors = list(c.timing_sectors)
         print(f"{c.exptime}-s sectors:", sectors)
         all_tt, all_sec = [], []
-        for s in sectors:
+        # Running ephemeris: start from the main sector, then take the other sectors nearest-first, refitting
+        # on all TESS times so far after each one. A one-sector period extrapolated over years can drift by
+        # more than the +/-0.01 d timing scan (found on WASP-43 b: Sector 9 alone predicted Sector 62 ~15 min
+        # late, so no transit was timed). Epoch 0 stays at T0_new, so the epoch numbering does not change.
+        T0r, Pr = self.T0_new, self.P_new
+        for s in sorted(sectors, key=lambda x: (abs(x - c.sector), x)):
             try:
                 l = self._download(s)
             except Exception as err:
                 print(f"Sector {s}: download failed ({err})"); continue
-            l = self._flatten(l.remove_nans().normalize(), self.T0_new, self.P_new, self.mask)
+            l = self._flatten(l.remove_nans().normalize(), T0r, Pr, self.mask)
             ts, fs, es = arr(l.time), arr(l.flux), arr(l.flux_err)
             g = np.isfinite(fs) & np.isfinite(es) & (es > 0)
-            r = transit_times(ts[g], fs[g], es[g], self.T0_new, self.P_new, k, a, b, f0, c.u1, c.u2,
+            r = transit_times(ts[g], fs[g], es[g], T0r, Pr, k, a, b, f0, c.u1, c.u2,
                               self.timing_half, self.timing_need, c.exptime)
-            print(f"Sector {s}: {len(r)} transits")
+            msg = f"Sector {s}: {len(r)} transits"
             if len(r):
                 all_tt.append(r); all_sec += [s] * len(r)
+                off = (r[:, 1] - (T0r + r[:, 0] * Pr)) * 1440
+                msg += f" | median offset from predicted {np.median(off):+.1f} min"
+                TTs = np.vstack(all_tt)
+                if len(np.unique(TTs[:, 0])) >= 2:
+                    Pr, T0r = np.polyfit(TTs[:, 0], TTs[:, 1], 1, w=1 / TTs[:, 2])
+            print(msg)
         TT = np.vstack(all_tt); sec = np.array(all_sec)
+        o = np.argsort(TT[:, 0]); TT, sec = TT[o], sec[o]                 # back to time order
         E, Tm, Te = TT[:, 0], TT[:, 1], TT[:, 2]
         fits = {"tess": fit_period_change(E, Tm, Te, "TESS only")}
 
@@ -573,13 +585,20 @@ class Run:
         Ea = E; Ta = Tm; Tea = Te; seca = sec
         if c.literature_times:
             Tl, Tel, refl = load_literature_times(c.literature_times, c.literature_system)
-            El = np.round((Tl - self.T0_new) / self.P_new)
-            ph_off = (Tl - self.T0_new) / self.P_new - El
-            print(f"Literature epochs {int(El.min())} to {int(El.max())} | max offset from linear ephemeris "
-                  f"{np.abs(ph_off).max() * self.P_new * 1440:.1f} min (must be << P/2 = {self.P_new / 2 * 1440:.0f} min)")
+            Pt, T0t = fits["tess"]["c_lin"]                 # all-TESS linear ephemeris, same epoch zero
+            El = np.round((Tl - T0t) / Pt)
+            ph_off = (Tl - T0t) / Pt - El
+            print(f"Literature epochs {int(El.min())} to {int(El.max())} | max offset from TESS linear ephemeris "
+                  f"{np.abs(ph_off).max() * Pt * 1440:.1f} min (must be << P/2 = {Pt / 2 * 1440:.0f} min)")
             Ea = np.concatenate([El, E]); Ta = np.concatenate([Tl, Tm]); Tea = np.concatenate([Tel, Te])
             seca = np.concatenate([np.zeros(len(El), int), sec])        # sector 0 = literature
             fits["all"] = fit_period_change(Ea, Ta, Tea, "literature + TESS")
+            # Report (do not drop) literature times far from the quadratic ephemeris
+            zl = (Tl - np.polyval(fits["all"]["c_quad"], El)) / Tel
+            far = np.abs(zl) > 5
+            print(f"Literature times > 5 sigma from the quadratic ephemeris: {far.sum()} of {len(zl)} (kept)")
+            for j in np.where(far)[0]:
+                print(f"  epoch {int(El[j])}: {zl[j]:+.1f} sigma, error {Tel[j] * 86400:.0f} s, {refl[j]}")
 
         self.timing = {"sectors": sectors, **{k_: {kk: vv for kk, vv in v.items() if not kk.startswith("c_")}
                                                for k_, v in fits.items()}}
