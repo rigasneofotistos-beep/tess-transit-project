@@ -1,0 +1,31 @@
+# TESS transit project — standing instructions
+
+## Goal
+Build a public portfolio of TESS exoplanet analyses that shows space-sector people what I can do.
+Aim: volume with speed. At least 18 planets (WASP-18 b, WASP-19 b + the 16 orbital-decay hot Jupiters
+in my plan). The series should end as a homogeneous catalogue of TESS transit times (2019–2026) that is
+useful to others (Zenodo DOI, possibly a Research Note).
+
+## How we work
+- You write and run the code. I run, read and question it. I don't need to write code from memory.
+- I aim for high-level understanding: what each stage does, why, which decision matters, how to check it,
+  and which Python tool is used. I must be able to defend every stage to a scientist.
+- After each planet, give me a short summary: results, deviations from literature, and 3 questions
+  a scientist would ask me, with short answers.
+- Only insist on code details in these areas: phase/modulo formula, boolean selection and array sync,
+  transit_model parameters, curve_fit sigma/absolute_sigma, reduced chi2, log_prob (priors/likelihood),
+  Jupyter kernel state.
+- Explanations to me in Greek; code, comments, plot labels, README in English.
+
+## Scientific rules
+- Never copy choices from one planet to another without checking (window, mask, limb darkening, exclusions).
+- Never remove data without an independent reason (quality flag, known event). Report outliers, don't drop them.
+- Separate clearly: established / likely / hypothesis.
+- Be strict. Agreement with literature is a check, not proof. Report disagreements, don't tune them away.
+- Seeds fixed, results saved to results/<planet>.json and transit times to CSV.
+
+## Project rules
+- Don't edit 01_first_lightcurve.ipynb or 02_WASP19b_lightcurve.ipynb (reference notebooks).
+- Python: .venv\Scripts\python.exe (Python 3.12.10). Project is in OneDrive (venv inside, accepted).
+- Commit after every finished step, with a clear message.
+- Teaching doc (cards per stage): https://claude.ai/artifact/4gbDdT539j82MbY9akN9ej
