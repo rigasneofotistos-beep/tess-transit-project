@@ -123,6 +123,49 @@ def transit_times(t, f, e, T0, P, k, a, b, f0, u1, u2, half, need, cadence_s,
     return np.array(out).reshape(-1, 3)
 
 
+def load_literature_times(path, system):
+    """Published mid-transit times from an Ivshina & Winn (2022) table4-style CSV.
+
+    Keeps BJD_TDB rows only and drops rows marked "This work" (their own TESS times: we measure TESS ourselves).
+    Returns (t_mid in BTJD = BJD_TDB - 2457000, error [d], reference) arrays.
+    """
+    import pandas as pd
+    df = pd.read_csv(ROOT / path)
+    s = df[df["System"] == system]
+    if s.empty:
+        raise ValueError(f"No rows for system {system!r} in {path}")
+    ref = s["Reference"].astype(str).str.strip()
+    own_tess = ref == "This work"
+    tdb = s["Time System"] == "BJD_TDB"
+    print(f"Literature times for {system}: {len(s)} rows | dropped {own_tess.sum()} 'This work' (TESS) | "
+          f"dropped {np.sum(~tdb & ~own_tess)} not in BJD_TDB")
+    s = s[~own_tess & tdb]
+    return (s["T_mid"].to_numpy(float) - 2457000.0, s["Uncertainty (days)"].to_numpy(float),
+            s["Reference"].astype(str).to_numpy())
+
+
+def fit_period_change(E, T, Te, label):
+    """Weighted linear and quadratic ephemerides; dP/dt in ms/yr; BIC comparison."""
+    n = len(E)
+    c1, cv1 = np.polyfit(E, T, 1, w=1 / Te, cov="unscaled")
+    c2, cv2 = np.polyfit(E, T, 2, w=1 / Te, cov="unscaled")
+    chi_lin = np.sum(((T - np.polyval(c1, E)) / Te) ** 2)
+    chi_quad = np.sum(((T - np.polyval(c2, E)) / Te) ** 2)
+    dBIC = (chi_lin + 2 * np.log(n)) - (chi_quad + 3 * np.log(n))
+    dPdE, dPdE_err = 2 * c2[0], 2 * np.sqrt(cv2[0, 0])
+    k = 365.25 * 86400 * 1000 / c1[0]            # d/epoch -> ms/yr
+    ms, ms_err = dPdE * k, abs(dPdE_err * k)
+    print(f"[{label}] {n} transits over {(T.max() - T.min()) / 365.25:.1f} yr")
+    print(f"  Linear:    P = {c1[0]:.8f} +/- {np.sqrt(cv1[0, 0]):.8f} d | reduced chi2 = {chi_lin / (n - 2):.2f}")
+    print(f"  Quadratic: dP/dE = {dPdE:.2e} +/- {dPdE_err:.2e} d/epoch -> dP/dt = {ms:.1f} +/- {ms_err:.1f} ms/yr"
+          f" ({abs(ms) / ms_err:.1f} sigma from zero) | reduced chi2 = {chi_quad / (n - 3):.2f}")
+    print(f"  Delta BIC (linear - quadratic) = {dBIC:.1f}   (> 10 would be strong evidence for a changing period)")
+    return {"n": int(n), "baseline_yr": float((T.max() - T.min()) / 365.25),
+            "P_lin_d": [float(c1[0]), float(np.sqrt(cv1[0, 0]))], "dPdt_ms_yr": [float(ms), float(ms_err)],
+            "dBIC": float(dBIC), "chi2r_lin": float(chi_lin / (n - 2)), "chi2r_quad": float(chi_quad / (n - 3)),
+            "c_lin": c1, "c_quad": c2}
+
+
 # --------------------------------------------------------------------------- config
 @dataclass
 class Config:
@@ -149,6 +192,8 @@ class Config:
     timing_half: float | None = None   # default: T14/2 + T14
     timing_need: float | None = None   # default: T14/2 + 0.025 d (ingress/egress plus a little baseline)
     timing_sectors: list | None = None  # None = all SPOC sectors at this cadence
+    literature_times: str | None = None  # CSV in Ivshina & Winn (2022) table4 format, path relative to project root
+    literature_system: str | None = None  # name in that file, e.g. "WASP-012"
 
     # ---- fit limits (flat priors) ----
     bounds_k: tuple = (0.01, 0.30)
@@ -208,9 +253,15 @@ class Run:
     def _download(self, sector):
         import lightkurve as lk
         c = self.cfg
-        lc = lk.search_lightcurve(c.target, mission="TESS", author="SPOC",
-                                  sector=sector, exptime=c.exptime).download(flux_column=c.flux_column)
-        return lc
+        for attempt in range(3):                                  # MAST connections sometimes drop
+            try:
+                return lk.search_lightcurve(c.target, mission="TESS", author="SPOC",
+                                            sector=sector, exptime=c.exptime).download(flux_column=c.flux_column)
+            except Exception as err:
+                if attempt == 2:
+                    raise
+                print(f"Sector {sector}: download attempt {attempt + 1} failed ({err}); retrying")
+                time.sleep(5)
 
     def _flatten(self, lc, T0, P, width):
         if width is None:
@@ -514,38 +565,58 @@ class Run:
                 all_tt.append(r); all_sec += [s] * len(r)
         TT = np.vstack(all_tt); sec = np.array(all_sec)
         E, Tm, Te = TT[:, 0], TT[:, 1], TT[:, 2]
-        n = len(E)
-        print(f"Total transits: {n} over {(Tm.max() - Tm.min()) / 365.25:.1f} years")
-        c1, cv1 = np.polyfit(E, Tm, 1, w=1 / Te, cov="unscaled")
-        c2, cv2 = np.polyfit(E, Tm, 2, w=1 / Te, cov="unscaled")
-        chi_lin = np.sum(((Tm - np.polyval(c1, E)) / Te) ** 2)
-        chi_quad = np.sum(((Tm - np.polyval(c2, E)) / Te) ** 2)
-        dBIC = (chi_lin + 2 * np.log(n)) - (chi_quad + 3 * np.log(n))
-        dPdE = 2 * c2[0]; dPdE_err = 2 * np.sqrt(cv2[0, 0])
-        ms_yr = dPdE / c1[0] * 365.25 * 86400 * 1000
-        ms_yr_err = abs(dPdE_err / c1[0] * 365.25 * 86400 * 1000)
-        print(f"Linear:    P = {c1[0]:.8f} +/- {np.sqrt(cv1[0, 0]):.8f} d | reduced chi2 = {chi_lin / (n - 2):.2f}")
-        print(f"Quadratic: dP/dE = {dPdE:.2e} +/- {dPdE_err:.2e} d/epoch -> dP/dt = {ms_yr:.1f} +/- {ms_yr_err:.1f} ms/yr"
-              f" ({abs(ms_yr) / ms_yr_err:.1f} sigma from zero) | reduced chi2 = {chi_quad / (n - 3):.2f}")
-        print(f"Delta BIC (linear - quadratic) = {dBIC:.1f}   (> 10 would be strong evidence for a changing period)")
-        self.timing = {"n": n, "sectors": sectors, "dPdt_ms_yr": [ms_yr, ms_yr_err], "dBIC": dBIC,
-                       "P_lin": [c1[0], np.sqrt(cv1[0, 0])]}
+        fits = {"tess": fit_period_change(E, Tm, Te, "TESS only")}
+
+        # Optional: published (pre-TESS) times, on the same epoch numbering
+        Ea = E; Ta = Tm; Tea = Te; seca = sec
+        if c.literature_times:
+            Tl, Tel, refl = load_literature_times(c.literature_times, c.literature_system)
+            El = np.round((Tl - self.T0_new) / self.P_new)
+            ph_off = (Tl - self.T0_new) / self.P_new - El
+            print(f"Literature epochs {int(El.min())} to {int(El.max())} | max offset from linear ephemeris "
+                  f"{np.abs(ph_off).max() * self.P_new * 1440:.1f} min (must be << P/2 = {self.P_new / 2 * 1440:.0f} min)")
+            Ea = np.concatenate([El, E]); Ta = np.concatenate([Tl, Tm]); Tea = np.concatenate([Tel, Te])
+            seca = np.concatenate([np.zeros(len(El), int), sec])        # sector 0 = literature
+            fits["all"] = fit_period_change(Ea, Ta, Tea, "literature + TESS")
+
+        self.timing = {"sectors": sectors, **{k_: {kk: vv for kk, vv in v.items() if not kk.startswith("c_")}
+                                               for k_, v in fits.items()}}
         if plot:
-            plt.figure(figsize=(10, 4))
-            oc = (Tm - np.polyval(c1, E)) * 1440
-            for s in np.unique(sec):
-                q = sec == s
-                plt.errorbar(E[q], oc[q], Te[q] * 1440, fmt="o", ms=3, label=f"S{s}")
-            Eg = np.linspace(E.min(), E.max(), 300)
-            plt.plot(Eg, (np.polyval(c2, Eg) - np.polyval(c1, Eg)) * 1440, "k--", label="quadratic")
-            plt.axhline(0, color="r")
-            plt.xlabel("Epoch"); plt.ylabel("O − C [min]"); plt.legend(fontsize=7, ncol=4)
-            plt.title(f"{c.planet}: TESS transit times, sectors {min(sectors)}–{max(sectors)}")
+            main = fits.get("all", fits["tess"])
+            c1, c2 = main["c_lin"], main["c_quad"]
+            fig, axes = plt.subplots(1, 2 if c.literature_times else 1, figsize=(12 if c.literature_times else 10, 4),
+                                     squeeze=False)
+            ax = axes[0, 0]
+            oc = (Ta - np.polyval(c1, Ea)) * 1440
+            if c.literature_times:
+                q = seca == 0
+                ax.errorbar(Ea[q], oc[q], Tea[q] * 1440, fmt="o", ms=3, color="0.6", label="literature")
+            q = seca > 0
+            ax.errorbar(Ea[q], oc[q], Tea[q] * 1440, fmt="o", ms=3, color="C0", label="TESS (this work)")
+            Eg = np.linspace(Ea.min(), Ea.max(), 300)
+            ax.plot(Eg, (np.polyval(c2, Eg) - np.polyval(c1, Eg)) * 1440, "k--", label="quadratic")
+            ax.axhline(0, color="r"); ax.set_xlabel("Epoch"); ax.set_ylabel("O − C [min]"); ax.legend(fontsize=8)
+            ax.set_title(f"{c.planet}: all transit times" if c.literature_times else
+                         f"{c.planet}: TESS transit times, sectors {min(sectors)}–{max(sectors)}")
+            if c.literature_times:                                    # TESS only, per sector
+                ax2 = axes[0, 1]
+                t1, t2 = fits["tess"]["c_lin"], fits["tess"]["c_quad"]
+                for s in np.unique(sec):
+                    q = sec == s
+                    ax2.errorbar(E[q], (Tm[q] - np.polyval(t1, E[q])) * 1440, Te[q] * 1440, fmt="o", ms=3, label=f"S{s}")
+                Eg = np.linspace(E.min(), E.max(), 300)
+                ax2.plot(Eg, (np.polyval(t2, Eg) - np.polyval(t1, Eg)) * 1440, "k--")
+                ax2.axhline(0, color="r"); ax2.set_xlabel("Epoch"); ax2.legend(fontsize=7, ncol=3)
+                ax2.set_title("TESS only")
+            plt.tight_layout()
             plt.savefig(c.figdir.parent / "s8_multisector_oc.png", dpi=150, bbox_inches="tight"); plt.show()
         path = c.resdir / f"{c.slug}_transit_times.csv"
         np.savetxt(path, np.column_stack([E, Tm, Te, sec]), delimiter=",",
                    header="epoch,t_mid_btjd,err_d,sector", comments="", fmt=["%d", "%.6f", "%.6f", "%d"])
-        print("Saved transit times to", path.relative_to(ROOT))
+        print("Saved TESS transit times to", path.relative_to(ROOT))
+        tpath = c.resdir / f"{c.slug}_timing.json"
+        tpath.write_text(json.dumps(self.timing, indent=2))
+        print("Saved timing fits to", tpath.relative_to(ROOT))
         self.done.add("stage8_timing")
 
     def run_all(self, plot=True):
