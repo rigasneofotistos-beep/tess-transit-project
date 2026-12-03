@@ -186,7 +186,9 @@ class Config:
     period_range: tuple = (0.5, 3.0)
     n_periods: int = 10000
     bls_durations: tuple | None = None   # trial durations [d]; default: 10 values from 0.4 to 1.6 x T14
-    window: float | None = None     # half-width kept for fitting [d]; default: T14/2 + 2 x T14
+    window: float | None = None     # half-width kept for fitting [d]; default: 1.5 x T14 (one T14 of baseline each side).
+                                    # Wider windows let the phase curve leak in: WASP-12 b at 2.5 x T14 left a
+                                    # +535 ppm (6.6 sigma) residual curvature, at 1.5 x T14 none (checks/wasp12_window_test.py)
     mask_factor: float = 1.5        # transit mask = mask_factor x T14
     bin_min: float = 2              # phase-bin width for fitting / MCMC [min]
     timing_half: float | None = None   # default: T14/2 + T14
@@ -235,7 +237,7 @@ class Run:
         k, a, b = c.lit["Rp/Rs"][0], c.lit["a/Rs"][0], c.lit["b"][0]
         self.T14_lit = t14(c.lit_P[0], k, a, b)
         T = self.T14_lit
-        self.window = c.window if c.window is not None else T / 2 + 2 * T
+        self.window = c.window if c.window is not None else 1.5 * T
         self.timing_half = c.timing_half if c.timing_half is not None else T / 2 + T
         self.timing_need = c.timing_need if c.timing_need is not None else T / 2 + 0.025
         self.bls_durations = (np.asarray(c.bls_durations) if c.bls_durations is not None
