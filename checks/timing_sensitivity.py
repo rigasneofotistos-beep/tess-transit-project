@@ -3,7 +3,8 @@ r"""Run: .venv\Scripts\python.exe checks\timing_sensitivity.py
 How robust is a period change found with literature + TESS times? A sensitivity test only: the published
 result keeps every point. Variants:
   1. as published (all points, quoted errors)
-  2. errors of every point inflated by sqrt(reduced chi2) of the quadratic fit (dP/dt error and dBIC rescaled)
+  2. errors of every point inflated by sqrt(reduced chi2) of the quadratic fit (dP/dt error and the chi2 part
+     of dBIC rescaled; the ln(n) penalty is unchanged)
   3. without points > 5 sigma from the quadratic (only to see whether a few points drive the result)
   4. literature times only (no TESS)
 """
@@ -44,7 +45,9 @@ for slug, system in PLANETS.items():
     d, e = f1["dPdt_ms_yr"]
     print(f"\n{slug}: {len(Ea)} times ({len(El)} literature)")
     print(f"  1 as published          dP/dt = {d:6.1f} +/- {e:4.1f} ms/yr | dBIC {f1['dBIC']:7.1f} | chi2r {f1['chi2r_quad']:.2f}")
-    print(f"  2 errors x {s:.2f}         dP/dt = {d:6.1f} +/- {e * s:4.1f} ms/yr | dBIC {f1['dBIC'] / s**2:7.1f}")
+    # dBIC = dchi2 - ln(n): only the chi2 part scales with the errors, the ln(n) penalty does not
+    dbic2 = (f1["dBIC"] + np.log(len(Ea))) / s**2 - np.log(len(Ea))
+    print(f"  2 errors x {s:.2f}         dP/dt = {d:6.1f} +/- {e * s:4.1f} ms/yr | dBIC {dbic2:7.1f}")
     d3, e3 = f3["dPdt_ms_yr"]
     print(f"  3 without {np.sum(~keep):2d} pts > 5sig dP/dt = {d3:6.1f} +/- {e3:4.1f} ms/yr | dBIC {f3['dBIC']:7.1f} | chi2r {f3['chi2r_quad']:.2f}")
     d4, e4 = f4["dPdt_ms_yr"]

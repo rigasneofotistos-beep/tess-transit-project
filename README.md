@@ -10,7 +10,7 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [WASP-4 b](#wasp-4-b--a-period-change-cause-disputed) | `planets/WASP-4b.ipynb` | Period decreasing (−4.8 ± 0.3 ms/yr, ΔBIC 253); cause not decided by timing |
 | [WASP-43 b](#wasp-43-b--the-null-test) | `planets/WASP-43b.ipynb` | No period change (−0.4 ± 0.2 ms/yr), as expected |
 | [HAT-P-12 b](#hat-p-12-b--a-longer-period-32-d) | `planets/HAT-P-12b.ipynb` | No period change (−1.1 ± 3.5 ms/yr) |
-| [TrES-1 b](#tres-1-b) | `planets/TrES-1b.ipynb` | Period likely decreasing (−12.9 ± 1.9 ms/yr, ΔBIC 40), but not robust (ΔBIC 9.5 with errors scaled) |
+| [TrES-1 b](#tres-1-b) | `planets/TrES-1b.ipynb` | Period likely decreasing (−12.9 ± 1.9 ms/yr, ΔBIC 40), but not robust (ΔBIC 6.0 with errors scaled) |
 | [HAT-P-20 b](#hat-p-20-b) | `planets/HAT-P-20b.ipynb` | No period change (ΔBIC 3); TESS Rp/Rs 9% larger than Bakos et al. (2011), 6–8σ, in two sectors |
 | [WASP-36 b](#wasp-36-b) | `planets/WASP-36b.ipynb` | No period change (1.2 ± 1.7 ms/yr); TESS Rp/Rs 5% smaller than Smith et al. (2012), 5σ, in two sectors |
 | [WASP-3 b](#wasp-3-b) | `planets/WASP-3b.ipynb` | No period change (−0.8 ± 1.5 ms/yr); shape within 3σ of Southworth (2011) |
@@ -86,7 +86,7 @@ The pipeline in `03_WASP19b_pipeline.ipynb` is written so that only a Config cel
 **With published times (2008–2018) a period change appears, but it is not a clean decay signal.** Adding 87 published times (Ivshina & Winn 2022) gives dP/dt = −3.8 ± 0.3 ms/yr, ΔBIC = 170, but the quadratic fits poorly (reduced χ² = 2.48), and `checks/timing_sensitivity.py` shows:
 - the published times alone show no curvature (−0.6 ± 1.3 ms/yr), and neither does TESS alone (−2.4 ± 2.8);
 - the signal comes from joining the two eras;
-- with errors inflated by √χ² it stays (ΔBIC 69); without the 4 points > 5σ it drops to −2.8 ± 0.4.
+- with errors inflated by √χ² it stays (ΔBIC 65); without the 4 points > 5σ it drops to −2.8 ± 0.4.
 
 Grading:
 
@@ -133,11 +133,11 @@ From here on every planet runs through `tess_pipeline.py`; a notebook in `planet
 
 | Planet | All times | Errors × √χ²r | Without points > 5σ | Published times only |
 |---|---|---|---|---|
-| WASP-12 b | −31.2 ± 0.8 | −31.2 ± 0.9 (ΔBIC 1205) | −31.2 ± 0.8 (none) | −31.4 ± 2.6 |
-| WASP-19 b | −3.8 ± 0.3 | −3.8 ± 0.4 (ΔBIC 69) | −2.8 ± 0.4 (4 removed) | −0.6 ± 1.3 |
-| WASP-4 b | −4.8 ± 0.3 | −4.8 ± 0.4 (ΔBIC 139) | −4.8 ± 0.3 (none) | −8.2 ± 1.0 |
-| WASP-43 b | −0.4 ± 0.2 | −0.4 ± 0.5 (ΔBIC −0.6) | −0.8 ± 0.2 (10 removed) | +3.1 ± 0.8 |
-| HAT-P-12 b | −1.1 ± 3.5 | −1.1 ± 7.3 (ΔBIC −1.0) | +1.2 ± 3.7 (4 removed) | −7.7 ± 11.3 |
+| WASP-12 b | −31.2 ± 0.8 | −31.2 ± 0.9 (ΔBIC 1204) | −31.2 ± 0.8 (none) | −31.4 ± 2.6 |
+| WASP-19 b | −3.8 ± 0.3 | −3.8 ± 0.4 (ΔBIC 65) | −2.8 ± 0.4 (4 removed) | −0.6 ± 1.3 |
+| WASP-4 b | −4.8 ± 0.3 | −4.8 ± 0.4 (ΔBIC 137) | −4.8 ± 0.3 (none) | −8.2 ± 1.0 |
+| WASP-43 b | −0.4 ± 0.2 | −0.4 ± 0.5 (ΔBIC −4.8) | −0.8 ± 0.2 (10 removed) | +3.1 ± 0.8 |
+| HAT-P-12 b | −1.1 ± 3.5 | −1.1 ± 7.3 (ΔBIC −4.2) | +1.2 ± 3.7 (4 removed) | −7.7 ± 11.3 |
 
 Only WASP-12 b gives the same answer in every variant. That is what a real, steady decay should look like.
 
@@ -171,7 +171,7 @@ Same pipeline. Limb darkening is now computed for every Group B star the same wa
 ### TrES-1 b
 Published rates disagree: −18.4 ± 3.7 ms/yr (Ivshina & Winn 2022), −16.4 ± 4.9 (Doomed Worlds, 2024), −7.1 ± 1.5 (Hagey et al. 2025, who prefer apsidal precession). The transit shape from Sector 14 agrees with Torres et al. (2008) within 1.5σ. TESS alone (54 transits, 8 sectors) shows no curvature (−10 ± 28 ms/yr). With the 41 published times the period decreases at −12.9 ± 1.9 ms/yr (ΔBIC 39.7), between the published values, but the fit is poor (reduced χ² 4.2):
 
-- errors × √χ²r (2.05): −12.9 ± 4.0 ms/yr, ΔBIC 9.5, below the threshold of 10;
+- errors × √χ²r (2.05): −12.9 ± 4.0 ms/yr, ΔBIC 6.0, below the threshold of 10;
 - without the 4 points > 5σ: −10.8 ± 2.0 ms/yr, ΔBIC 25;
 - published times only: −65 ± 6 ms/yr (reduced χ² 6.5), far from every other value: the pre-TESS times alone are not described by a steady quadratic.
 
@@ -179,7 +179,7 @@ Published rates disagree: −18.4 ± 3.7 ms/yr (Ivshina & Winn 2022), −16.4 ±
 
 | Planet | All times | Errors × √χ²r | Without points > 5σ | Published times only |
 |---|---|---|---|---|
-| TrES-1 b | −12.9 ± 1.9 | −12.9 ± 4.0 (ΔBIC 9.5) | −10.8 ± 2.0 (4 removed) | −65.0 ± 6.1 |
+| TrES-1 b | −12.9 ± 1.9 | −12.9 ± 4.0 (ΔBIC 6.0) | −10.8 ± 2.0 (4 removed) | −65.0 ± 6.1 |
 
 ## Sample drawn by rule
 
@@ -195,7 +195,7 @@ Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 
 | Planet | All times | Errors × √χ²r | Without points > 5σ | Published times only |
 |---|---|---|---|---|
-| HAT-P-20 b | 9.6 ± 3.6 (χ²r 4.2) | 9.6 ± 7.3 (ΔBIC 0.7) | 11.7 ± 3.6 (1 removed, ΔBIC 6.5) | −51 ± 27 |
+| HAT-P-20 b | 9.6 ± 3.6 (χ²r 4.2) | 9.6 ± 7.3 (ΔBIC −2.5) | 11.7 ± 3.6 (1 removed, ΔBIC 6.5) | −51 ± 27 |
 | WASP-36 b | 1.2 ± 1.7 | 1.2 ± 2.0 | 1.2 ± 1.7 (none removed) | 24 ± 17 |
 | WASP-3 b | −0.8 ± 1.5 | −0.8 ± 2.2 | −0.5 ± 1.5 (1 removed) | 8 ± 9 |
 
@@ -214,7 +214,7 @@ A K3 dwarf with a star 1.1 mag fainter (i band) 6.9″ away, inside one TESS pix
 - **Established:** TESS Rp/Rs is 0.140–0.143, larger than Bakos et al. (2011) by 6.3σ (S44) and 8.2σ (S71). a/Rs, b and i agree within 1.2σ in both sectors.
 - **Established:** the two sectors differ from each other by 2.6σ in Rp/Rs.
 - **Hypotheses, not tested:** (a) the ground-based value is diluted by the neighbour (Bakos et al. fitted a blend factor; their depth is 16–19% shallower than TESS, which unremoved light of 16–19% of the total would explain); (b) unocculted spots on an active K dwarf deepen transits by an amount that changes between sectors; (c) the TESS crowding value depends on TIC magnitudes that are themselves uncertain. Published Rp/Rs values also disagree with each other (0.1284 ± 0.0016, Bakos et al. 2011; 0.155 ± 0.010, Esposito et al. 2017, as listed in the NASA Exoplanet Archive).
-- **Timing:** no period change. The combined fit is poor (χ²r 4.2) and ΔBIC is 3.0, falling to 0.7 with errors scaled. One published time (Sun et al. 2017, epoch −1365) is 7σ off and is kept.
+- **Timing:** no period change. The combined fit is poor (χ²r 4.2) and ΔBIC is 3.0, falling to −2.5 with errors scaled. One published time (Sun et al. 2017, epoch −1365) is 7σ off and is kept.
 
 ### WASP-36 b
 - **Established:** TESS Rp/Rs = 0.1309 in both Sector 8 and Sector 61, smaller than Smith et al. (2012) by 5.5σ and than Mancini et al. (2016, 0.13677 ± 0.00056) by 4.5σ. Contamination is negligible (CROWDSAP 0.99).
