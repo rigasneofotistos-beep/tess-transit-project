@@ -17,6 +17,9 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [WASP-28 b](#wasp-28-b) | `planets/WASP-28b.ipynb` | No period change (−12 ± 13 ms/yr); shape agrees with Anderson et al. (2015) in Sector 70, Sector 42 is off by 2.5σ in Rp/Rs |
 | [XO-3 b](#xo-3-b) | `planets/XO-3b.ipynb` | No period change (6.5 ± 5.6 ms/yr), against a published decay claim; TESS Rp/Rs 3–5% smaller than Winn et al. (2008), 4–6σ, in two sectors |
 | [WASP-46 b](#wasp-46-b) | `planets/WASP-46b.ipynb` | ΔBIC 148 for an *increasing* period, driven by published times that scatter far beyond their errors; not robust (ΔBIC 5 with errors scaled) |
+| [WASP-33 b](#wasp-33-b) | `planets/WASP-33b.ipynb` | Pulsating A star (reduced χ² 37 without a pulsation model); no period change (−2.2 ± 1.1 ms/yr, ΔBIC 0); Rp/Rs 4σ below a no-gravity-darkening fit of the same data, but within 1σ of three other analyses |
+| [WASP-2 b](#wasp-2-b) | `planets/WASP-2b.ipynb` | No period change (4.1 ± 3.6 ms/yr); TESS Rp/Rs 2.5–3.6% smaller than Southworth et al. (2010), 3–4σ, in two sectors; an uncatalogued close companion explains only part of it |
+| [WASP-1 b](#wasp-1-b) | `planets/WASP-1b.ipynb` | Shape agrees with Maciejewski et al. (2014) within 1σ in two sectors; no significant period change (ΔBIC 3.8) |
 
 **Setup:** Python 3.12, `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`.
 
@@ -196,6 +199,9 @@ From here on the planets are not chosen by me. `selection/CRITERIA.md` (written 
 | 4 | WASP-28 b | 3.41 | 6150 | 42 | Rp/Rs +2.5σ; others ≤ 0.8σ (Anderson et al. 2015) | 16 (3.8 yr) | 164 ± 172 | 41 (15.6 yr) | −12 ± 13 | −2.9 |
 | 5 | XO-3 b | 3.19 | 6429 | 19 | Rp/Rs −3.9σ; others ≤ 0.6σ (Winn et al. 2008) | 20 (5.0 yr) | 76 ± 57 | 52 (21.0 yr) | 6.5 ± 5.6 | −2.6 |
 | 6 | WASP-46 b | 1.43 | 5620 | 1 | Rp/Rs −2.6σ; others ≤ 0.3σ (Ciceri et al. 2016) | 138 (8.0 yr) | 14 ± 10 | 192 (16.0 yr) | +15.7 ± 1.3 | 148 |
+| 7 | WASP-33 b | 1.22 | 7166 | 18 | Rp/Rs −4.3σ; others ≤ 0.8σ (Kálmán et al. 2022, no gravity darkening) | 51 (5.0 yr) | −0.3 ± 9.6 | 80 (17.7 yr) | −2.2 ± 1.1 | 0.1 |
+| 8 | WASP-2 b | 2.15 | 5150 | 54 | Rp/Rs −3.9σ; others ≤ 0.7σ (Southworth et al. 2010) | 12 (2.1 yr) | 170 ± 2470 | 41 (17.9 yr) | 4.1 ± 3.6 | −2.4 |
+| 9 | WASP-1 b | 2.52 | 6160 | 57 | all ≤ 1.0σ (Maciejewski et al. 2014) | 16 (2.1 yr) | −80 ± 3980 | 45 (18.1 yr) | 13.5 ± 4.9 | 3.8 |
 
 Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 
@@ -207,6 +213,9 @@ Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 | WASP-28 b | −12 ± 13 (χ²r 2.3) | −12 ± 20 | −12 ± 13 (none removed) | −57 ± 93 |
 | XO-3 b | 6.5 ± 5.6 (χ²r 1.7) | 6.5 ± 7.3 | 6.5 ± 5.6 (none removed) | −26 ± 109 |
 | WASP-46 b | +15.7 ± 1.3 (χ²r 14.9, ΔBIC 148) | +15.7 ± 4.9 (ΔBIC 5.1) | +9.0 ± 1.6 (23 removed, ΔBIC 25) | +175 ± 8 (χ²r 42.8) |
+| WASP-33 b | −2.2 ± 1.1 (χ²r 6.6) | −2.2 ± 2.7 (ΔBIC −3.7) | −2.3 ± 1.1 (2 removed) | −0.7 ± 3.3 (χ²r 8.4) |
+| WASP-2 b | 4.1 ± 3.6 (χ²r 2.0) | 4.1 ± 5.0 | 4.1 ± 3.6 (none removed) | −10 ± 19 |
+| WASP-1 b | 13.5 ± 4.9 (χ²r 1.6, ΔBIC 3.8) | 13.5 ± 6.2 (ΔBIC 1.0) | 13.5 ± 4.9 (none removed) | 26 ± 31 |
 
 Transit shape in a second, independent sector (`checks/shape_second_sector.py`), to separate a sector problem from a real disagreement:
 
@@ -222,6 +231,12 @@ Transit shape in a second, independent sector (`checks/shape_second_sector.py`),
 | XO-3 b | 59 | 0.0865 ± 0.0004 | 7.13 ± 0.15 | 0.674 ± 0.017 | |
 | WASP-46 b | 1 | 0.1368 ± 0.0015 | 5.82 ± 0.19 | 0.724 ± 0.023 | 0.14075 ± 0.00035 |
 | WASP-46 b | 27 | 0.1405 ± 0.0015 | 5.83 ± 0.18 | 0.724 ± 0.021 | |
+| WASP-33 b | 18 | 0.1088 ± 0.0003 | 3.62 ± 0.02 | 0.08 ± 0.06 | 0.1121 ± 0.0007 |
+| WASP-33 b | 58 | 0.1092 ± 0.0003 | 3.66 ± 0.03 | 0.10 ± 0.08 | |
+| WASP-2 b | 54 | 0.1280 ± 0.0010 | 8.20 ± 0.19 | 0.713 ± 0.017 | 0.1328 ± 0.0007 |
+| WASP-2 b | 81 | 0.1295 ± 0.0010 | 7.86 ± 0.17 | 0.733 ± 0.014 | |
+| WASP-1 b | 57 | 0.1041 ± 0.0005 | 5.66 ± 0.11 | 0.17 ± 0.11 | 0.10362 ± 0.00075 |
+| WASP-1 b | 84 | 0.1033 ± 0.0004 | 5.71 ± 0.05 | 0.09 ± 0.07 | |
 
 ### HAT-P-20 b
 A K3 dwarf with a star 1.1 mag fainter (i band) 6.9″ away, inside one TESS pixel. SPOC's crowding value CROWDSAP = 0.79 matches the TIC: the neighbour (TIC 26826072, Tmag 11.76, 1.47 mag fainter) gives 10^(−1.47/2.5)/(1 + 10^(−1.47/2.5)) = 20.5% of the aperture flux, so PDCSAP removes it once, as it should (a duplicate TIC entry of the neighbour is not counted twice; that would give CROWDSAP ≈ 0.66).
@@ -259,6 +274,62 @@ A K3 dwarf with a star 1.1 mag fainter (i band) 6.9″ away, inside one TESS pix
 - **TESS alone:** 138 times over 8 years, a straight line fits (χ²r 0.99), dP/dt = 14 ± 10 ms/yr.
 - **With published times:** ΔBIC = 148 for a quadratic, but the period is *increasing* (+15.7 ± 1.3 ms/yr), and the fit is very poor (χ²r 14.9): 23 of 54 published times are more than 5σ from it, from all three sources in table4 (2016MNRAS.456..990C, 2017MNRAS.471..650M, 2018MNRAS.473.5126P), all in BJD_TDB. The published times alone give +175 ms/yr with χ²r 42.8. Ciceri et al. already found χ²ν = 22.7 for their own times and concluded that the timing errors are underestimated.
 - **Not established:** the period change. With errors scaled to the scatter ΔBIC falls to 5.1. An increasing period cannot be tidal decay; the likely cause is underestimated errors or systematics in the ground-based times.
+
+### WASP-33 b
+WASP-33 is a bright (Tmag 7.9), fast-rotating A star. Five effects matter here, and the pipeline models none of them. All five were stated in the notebook before the fit:
+- δ Scuti pulsations, with periods of ~0.7–13 h and amplitudes up to ~0.8 ppt;
+- a strongly misaligned orbit (λ ≈ −111°);
+- gravity darkening;
+- nodal precession: b changes by ≈ −0.025 per year (Watanabe et al. 2022).
+
+Results:
+- **Established: the pulsations dominate the residuals.**
+  - Reduced χ² of the first fit is 37.5 in S18 and 36.0 in S58, so bin errors were scaled by 6.1 and 6.2.
+  - The measured scatter (1330 ppm) is 4× the pipeline errors (334 ppm).
+  - The errors below assume the scaled noise is white between 2-min bins, so they are probably still too small.
+- **Established:** a/Rs, b and i agree within 0.8σ in both sectors with Kálmán et al. (2022), who fitted the same S18 data without gravity darkening.
+- **Rp/Rs depends on the method.**
+  - TESS gives 0.1088 (S18) and 0.1092 (S58). These are 4.3σ and 3.8σ below Kálmán et al. without gravity darkening (0.1121 ± 0.0007).
+  - They are within 1σ of three other fits: Kálmán et al. with gravity darkening (0.1098 ± 0.0012), Dholakia et al. (2022, 0.1088 ± 0.0003), and the CHEOPS fit without gravity darkening (Smith et al. 2024, 0.10918 ± 0.00098).
+  - Published values for the same data spread by more than their errors. The likely cause is how each analysis treats the pulsations (not tested here).
+- **Nodal precession:** |b| = 0.08 ± 0.06 in S18 and 0.10 ± 0.08 in S58.
+  - Both are consistent with Doppler tomography near S18 (|b| = 0.059 ± 0.007) and with the predicted |b| ≈ 0.13 in late 2022.
+  - The photometric errors are too large to see the change.
+- **Timing: no period change.**
+  - In S18 alone the O − C reduced χ² is 4.8 and the period is 3.7σ from the literature. As a result, the S18-only prediction for S58 was off by 66 min, 3.4σ of its predicted uncertainty. The ±97 min scan still found every transit.
+  - All TESS times together give χ²r 5.8: the pulsations shift individual times by more than their formal errors.
+  - With published times: −2.2 ± 1.1 ms/yr (ΔBIC 0.1), and −2.2 ± 2.7 with errors scaled.
+
+### WASP-2 b
+WASP-2 is a K1 dwarf with a faint star 0.76″ away (Daemgen et al. 2009). That star is **not in the TIC**, so SPOC does not remove its light: CROWDSAP 0.988 covers other stars only. Before the fit, I predicted that this alone would lower Rp/Rs by ~1–1.5%.
+- **Established:** TESS Rp/Rs is lower than Southworth et al. (2010, third light included) in both sectors:
+
+  | Sector | TESS Rp/Rs | Below Southworth et al. |
+  |---|---|---|
+  | S54 | 0.1280 | 3.6% (3.9σ) |
+  | S81 | 0.1295 | 2.5% (2.8σ) |
+
+  The two sectors agree with each other within 1.1σ. a/Rs, b and i agree with the literature within 1.1σ.
+- **Likely:** the companion explains only part of the difference. To explain all of it, the companion would need 5–7% of the TESS-band light, 3–4× its R-band share (1.76%). Not measured here.
+- **Note on the literature:** published Rp/Rs values range from 0.128 to 0.134.
+  - 0.128 is Addison et al. (2019), as listed in the NASA Exoplanet Archive. TESS agrees with it within 1σ.
+  - 0.134 is Triaud et al. (2010).
+- **Note on S54:** 29% of its cadences were flagged, and it has only 5 complete transits.
+- **Timing:** no period change (4.1 ± 3.6 ms/yr over 17.9 years). 10 published times in plain "BJD" are not used (selection rule).
+
+### WASP-1 b
+- **Established:** the shape agrees with Maciejewski et al. (2014), and the two sectors agree with each other within 1.3σ:
+
+  | Sector | All parameters | Rp/Rs |
+  |---|---|---|
+  | S57 | within 1.0σ | 0.6σ |
+  | S84 | within 0.6σ | 0.4σ |
+
+- **Note: b is near 0** (0.17 ± 0.11 and 0.09 ± 0.07). This has three consequences:
+  - the posterior of b is one-sided;
+  - the least-squares covariance is singular at b = 0, so the Stage 4 error on b is meaningless;
+  - the MCMC mixed slowly: chain/τ was 31 and 49 with 4000 steps. Both chains were lengthened to 12 000 steps (chain/τ 76 and 124). The results did not change beyond 0.1σ.
+- **Timing: not a detection.** The fit gives 13.5 ± 4.9 ms/yr (2.8σ, *increasing* period) with ΔBIC 3.8, falling to 1.0 with errors scaled. An increasing period would not be tidal decay anyway.
 
 ---
 

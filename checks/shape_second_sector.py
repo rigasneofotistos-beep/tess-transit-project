@@ -1,4 +1,4 @@
-r"""Run: .venv\Scripts\python.exe checks\shape_second_sector.py [hat-p-20] [wasp-36] [wasp-28] [xo-3] [wasp-46]
+r"""Run: .venv\Scripts\python.exe checks\shape_second_sector.py [hat-p-20] [wasp-36] [wasp-28] [xo-3] [wasp-46] [wasp-33] [wasp-2] [wasp-1]
 
 Transit shape (Stages 1-7) in a second, independent sector, to tell a sector-specific problem from a real
 disagreement with the literature. Same Config as the planet notebook except the sector. Not tuned: the result
@@ -34,6 +34,20 @@ CONFIGS = {
     "wasp-46": dict(target="WASP-46", planet="WASP-46 b", sector=27, u1=0.2990, u2=0.2750,
                     lit={"Rp/Rs": (0.14075, 0.00035), "a/Rs": (5.851, 0.038), "b": (0.733, 0.018), "i [deg]": (82.80, 0.17)},
                     lit_P=(1.43036763, 0.00000093), lit_ref="Ciceri et al. (2016)"),
+    # WASP-33 b: S58 is 3 years after S18; nodal precession changes b (expected |b| larger, see planets/WASP-33b.ipynb)
+    "wasp-33": dict(target="WASP-33", planet="WASP-33 b", sector=58, u1=0.1666, u2=0.3320,
+                    lit={"Rp/Rs": (0.1121, 0.0007), "a/Rs": (3.651, 0.033), "b": (0.132, 0.030), "i [deg]": (87.93, 0.47)},
+                    lit_P=(1.2198635, 0.0000068), lit_ref="Kalman et al. (2022)",
+                    # default 4000 steps gave chain/tau = 42 (< 50); longer chain, nothing else changed
+                    nsteps=12000, burn=3000),
+    "wasp-2": dict(target="WASP-2", planet="WASP-2 b", sector=81, u1=0.3990, u2=0.2216,
+                   lit={"Rp/Rs": (0.1328, 0.0007), "a/Rs": (8.084, 0.118), "b": (0.731, 0.026), "i [deg]": (84.81, 0.17)},
+                   lit_P=(2.15222144, 0.00000039), lit_ref="Southworth et al. (2010)"),
+    "wasp-1": dict(target="WASP-1", planet="WASP-1 b", sector=84, u1=0.2520, u2=0.3030,
+                   lit={"Rp/Rs": (0.10362, 0.00075), "a/Rs": (5.687, 0.048), "b": (0.00, 0.12), "i [deg]": (90.0, 1.3)},
+                   lit_P=(2.5199454, 0.0000005), lit_ref="Maciejewski et al. (2014)",
+                   # default 4000 steps gave chain/tau = 49 (< 50), as in S57 (b near 0); longer chain
+                   nsteps=12000, burn=3000),
 }
 only = sys.argv[1:]
 for slug, kw in CONFIGS.items():
