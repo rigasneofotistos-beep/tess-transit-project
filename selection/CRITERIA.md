@@ -55,3 +55,20 @@ re-weighting the draw for the rest, using properties only, never results. Any ch
 
 - `selection/pool.csv`: every table4 system, with the values used and pass/fail for each criterion.
 - `selection/sample.csv`: the 30 planets, cell, `selected_by` (literature / draw) and draw order.
+
+## History (added 2026-12-08, no rule changed)
+
+- **WASP-18 b was the pilot.** The pipeline was built and checked on it first (TESS Sectors 2–3, transit shape
+  within 0.5σ of Deline et al. 2025). It was chosen because it is bright, has a deep transit and many published
+  analyses, not for its timing.
+- **The next 6 planets (WASP-19, WASP-4, WASP-12, WASP-43, HAT-P-12, TrES-1) were chosen from the literature**,
+  mostly because period changes had been claimed for them.
+- **These criteria were written after those 7 analyses**, as the first formal selection rule (no earlier rule
+  existed), and committed before the selection script was run.
+- **WASP-18 b is outside the pool** because of criterion 4: of its 104 rows in table4, 91 are "This work"
+  (Ivshina & Winn's own TESS times) and only 13 are independent published times. The rule counts only
+  independent times, because TESS times are measured here and counting theirs too would use the same data twice.
+- The threshold of 20 is a round, empirical choice, not derived from a calculation. Since it was written after
+  the 7 planets were known, a link between the threshold and WASP-18 b cannot be formally ruled out. WASP-18 b
+  therefore stays in the project and in the README, marked as the pilot outside the sample, and every comparison
+  is shown with and without the literature-chosen planets.
