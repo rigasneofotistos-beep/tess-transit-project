@@ -11,6 +11,9 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [WASP-43 b](#wasp-43-b--the-null-test) | `planets/WASP-43b.ipynb` | No period change (−0.4 ± 0.2 ms/yr), as expected |
 | [HAT-P-12 b](#hat-p-12-b--a-longer-period-32-d) | `planets/HAT-P-12b.ipynb` | No period change (−1.1 ± 3.5 ms/yr) |
 | [TrES-1 b](#tres-1-b) | `planets/TrES-1b.ipynb` | Period likely decreasing (−12.9 ± 1.9 ms/yr, ΔBIC 40), but not robust (ΔBIC 9.5 with errors scaled) |
+| [HAT-P-20 b](#hat-p-20-b) | `planets/HAT-P-20b.ipynb` | No period change (ΔBIC 3); TESS Rp/Rs 9% larger than Bakos et al. (2011), 6–8σ, in two sectors |
+| [WASP-36 b](#wasp-36-b) | `planets/WASP-36b.ipynb` | No period change (1.2 ± 1.7 ms/yr); TESS Rp/Rs 5% smaller than Smith et al. (2012), 5σ, in two sectors |
+| [WASP-3 b](#wasp-3-b) | `planets/WASP-3b.ipynb` | No period change (−0.8 ± 1.5 ms/yr); shape within 3σ of Southworth (2011) |
 
 **Setup:** Python 3.12, `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`.
 
@@ -177,6 +180,52 @@ Published rates disagree: −18.4 ± 3.7 ms/yr (Ivshina & Winn 2022), −16.4 ±
 | Planet | All times | Errors × √χ²r | Without points > 5σ | Published times only |
 |---|---|---|---|---|
 | TrES-1 b | −12.9 ± 1.9 | −12.9 ± 4.0 (ΔBIC 9.5) | −10.8 ± 2.0 (4 removed) | −65.0 ± 6.1 |
+
+## Sample drawn by rule
+
+From here on the planets are not chosen by me. `selection/CRITERIA.md` (written and committed before the draw) defines a pool of 40 planets by data quality only, and `selection/build_sample.py` draws 23 of them at random within period × host-Teff cells (seed 42). They are analysed in draw order, three at a time, with the same pipeline and the same limb-darkening method as Group B. Shape sector = the first SPOC 120-s sector.
+
+| Draw | Planet | P [d] | Host Teff [K] | Shape sector | Shape vs literature | TESS times (span) | dP/dt TESS only [ms/yr] | + published times (span) | dP/dt all [ms/yr] | ΔBIC |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | HAT-P-20 b | 2.88 | 4595 | 44 | Rp/Rs +6.3σ; others ≤ 0.8σ (Bakos et al. 2011) | 34 (2.1 yr) | −1040 ± 540 | 67 (14.7 yr) | 9.6 ± 3.6 | 3.0 |
+| 2 | WASP-36 b | 1.54 | 5959 | 8 | Rp/Rs −5.5σ; others 2.0–2.6σ (Smith et al. 2012) | 62 (7.0 yr) | −10 ± 14 | 112 (15.1 yr) | 1.2 ± 1.7 | −4.2 |
+| 3 | WASP-3 b | 1.85 | 6400 | 26 | Rp/Rs 0.9σ; a/Rs, b, i 2.7–3.0σ (Southworth 2011) | 78 (4.2 yr) | −17 ± 20 | 157 (17.5 yr) | −0.8 ± 1.5 | −4.8 |
+
+Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
+
+| Planet | All times | Errors × √χ²r | Without points > 5σ | Published times only |
+|---|---|---|---|---|
+| HAT-P-20 b | 9.6 ± 3.6 (χ²r 4.2) | 9.6 ± 7.3 (ΔBIC 0.7) | 11.7 ± 3.6 (1 removed, ΔBIC 6.5) | −51 ± 27 |
+| WASP-36 b | 1.2 ± 1.7 | 1.2 ± 2.0 | 1.2 ± 1.7 (none removed) | 24 ± 17 |
+| WASP-3 b | −0.8 ± 1.5 | −0.8 ± 2.2 | −0.5 ± 1.5 (1 removed) | 8 ± 9 |
+
+Transit shape in a second, independent sector (`checks/shape_second_sector.py`), to separate a sector problem from a real disagreement:
+
+| Planet | Sector | Rp/Rs | a/Rs | b | Literature Rp/Rs |
+|---|---|---|---|---|---|
+| HAT-P-20 b | 44 | 0.1398 ± 0.0009 | 11.29 ± 0.21 | 0.602 ± 0.020 | 0.1284 ± 0.0016 |
+| HAT-P-20 b | 71 | 0.1428 ± 0.0007 | 10.82 ± 0.16 | 0.658 ± 0.013 | |
+| WASP-36 b | 8 | 0.1309 ± 0.0012 | 5.50 ± 0.17 | 0.714 ± 0.021 | 0.13842 ± 0.00072 |
+| WASP-36 b | 61 | 0.1309 ± 0.0012 | 6.08 ± 0.23 | 0.637 ± 0.036 | |
+
+### HAT-P-20 b
+A K3 dwarf with a star 1.1 mag fainter (i band) 6.9″ away, inside one TESS pixel. SPOC's crowding value CROWDSAP = 0.79 matches the TIC: the neighbour (TIC 26826072, Tmag 11.76, 1.47 mag fainter) gives 10^(−1.47/2.5)/(1 + 10^(−1.47/2.5)) = 20.5% of the aperture flux, so PDCSAP removes it once, as it should (a duplicate TIC entry of the neighbour is not counted twice; that would give CROWDSAP ≈ 0.66).
+
+- **Established:** TESS Rp/Rs is 0.140–0.143, larger than Bakos et al. (2011) by 6.3σ (S44) and 8.2σ (S71). a/Rs, b and i agree within 1.2σ in both sectors.
+- **Established:** the two sectors differ from each other by 2.6σ in Rp/Rs.
+- **Hypotheses, not tested:** (a) the ground-based value is diluted by the neighbour (Bakos et al. fitted a blend factor; their depth is 16–19% shallower than TESS, which unremoved light of 16–19% of the total would explain); (b) unocculted spots on an active K dwarf deepen transits by an amount that changes between sectors; (c) the TESS crowding value depends on TIC magnitudes that are themselves uncertain. Published Rp/Rs values also disagree with each other (0.1284 ± 0.0016, Bakos et al. 2011; 0.155 ± 0.010, Esposito et al. 2017, as listed in the NASA Exoplanet Archive).
+- **Timing:** no period change. The combined fit is poor (χ²r 4.2) and ΔBIC is 3.0, falling to 0.7 with errors scaled. One published time (Sun et al. 2017, epoch −1365) is 7σ off and is kept.
+
+### WASP-36 b
+- **Established:** TESS Rp/Rs = 0.1309 in both Sector 8 and Sector 61, smaller than Smith et al. (2012) by 5.5σ and than Mancini et al. (2016, 0.13677 ± 0.00056) by 4.5σ. Contamination is negligible (CROWDSAP 0.99).
+- **Established:** the a/Rs, b, i differences in Sector 8 (2.0–2.6σ) do not repeat in Sector 61 (≤ 0.7σ): they were noise in a faint star (Tmag 12.2).
+- **Hypothesis:** Mancini et al. found Rp/Rs varying with wavelength between 0.128 and 0.144 across their light curves; a lower value in the red TESS band would be consistent with that, but is not tested here.
+- **Timing:** no period change (1.2 ± 1.7 ms/yr over 15 years), stable in every sensitivity variant.
+
+### WASP-3 b
+- **Established:** Rp/Rs agrees with Southworth (2011) within 0.9σ. a/Rs, b and i differ by 2.7–3.0σ, but these three move together (b = a/Rs · cos i), so it is one disagreement in the transit geometry, not three. The literature itself spans b ≈ 0.41–0.55.
+- **Note:** the literature k, b and their errors were converted here from Southworth's r_A, r_b and i, assuming independent errors (approximate).
+- **Timing:** no period change (−0.8 ± 1.5 ms/yr over 17.5 years), stable in every variant.
 
 ---
 

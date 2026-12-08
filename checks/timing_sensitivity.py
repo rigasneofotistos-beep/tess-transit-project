@@ -16,7 +16,7 @@ import tess_pipeline as tp
 ROOT = Path(__file__).resolve().parents[1]
 LIT = "data/literature/ivshina_winn2022_table4.csv"
 PLANETS = {"wasp-19": "WASP-019", "wasp-4": "WASP-004", "wasp-12": "WASP-012", "wasp-43": "WASP-043", "hat-p-12": "HAT-P-12",
-           "tres-1": "TrES-1"}
+           "tres-1": "TrES-1", "hat-p-20": "HAT-P-20", "wasp-36": "WASP-036", "wasp-3": "WASP-003"}
 
 
 def fit(E, T, Te):
