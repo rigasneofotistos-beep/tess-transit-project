@@ -14,6 +14,9 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [HAT-P-20 b](#hat-p-20-b) | `planets/HAT-P-20b.ipynb` | No period change (ΔBIC 3); TESS Rp/Rs 9% larger than Bakos et al. (2011), 6–8σ, in two sectors |
 | [WASP-36 b](#wasp-36-b) | `planets/WASP-36b.ipynb` | No period change (1.2 ± 1.7 ms/yr); TESS Rp/Rs 5% smaller than Smith et al. (2012), 5σ, in two sectors |
 | [WASP-3 b](#wasp-3-b) | `planets/WASP-3b.ipynb` | No period change (−0.8 ± 1.5 ms/yr); shape within 3σ of Southworth (2011) |
+| [WASP-28 b](#wasp-28-b) | `planets/WASP-28b.ipynb` | No period change (−12 ± 13 ms/yr); shape agrees with Anderson et al. (2015) in Sector 70, Sector 42 is off by 2.5σ in Rp/Rs |
+| [XO-3 b](#xo-3-b) | `planets/XO-3b.ipynb` | No period change (6.5 ± 5.6 ms/yr), against a published decay claim; TESS Rp/Rs 3–5% smaller than Winn et al. (2008), 4–6σ, in two sectors |
+| [WASP-46 b](#wasp-46-b) | `planets/WASP-46b.ipynb` | ΔBIC 148 for an *increasing* period, driven by published times that scatter far beyond their errors; not robust (ΔBIC 5 with errors scaled) |
 
 **Setup:** Python 3.12, `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`.
 
@@ -190,6 +193,9 @@ From here on the planets are not chosen by me. `selection/CRITERIA.md` (written 
 | 1 | HAT-P-20 b | 2.88 | 4595 | 44 | Rp/Rs +6.3σ; others ≤ 0.8σ (Bakos et al. 2011) | 34 (2.1 yr) | −1040 ± 540 | 67 (14.7 yr) | 9.6 ± 3.6 | 3.0 |
 | 2 | WASP-36 b | 1.54 | 5959 | 8 | Rp/Rs −5.5σ; others 2.0–2.6σ (Smith et al. 2012) | 62 (7.0 yr) | −10 ± 14 | 112 (15.1 yr) | 1.2 ± 1.7 | −4.2 |
 | 3 | WASP-3 b | 1.85 | 6400 | 26 | Rp/Rs 0.9σ; a/Rs, b, i 2.7–3.0σ (Southworth 2011) | 78 (4.2 yr) | −17 ± 20 | 157 (17.5 yr) | −0.8 ± 1.5 | −4.8 |
+| 4 | WASP-28 b | 3.41 | 6150 | 42 | Rp/Rs +2.5σ; others ≤ 0.8σ (Anderson et al. 2015) | 16 (3.8 yr) | 164 ± 172 | 41 (15.6 yr) | −12 ± 13 | −2.9 |
+| 5 | XO-3 b | 3.19 | 6429 | 19 | Rp/Rs −3.9σ; others ≤ 0.6σ (Winn et al. 2008) | 20 (5.0 yr) | 76 ± 57 | 52 (21.0 yr) | 6.5 ± 5.6 | −2.6 |
+| 6 | WASP-46 b | 1.43 | 5620 | 1 | Rp/Rs −2.6σ; others ≤ 0.3σ (Ciceri et al. 2016) | 138 (8.0 yr) | 14 ± 10 | 192 (16.0 yr) | +15.7 ± 1.3 | 148 |
 
 Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 
@@ -198,6 +204,9 @@ Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 | HAT-P-20 b | 9.6 ± 3.6 (χ²r 4.2) | 9.6 ± 7.3 (ΔBIC −2.5) | 11.7 ± 3.6 (1 removed, ΔBIC 6.5) | −51 ± 27 |
 | WASP-36 b | 1.2 ± 1.7 | 1.2 ± 2.0 | 1.2 ± 1.7 (none removed) | 24 ± 17 |
 | WASP-3 b | −0.8 ± 1.5 | −0.8 ± 2.2 | −0.5 ± 1.5 (1 removed) | 8 ± 9 |
+| WASP-28 b | −12 ± 13 (χ²r 2.3) | −12 ± 20 | −12 ± 13 (none removed) | −57 ± 93 |
+| XO-3 b | 6.5 ± 5.6 (χ²r 1.7) | 6.5 ± 7.3 | 6.5 ± 5.6 (none removed) | −26 ± 109 |
+| WASP-46 b | +15.7 ± 1.3 (χ²r 14.9, ΔBIC 148) | +15.7 ± 4.9 (ΔBIC 5.1) | +9.0 ± 1.6 (23 removed, ΔBIC 25) | +175 ± 8 (χ²r 42.8) |
 
 Transit shape in a second, independent sector (`checks/shape_second_sector.py`), to separate a sector problem from a real disagreement:
 
@@ -207,6 +216,12 @@ Transit shape in a second, independent sector (`checks/shape_second_sector.py`),
 | HAT-P-20 b | 71 | 0.1428 ± 0.0007 | 10.82 ± 0.16 | 0.658 ± 0.013 | |
 | WASP-36 b | 8 | 0.1309 ± 0.0012 | 5.50 ± 0.17 | 0.714 ± 0.021 | 0.13842 ± 0.00072 |
 | WASP-36 b | 61 | 0.1309 ± 0.0012 | 6.08 ± 0.23 | 0.637 ± 0.036 | |
+| WASP-28 b | 42 | 0.1184 ± 0.0013 | 8.53 ± 0.45 | 0.35 ± 0.15 | 0.1140 ± 0.0012 |
+| WASP-28 b | 70 | 0.1141 ± 0.0006 | 8.90 ± 0.10 | 0.10 ± 0.09 | |
+| XO-3 b | 19 | 0.0878 ± 0.0004 | 7.04 ± 0.15 | 0.689 ± 0.017 | 0.0906 ± 0.0006 |
+| XO-3 b | 59 | 0.0865 ± 0.0004 | 7.13 ± 0.15 | 0.674 ± 0.017 | |
+| WASP-46 b | 1 | 0.1368 ± 0.0015 | 5.82 ± 0.19 | 0.724 ± 0.023 | 0.14075 ± 0.00035 |
+| WASP-46 b | 27 | 0.1405 ± 0.0015 | 5.83 ± 0.18 | 0.724 ± 0.021 | |
 
 ### HAT-P-20 b
 A K3 dwarf with a star 1.1 mag fainter (i band) 6.9″ away, inside one TESS pixel. SPOC's crowding value CROWDSAP = 0.79 matches the TIC: the neighbour (TIC 26826072, Tmag 11.76, 1.47 mag fainter) gives 10^(−1.47/2.5)/(1 + 10^(−1.47/2.5)) = 20.5% of the aperture flux, so PDCSAP removes it once, as it should (a duplicate TIC entry of the neighbour is not counted twice; that would give CROWDSAP ≈ 0.66).
@@ -226,6 +241,24 @@ A K3 dwarf with a star 1.1 mag fainter (i band) 6.9″ away, inside one TESS pix
 - **Established:** Rp/Rs agrees with Southworth (2011) within 0.9σ. a/Rs, b and i differ by 2.7–3.0σ, but these three move together (b = a/Rs · cos i), so it is one disagreement in the transit geometry, not three. The literature itself spans b ≈ 0.41–0.55.
 - **Note:** the literature k, b and their errors were converted here from Southworth's r_A, r_b and i, assuming independent errors (approximate).
 - **Timing:** no period change (−0.8 ± 1.5 ms/yr over 17.5 years), stable in every variant.
+
+### WASP-28 b
+- **Established:** in Sector 70 the shape agrees with Anderson et al. (2015) within 0.8σ in every parameter (Rp/Rs 0.1σ).
+- **Likely:** Sector 42 (the shape sector by rule) is affected by systematics: reduced χ² 1.65 in the first fit, a baseline offset of +640 ppm, O − C reduced χ² 7.6 over 5 transits, and its last transit (epoch 6, near the end of the sector) 630 s early (−4.3σ, kept). Its Rp/Rs is 2.9σ above Sector 70. Contamination is negligible (CROWDSAP 0.999). The rule (first sector) is kept; Sector 70 is reported beside it.
+- **Note:** with the default 4000 MCMC steps chain/τ was 29 (< 50), because b near 0 is weakly constrained; the chain was lengthened to 12 000 steps (chain/τ 67). The results did not change.
+- **Timing:** no period change (−12 ± 13 ms/yr over 15.6 years). 25 published times in plain "BJD" (Močnik et al. 2020) are not used (selection rule).
+
+### XO-3 b
+- **Eccentric orbit** (e ≈ 0.28). The transit model is circular; a circular fit measures the sky speed during transit, so it was expected to give a/Rs about 3% lower than the true value (Kipping 2010), i.e. 6.86 instead of 7.07. TESS gives 7.04 ± 0.15 and 7.13 ± 0.15: consistent with both, because the literature error (0.31) is larger than the effect. b is not affected.
+- **Established:** TESS Rp/Rs = 0.0878 (S19) and 0.0865 (S59), smaller than Winn et al. (2008, z band) by 3.9σ and 5.7σ. Contamination is negligible (CROWDSAP 0.99). The two sectors differ by 2.0σ.
+- **Likely:** the published values themselves disagree (0.0906, Winn et al. 2008; 0.0915, Tsantaki et al. 2014; 0.08825 ± 0.00037, Wong et al. 2014, Spitzer 4.5 μm). TESS agrees with Wong et al. within 0.8σ (S19) and 3.0σ (S59).
+- **Timing: no period change**, 6.5 ± 5.6 ms/yr over 21 years (ΔBIC −2.6), stable in every variant. This disagrees with Yang & Wei (2022, PASP 134, 024401), who report a period derivative of −6.2 × 10⁻⁹ per orbit (decay timescale P/Ṗ = 1.4 Myr, i.e. Ṗ ≈ −6 × 10⁻⁹ ≈ −200 ms/yr) from TESS plus archival times. Their TESS times were 17.6 min earlier than an older ephemeris; here the published times lie within 19 min of the TESS linear ephemeris and a straight line fits all 52 times (χ²r 1.7). Not resolved here: which archival times and ephemeris they used. Two published times in BJD_TT (Wong et al. 2014) are not loaded: the loader keeps only rows labelled BJD_TDB, although the selection rule accepts BJD_TT too (open issue).
+
+### WASP-46 b
+- **Established:** shape agrees with Ciceri et al. (2016) within 0.3σ in a/Rs, b, i in both sectors; Rp/Rs is 2.6σ low in Sector 1 and 0.1σ in Sector 27 (the sectors differ by 1.8σ). CROWDSAP 0.91: 9% of the aperture flux is removed by SPOC.
+- **TESS alone:** 138 times over 8 years, a straight line fits (χ²r 0.99), dP/dt = 14 ± 10 ms/yr.
+- **With published times:** ΔBIC = 148 for a quadratic, but the period is *increasing* (+15.7 ± 1.3 ms/yr), and the fit is very poor (χ²r 14.9): 23 of 54 published times are more than 5σ from it, from all three sources in table4 (2016MNRAS.456..990C, 2017MNRAS.471..650M, 2018MNRAS.473.5126P), all in BJD_TDB. The published times alone give +175 ms/yr with χ²r 42.8. Ciceri et al. already found χ²ν = 22.7 for their own times and concluded that the timing errors are underestimated.
+- **Not established:** the period change. With errors scaled to the scatter ΔBIC falls to 5.1. An increasing period cannot be tidal decay; the likely cause is underestimated errors or systematics in the ground-based times.
 
 ---
 
