@@ -1,0 +1,74 @@
+C:\Users\rigas\OneDrive\\u0388\u03b3\u03b3\u03c1\u03b1\u03c6\u03b1\tess-transit-project\.venv\Lib\site-packages\lightkurve\prf\__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+TESS search 1/9: KELT-4 A -> 1 sectors 
+Could not resolve "Qatar-2" to a sky position.
+TESS search 2/9: Qatar-2 -> 0 sectors 
+Could not resolve "Qatar-4" to a sky position.
+TESS search 3/9: Qatar-4 -> 0 sectors 
+TESS search 4/9: WASP-103 -> 0 sectors 
+TESS search 5/9: WASP-104 -> 2 sectors 
+TESS search 6/9: WASP-47 -> 2 sectors 
+TESS search 7/9: XO-3 -> 4 sectors 
+TESS search 8/9: XO-4 -> 4 sectors 
+TESS search 9/9: XO-5 -> 2 sectors 
+Pool (as written): 40 planets
+TESS searches that failed: 0
+Already analysed but not in the pool (kept in the project, outside the sample): ['WASP-018']
+
+Planets per cell (literature + draw):
+selected_by        draw  literature
+cell                               
+P<1.5 | <5500         2           2
+P<1.5 | 5500-6250     3           1
+P<1.5 | >=6250        1           1
+1.5-3 | <5500         4           0
+1.5-3 | 5500-6250     4           0
+1.5-3 | >=6250        2           0
+3-10 | <5500          2           2
+3-10 | 5500-6250      3           0
+3-10 | >=6250         2           0
+
+Pool per cell:
+cell
+P<1.5 | <5500        5
+P<1.5 | 5500-6250    7
+P<1.5 | >=6250       2
+1.5-3 | <5500        4
+1.5-3 | 5500-6250    8
+1.5-3 | >=6250       2
+3-10 | <5500         5
+3-10 | 5500-6250     5
+3-10 | >=6250        2
+Name: count, dtype: int64
+
+Sample:
+ draw_order selected_by       pl_name              cell  pl_orbper  st_teff  n_counted  n_sectors
+          0  literature    HAT-P-12 b      3-10 | <5500   3.213060   4650.0         47        5.0
+          0  literature      TrES-1 b      3-10 | <5500   3.030070   5230.0         41        8.0
+          0  literature      WASP-4 b     P<1.5 | <5500   1.338231   5436.0         75        8.0
+          0  literature     WASP-12 b    P<1.5 | >=6250   1.091419   6265.0        107        6.0
+          0  literature     WASP-19 b P<1.5 | 5500-6250   0.788839   5616.0         87        7.0
+          0  literature     WASP-43 b     P<1.5 | <5500   0.813475   4400.0        117        5.0
+          1        draw    HAT-P-20 b     1.5-3 | <5500   2.875317   4595.0         33        5.0
+          2        draw     WASP-36 b 1.5-3 | 5500-6250   1.537366   5959.0         50        5.0
+          3        draw      WASP-3 b    1.5-3 | >=6250   1.846830   6400.0         79        7.0
+          4        draw     WASP-28 b  3-10 | 5500-6250   3.408835   6084.0         25        3.0
+          5        draw        XO-3 b     3-10 | >=6250   3.191523   6970.0         34        4.0
+          6        draw     WASP-46 b P<1.5 | 5500-6250   1.430368   5600.0         54        9.0
+          7        draw     WASP-33 b    P<1.5 | >=6250   1.219870   7430.0         29        3.0
+          8        draw      WASP-2 b     1.5-3 | <5500   2.152175   5180.0         29        2.0
+          9        draw      WASP-1 b 1.5-3 | 5500-6250   2.519945   6110.0         29        2.0
+         10        draw      KELT-3 b    1.5-3 | >=6250   2.703390   6304.0         21        2.0
+         11        draw     CoRoT-5 b  3-10 | 5500-6250   4.037896   6100.0         34        3.0
+         12        draw        XO-4 b     3-10 | >=6250   4.125080   6397.0         21        4.0
+         13        draw OGLE-TR-113 b     P<1.5 | <5500   1.432475   4790.0         22        4.0
+         14        draw     KELT-16 b P<1.5 | 5500-6250   0.968995   6236.0         24        3.0
+         15        draw      XO-2 N b     1.5-3 | <5500   2.615859   5290.0         27        3.0
+         16        draw      WASP-5 b 1.5-3 | 5500-6250   1.628428   5700.0         36        7.0
+         17        draw        XO-5 b      3-10 | <5500   4.187756   5430.0         26        2.0
+         18        draw        XO-1 b  3-10 | 5500-6250   3.941530   5750.0         94        2.0
+         19        draw      TrES-5 b     P<1.5 | <5500   1.482247   5171.0         56        8.0
+         20        draw  OGLE-TR-56 b P<1.5 | 5500-6250   1.211919   6050.0         27        3.0
+         21        draw    WASP-104 b     1.5-3 | <5500   1.755414   5475.0         81        2.0
+         22        draw     CoRoT-2 b 1.5-3 | 5500-6250   1.742994   5625.0        117        2.0
+         23        draw     WASP-11 b      3-10 | <5500   3.722470   4800.0         20        3.0

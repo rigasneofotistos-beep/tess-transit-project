@@ -2,9 +2,14 @@
 
 ## Goal
 Build a public portfolio of TESS exoplanet analyses that shows space-sector people what I can do.
-Aim: volume with speed. At least 18 planets (WASP-18 b, WASP-19 b + the 16 orbital-decay hot Jupiters
-in my plan). The series should end as a homogeneous catalogue of TESS transit times (2019–2026) that is
-useful to others (Zenodo DOI, possibly a Research Note).
+Aim: volume with speed. About 30 planets: the 7 already analysed (chosen from the literature) + 23 drawn by
+rule (selection/CRITERIA.md, selection/sample.csv; analyse in draw order, 3 per batch). Planets are grouped
+afterwards by planet/star properties, never by timing results. The series should end as a homogeneous
+catalogue of TESS transit times (2019–2026) that is useful to others (Zenodo DOI; a Research Note only if
+something stands out).
+- After each batch of 3: tell me what was made, write the teaching doc per planet, and extend the physics &
+  maths study doc (https://claude.ai/artifact/FkxLYDMPGnCd9r2rd2bBm3) with any new concept. The study doc is
+  for my own learning, not the portfolio.
 
 ## How we work
 - You write and run the code. I run, read and question it. I don't need to write code from memory.
