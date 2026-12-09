@@ -230,6 +230,7 @@ class Config:
                                     # +535 ppm (6.6 sigma) residual curvature, at 1.5 x T14 none (checks/wasp12_window_test.py)
     mask_factor: float = 1.5        # transit mask = mask_factor x T14
     bin_min: float = 2              # phase-bin width for fitting / MCMC [min]
+    fit_max_nfev: int | None = None  # least-squares evaluation limit (stages 4 and 6); None = scipy default
     timing_half: float | None = None   # default: T14/2 + T14
     timing_need: float | None = None   # default: T14/2 + 0.025 d (ingress/egress plus a little baseline)
     timing_sectors: list | None = None  # None = all SPOC sectors at this cadence
@@ -436,7 +437,8 @@ class Run:
         p0 = [0.0, c.lit["Rp/Rs"][0], c.lit["a/Rs"][0], c.lit["b"][0], 1.0]
         lo = [-0.02, c.bounds_k[0], c.bounds_a[0], 0.0, c.bounds_f0[0]]
         hi = [0.02, c.bounds_k[1], c.bounds_a[1], 1.0, c.bounds_f0[1]]
-        popt, pcov = curve_fit(f, xb, yb, p0=p0, sigma=eb, absolute_sigma=True, bounds=(lo, hi))
+        popt, pcov = curve_fit(f, xb, yb, p0=p0, sigma=eb, absolute_sigma=True, bounds=(lo, hi),
+                               max_nfev=c.fit_max_nfev)
         res = yb - f(xb, *popt)
         chi2r = np.sum((res / eb) ** 2) / (len(xb) - len(popt))
         perr = np.sqrt(np.diag(pcov)) * np.sqrt(max(chi2r, 1))
@@ -500,7 +502,8 @@ class Run:
 
         lo = [c.bounds_k[0], c.bounds_a[0], 0.0, c.bounds_f0[0]]
         hi = [c.bounds_k[1], c.bounds_a[1], 1.0, c.bounds_f0[1]]
-        p6, _ = curve_fit(m6, xb, yb, p0=list(self.p4[1:]), sigma=eb, absolute_sigma=True, bounds=(lo, hi))
+        p6, _ = curve_fit(m6, xb, yb, p0=list(self.p4[1:]), sigma=eb, absolute_sigma=True, bounds=(lo, hi),
+                               max_nfev=c.fit_max_nfev)
         chi2r = np.sum(((yb - m6(xb, *p6)) / eb) ** 2) / (len(xb) - 4)
         ebs = eb * np.sqrt(max(chi2r, 1))
         print(f"Least-squares reduced chi2 = {chi2r:.2f} -> bin errors scaled by {np.sqrt(max(chi2r, 1)):.2f}")
