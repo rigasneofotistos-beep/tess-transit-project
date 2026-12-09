@@ -1,4 +1,4 @@
-r"""Run: .venv\Scripts\python.exe checks\shape_second_sector.py [hat-p-20] [wasp-36] [wasp-28] [xo-3] [wasp-46] [wasp-33] [wasp-2] [wasp-1]
+r"""Run: .venv\Scripts\python.exe checks\shape_second_sector.py [hat-p-20] [wasp-36] [wasp-28] [xo-3] [wasp-46] [wasp-33] [wasp-2] [wasp-1] [kelt-3] [corot-5] [xo-4]
 
 Transit shape (Stages 1-7) in a second, independent sector, to tell a sector-specific problem from a real
 disagreement with the literature. Same Config as the planet notebook except the sector. Not tuned: the result
@@ -10,6 +10,8 @@ import matplotlib
 matplotlib.use("Agg")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tess_pipeline as tp
+from dataclasses import replace
+from nbconfig import notebook_config, ROOT
 
 LIT = "data/literature/ivshina_winn2022_table4.csv"
 CONFIGS = {
@@ -49,11 +51,21 @@ CONFIGS = {
                    # default 4000 steps gave chain/tau = 49 (< 50), as in S57 (b near 0); longer chain
                    nsteps=12000, burn=3000),
 }
+# From batch 4 on: the Config is read from the planet notebook and only the sector is changed (no copied values)
+SECOND = {  # slug: (notebook, second sector, reason)
+    "kelt-3": ("planets/KELT-3b.ipynb", 48, "the only other 120-s sector"),
+    "corot-5": ("planets/CoRoT-5b.ipynb", 33, "the next sector"),
+    "xo-4": ("planets/XO-4b.ipynb", 47, "the next sector"),
+}
+for slug, (nb, sec, why) in SECOND.items():
+    CONFIGS[slug] = replace(notebook_config(ROOT / nb), sector=sec)
+
 only = sys.argv[1:]
 for slug, kw in CONFIGS.items():
     if only and slug not in only:
         continue
-    print(f"\n==================== {slug} sector {kw['sector']}")
-    run = tp.Run(tp.Config(**kw))
+    cfg = kw if isinstance(kw, tp.Config) else tp.Config(**kw)
+    print(f"\n==================== {slug} sector {cfg.sector}")
+    run = tp.Run(cfg)
     run.stage1_data(); run.stage2_bls(); run.stage3_select(); run.stage4_first_fit()
     run.stage5_ephemeris(); run.stage6_mcmc(); run.stage7_results()

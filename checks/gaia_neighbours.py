@@ -79,8 +79,11 @@ for slug, cfg in all_planet_configs().items():
     if tgt.ruwe > 1.4: flag.append("RUWE > 1.4")
     if ratio(21) > 0.01 and crowd > 0.99: flag.append("neighbour flux > 1% within 21\" but CROWDSAP > 0.99")
     print(f"{slug:9s} RUWE {tgt.ruwe:5.2f} | Tmag {tgt.tmag:5.2f} (TIC {tic_tmag:5.2f}) | {len(close)} within 21\" "
-          f"| neighbour flux/target: 21\" {ratio(21):.4f}, 42\" {ratio(42):.4f} | 1-CROWDSAP {1 - crowd:.4f}"
+          f"| neighbour flux/target: 21\" {ratio(21):.4f}, 42\" {ratio(42):.4f}, 63\" {ratio(63):.4f} | 1-CROWDSAP {1 - crowd:.4f}"
           + (f" | FLAG: {'; '.join(flag)}" if flag else ""), flush=True)
+    # bright neighbours further out matter too: their PRF wings reach the aperture (XO-4: star at 44", dT 2.4)
+    for _, s in nb[(nb.sep_arcsec >= 21) & (nb.tmag - tgt.tmag < 3)].sort_values("sep_arcsec").iterrows():
+        print(f"           bright neighbour {s.sep_arcsec:5.1f}\"  dT = {s.tmag - tgt.tmag:+5.2f}")
     for _, s in close.iterrows():
         print(f"           neighbour {s.sep_arcsec:5.1f}\"  dT = {s.tmag - tgt.tmag:+5.2f}  RUWE {s.ruwe:.2f}")
 

@@ -20,6 +20,9 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [WASP-33 b](#wasp-33-b) | `planets/WASP-33b.ipynb` | Pulsating A star (reduced χ² 37 without a pulsation model); no period change (−2.2 ± 1.1 ms/yr, ΔBIC 0); Rp/Rs 4σ below a no-gravity-darkening fit of the same data, but within 1σ of three other analyses |
 | [WASP-2 b](#wasp-2-b) | `planets/WASP-2b.ipynb` | No period change (4.1 ± 3.6 ms/yr); TESS Rp/Rs 2.5–3.6% smaller than Southworth et al. (2010), 3–4σ, in two sectors; an uncatalogued close companion explains only part of it |
 | [WASP-1 b](#wasp-1-b) | `planets/WASP-1b.ipynb` | Shape agrees with Maciejewski et al. (2014) within 1σ in two sectors; no significant period change (ΔBIC 3.8) |
+| [KELT-3 b](#kelt-3-b) | `planets/KELT-3b.ipynb` | Shape agrees with Pepper et al. (2013) within 1.1σ in two sectors; no period change (16 ± 14 ms/yr) |
+| [CoRoT-5 b](#corot-5-b) | `planets/CoRoT-5b.ipynb` | Faintest target (Tmag 13.5) in a crowded field: TESS does not constrain the shape (Rp/Rs error 17× the literature); no period change |
+| [XO-4 b](#xo-4-b) | `planets/XO-4b.ipynb` | Rp/Rs differs between sectors by the change in SPOC's crowding correction (a star 44″ away); ΔBIC 11 for a period change that is not robust |
 
 **Setup:** Python 3.12, `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`.
 
@@ -202,6 +205,9 @@ From here on the planets are not chosen by me. `selection/CRITERIA.md` (written 
 | 7 | WASP-33 b | 1.22 | 7166 | 18 | Rp/Rs −4.3σ; others ≤ 0.8σ (Kálmán et al. 2022, no gravity darkening) | 51 (5.0 yr) | −0.3 ± 9.6 | 80 (17.7 yr) | −2.2 ± 1.1 | 0.1 |
 | 8 | WASP-2 b | 2.15 | 5150 | 54 | Rp/Rs −3.9σ; others ≤ 0.7σ (Southworth et al. 2010) | 12 (2.1 yr) | 170 ± 2470 | 41 (17.9 yr) | 4.1 ± 3.6 | −2.4 |
 | 9 | WASP-1 b | 2.52 | 6160 | 57 | all ≤ 1.0σ (Maciejewski et al. 2014) | 16 (2.1 yr) | −80 ± 3980 | 45 (18.1 yr) | 13.5 ± 4.9 | 3.8 |
+| 10 | KELT-3 b | 2.70 | 6306 | 21 | all ≤ 1.1σ (Pepper et al. 2013) | 17 (2.1 yr) | 4400 ± 2400 | 38 (9.9 yr) | 16.5 ± 13.5 | −2.1 |
+| 11 | CoRoT-5 b | 4.04 | 6100 | 6 | all ≤ 0.8σ, but errors 12–17× larger (Raetz et al. 2019) | 15 (6.1 yr) | 49 ± 370 | 49 (17.2 yr) | 36 ± 23 | −1.3 |
+| 12 | XO-4 b | 4.13 | 6390 | 20 | Rp/Rs −2.5σ; others ≤ 0.6σ (Villanueva et al. 2016) | 21 (4.1 yr) | 206 ± 129 | 42 (16.2 yr) | −47 ± 12 | 11.1 |
 
 Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 
@@ -216,6 +222,9 @@ Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 | WASP-33 b | −2.2 ± 1.1 (χ²r 6.6) | −2.2 ± 2.7 (ΔBIC −3.7) | −2.3 ± 1.1 (2 removed) | −0.7 ± 3.3 (χ²r 8.4) |
 | WASP-2 b | 4.1 ± 3.6 (χ²r 2.0) | 4.1 ± 5.0 | 4.1 ± 3.6 (none removed) | −10 ± 19 |
 | WASP-1 b | 13.5 ± 4.9 (χ²r 1.6, ΔBIC 3.8) | 13.5 ± 6.2 (ΔBIC 1.0) | 13.5 ± 4.9 (none removed) | 26 ± 31 |
+| KELT-3 b | 16.4 ± 13.5 (χ²r 2.3) | 16.4 ± 20.2 | 16.4 ± 13.5 (none removed) | 306 ± 142 |
+| CoRoT-5 b | 36.5 ± 22.7 (χ²r 0.8) | 36.5 ± 20.2 (errors × 0.89) | 36.5 ± 22.7 (none removed) | −69 ± 253 |
+| XO-4 b | −47.1 ± 12.2 (χ²r 3.6, ΔBIC 11.1) | −47.1 ± 23.3 (ΔBIC 0.4) | −41.5 ± 12.2 (1 removed, ΔBIC 7.7) | 251 ± 307 (χ²r 5.8) |
 
 Transit shape in a second, independent sector (`checks/shape_second_sector.py`), to separate a sector problem from a real disagreement:
 
@@ -237,6 +246,12 @@ Transit shape in a second, independent sector (`checks/shape_second_sector.py`),
 | WASP-2 b | 81 | 0.1295 ± 0.0010 | 7.86 ± 0.17 | 0.733 ± 0.014 | |
 | WASP-1 b | 57 | 0.1041 ± 0.0005 | 5.66 ± 0.11 | 0.17 ± 0.11 | 0.10362 ± 0.00075 |
 | WASP-1 b | 84 | 0.1033 ± 0.0004 | 5.71 ± 0.05 | 0.09 ± 0.07 | |
+| KELT-3 b | 21 | 0.0944 ± 0.0004 | 5.77 ± 0.10 | 0.652 ± 0.016 | 0.0939 ± 0.0011 |
+| KELT-3 b | 48 | 0.0940 ± 0.0004 | 5.92 ± 0.09 | 0.625 ± 0.016 | |
+| CoRoT-5 b | 6 | 0.116 ± 0.014 | 12.0 ± 2.9 | 0.47 ± 0.36 | 0.1155 ± 0.0008 |
+| CoRoT-5 b | 33 | 0.115 ± 0.010 | 11.2 ± 3.2 | 0.66 ± 0.28 | |
+| XO-4 b | 20 | 0.0856 ± 0.0004 | 7.67 ± 0.13 | 0.15 ± 0.11 | 0.08712 ± 0.00049 |
+| XO-4 b | 47 | 0.0868 ± 0.0003 | 7.71 ± 0.11 | 0.13 ± 0.10 | |
 
 ### HAT-P-20 b
 A K3 dwarf with a star 1.1 mag fainter (i band) 6.9″ away, inside one TESS pixel. SPOC's crowding value CROWDSAP = 0.79 matches the TIC: the neighbour (TIC 26826072, Tmag 11.76, 1.47 mag fainter) gives 10^(−1.47/2.5)/(1 + 10^(−1.47/2.5)) = 20.5% of the aperture flux, so PDCSAP removes it once, as it should (a duplicate TIC entry of the neighbour is not counted twice; that would give CROWDSAP ≈ 0.66).
@@ -331,10 +346,37 @@ WASP-2 is a K1 dwarf with a faint star 0.76″ away (Daemgen et al. 2009). That 
   - the MCMC mixed slowly: chain/τ was 31 and 49 with 4000 steps. Both chains were lengthened to 12 000 steps (chain/τ 76 and 124). The results did not change beyond 0.1σ.
 - **Timing: not a detection.** The fit gives 13.5 ± 4.9 ms/yr (2.8σ, *increasing* period) with ΔBIC 3.8, falling to 1.0 with errors scaled. An increasing period would not be tidal decay anyway.
 
+### KELT-3 b
+- **Established:** the shape agrees with Pepper et al. (2013) within 1.1σ in both sectors (S21, S48), and the two sectors agree with each other (Rp/Rs within 0.7σ).
+- **Established:** the period from S21 alone (2.703252 ± 0.000042 d) is 3.2σ below the literature. The S21 ephemeris predicted S48 54 min late (3.3σ); the widened scan found all 8 transits. S48 alone gives a period within 0.6σ of the literature. The injection test gives time pulls with std 1.13 for this star, so the quoted timing errors are not too small. The cause in S21 is **open** (hypothesis: one or two transits affected by a systematic; not investigated).
+- A star 3.2″ away (ΔT = 3.8, 3% of the flux) is in the TIC; SPOC removes 3.5%. Consistent.
+- **Timing:** no period change (16.5 ± 13.5 ms/yr over 9.9 years).
+- **Literature 2023–2026:** no claim of a period change; recent periods agree to 10⁻⁶ d (Knudstrup et al. 2024; Exoplanet Watch).
+
+### CoRoT-5 b
+- **The faintest target so far** (Tmag 13.5; scatter 12,400 ppm per 2 min), in a crowded CoRoT field. SPOC attributes **49.5%** of the aperture flux to other stars (CROWDSAP 0.505); Gaia finds stars as bright as ΔT = 0.65 at 29″. Rp/Rs therefore rests on SPOC's crowding model: an error of 0.05 in CROWDSAP changes the depth by ~10% and Rp/Rs by ~5%.
+- **Established:** one sector does not constrain the shape. Rp/Rs = 0.116 ± 0.014 (S6) and 0.115 ± 0.010 (S33), b = 0.47 ± 0.36 and 0.66 ± 0.28. All parameters are within 0.8σ of Raetz et al. (2019), but with errors 12–17 times theirs this agreement says little.
+- **MCMC:** chain/τ was 15 with 4000 steps; the b–a/Rs degeneracy is long (τ up to 844 steps). 60,000 steps give chain/τ 71.
+- **Established:** the period from S33 alone is 4.3σ from the literature (S6: 0.3σ). Injection pulls for this star have std 1.19 (19 times), so this is not explained by the quoted errors. **Open.**
+- **Timing:** no period change (36 ± 23 ms/yr over 17.2 years, χ²r 0.8).
+- **Literature 2023–2026:** Klagyivik et al. (2021) refined the ephemeris with S6 and S33 and found no timing variations. No later claim found.
+
+### XO-4 b
+- **Established:** Rp/Rs = 0.0856 ± 0.0004 in S20, 2.5σ below Villanueva et al. (2016); 0.0868 ± 0.0003 in S47, 0.6σ. The two sectors differ by 2.3σ. a/Rs, b, i agree within 0.8σ in both.
+- **Likely cause: SPOC's crowding correction changes between sectors.** CROWDSAP is 0.956 (S20), 0.926 (S47), 0.955 (S60), 0.962 (S74). The corrected depth scales as 1/CROWDSAP, so Rp/Rs scales as 1/√CROWDSAP: √(0.956/0.926) = 1.016, which predicts 0.0870 for S47 from S20 (measured 0.0868). The contaminating light comes from a star **44″ away (2 pixels), ΔT = 2.4 (11% of XO-4's flux)**: only its PSF wings reach the aperture, by an amount that depends on each sector's aperture. Gaia finds nothing else above 0.2% within 42″. So TESS Rp/Rs for this star carries a ~1% systematic from the crowding model, larger than its statistical error.
+- **b near 0** (0.15 ± 0.11): one-sided posterior; MCMC lengthened to 12,000 steps (chain/τ 28 → 68).
+- **Timing: not a detection.** Published + TESS times give ΔBIC 11.1 and dP/dt = −47 ± 12 ms/yr. But:
+  - the reduced χ² is 3.6; with errors scaled by √χ²r, ΔBIC falls to 0.4;
+  - one published time (Villanueva et al. 2016) is 7.3σ off; without it ΔBIC is 7.7;
+  - TESS alone gives the opposite sign (+206 ± 129 ms/yr).
+
+  Same pattern as WASP-46 b: scatter between sources, not a period change. Villanueva et al. (2016) already noted a ~2000 s timing deviation in their own data that they did not consider astrophysical.
+- **Literature 2023–2026:** no claim of a period change found.
+
 ---
 
 ## Pipeline checks: injection-recovery and red noise
-Agreement with the literature is a check, not proof that the quoted errors are right. Two tests on all 15 planets of the sample so far (main sector, notebook Config unchanged):
+Agreement with the literature is a check, not proof that the quoted errors are right. Two tests on all planets so far (15, extended to 18 with batch 4) (main sector, notebook Config unchanged):
 
 - **Injection-recovery** (`checks/injection_recovery.py`). The real transits are divided out with the saved MCMC model. A planet of exactly that shape is injected at four other phases (0.22, 0.28, 0.72, 0.78 P; away from the transit and the secondary eclipse). Stages 1–6 then run unchanged on real TESS noise with known truth. Pull = (recovered − true) / quoted error, which should scatter with standard deviation 1.
 - **Red-noise β** (`checks/red_noise_beta.py`, Winn et al. 2008 time averaging over 10–30 min bins of the unbinned residuals). β = 1 means white noise. From now on Stage 7 prints β and saves it in the results JSON. It is reported only; no error is changed by it.
@@ -356,16 +398,19 @@ Agreement with the literature is a check, not proof that the quoted errors are r
 | WASP-46 b | 70 | 1.00 ± 0.08 | 1.12 | 1.01 | 0.94 |
 | WASP-4 b | 77 | 0.97 ± 0.08 | 1.04 | 1.05 | 0.97 |
 | XO-3 b | 30 | 1.23 ± 0.16 | 1.00 | 1.01 | 1.01 |
+| KELT-3 b | 35 | 1.13 ± 0.14 | 1.16 | 1.11 | 1.12 |
+| CoRoT-5 b | 19 | 1.19 ± 0.20 | 1.00 | 0.96 | 0.94 |
+| XO-4 b | 24 | 0.76 ± 0.11 | 1.11 | 1.01 | 1.06 |
 
 ![Injection-recovery](figures/checks/injection_recovery.png)
 
 **Established:**
-- Transit times are unbiased: the mean time pull is −0.01 over 787 injected transits.
-- Pooled over all planets, the transit-time errors are about 25% too small: the pull std is 1.27.
+- Transit times are unbiased: the mean time pull is −0.01 over 865 injected transits (18 planets).
+- Pooled over all planets, the transit-time errors are about 25% too small: the pull std is 1.25 (1.27 for the first 15).
 - For WASP-33 b (pulsations) the time errors are 2.4× too small, even after the per-transit χ² scaling. The errors on Rp/Rs and P are also about 2× too small there (pull rms 2.0 and 2.05).
 
 **Likely:**
-- A small shape bias: mean pulls −0.32 (Rp/Rs), +0.26 (a/Rs) and −0.22 (b) over 60 injections. These injections are not independent (4 per planet share noise and truth), so this is not yet significant. If real, it is a fraction of 1σ.
+- A small shape bias: mean pulls −0.30 (Rp/Rs), +0.17 (a/Rs) and −0.15 (b) over 72 injections (18 planets). These injections are not independent (4 per planet share noise and truth), so this is not yet significant. If real, it is a fraction of 1σ.
 - The pooled time-error excess is driven by a few planets. In the others the pulls are consistent with 1.
 
 **Hypothesis:** β is a poor predictor of the timing errors (correlation r = 0.48). HAT-P-20 b and WASP-28 b have β ≈ 1.8–2.4 also out of transit, so it is not a model mismatch, yet their time pulls are ≈ 1 or below. Two possible reasons:
@@ -400,6 +445,8 @@ The neighbour flux sums are **upper limits**: every star inside the radius is co
 - **WASP-2: RUWE 1.57 (> 1.4).** This independently points to an unresolved companion, consistent with the known 0.76″ star (see [WASP-2 b](#wasp-2-b)).
 - **WASP-36: neighbour flux 5.2% within 21″, while SPOC removes 0.7%.** All neighbours are in the TIC (closest 4.8″, Tmag 16.49 = 1.9% of the target). With the aperture taken into account, at most ~1% may be unaccounted, which is ≤ 0.5% on Rp/Rs. That is far below the 5% disagreement with Smith et al. (2012), so it does not explain it.
 - **HAT-P-20:** neighbour flux 21.2% within 21″ and 1 − CROWDSAP 21.3%. The two agree.
+- **XO-4:** a star 44″ away (ΔT 2.4) is outside the 21″/42″ sums but explains SPOC's 4–7% crowding correction and its change between sectors (see [XO-4 b](#xo-4-b)). Since batch 4 the check also prints the 63″ sum and every neighbour within 3 mag beyond 21″.
+- **CoRoT-5:** crowded field; neighbours within 42″ add up to 2× the target's flux, and SPOC removes 49.5%.
 - **All other stars:** RUWE < 1.4 and no flag.
 
 **A pipeline bug found on the way:** in one WASP-1 injection the χ² around a transit minimum was not convex. The fitted parabola then had c₂ < 0, the mid-time error was NaN, and the ephemeris fit failed. Such a transit is now skipped, like a minimum at the scan edge. No saved transit-time file contained a NaN, so no published result changes.
