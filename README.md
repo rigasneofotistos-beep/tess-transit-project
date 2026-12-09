@@ -376,6 +376,32 @@ The injection test measures the timing errors directly; β does not.
 
 **Not changed yet:** no published error has been changed. Whether to inflate the catalogue times per planet by the injection pull std is a decision for the homogeneous catalogue (v1.0).
 
+### Unit tests and reproducibility
+- **Unit tests** (`tests/test_pipeline.py`, run with `.venv\Scripts\python.exe -m pytest tests -q`). There are 20 tests, each against an independent result:
+  - the transit model with u1 = u2 = 0 matches the exact circle-overlap area to 0.2% of the depth, for k 0.05–0.15 and b 0–0.95;
+  - a small planet at the disc centre has depth k²/(1 − u1/3 − u2/6);
+  - the model is flat outside first and last contact and has no secondary eclipse;
+  - the phase formula wraps correctly and binning uses 1/σ² weights;
+  - β is 1 for white noise;
+  - transit times from a seeded simulation are unbiased, with pull std between 0.8 and 1.2;
+  - an injected dP/dt is recovered.
+- **Reproducibility** (`checks/reproducibility.py`). All 15 planet notebooks were re-executed from a clean kernel. Every number in the 56 results files is **identical** to the committed version (largest relative difference 0), and so are all transit times. The only change is the new `beta_red` keys from Stage 7.
+
+### Gaia DR3 neighbours (report only)
+`checks/gaia_neighbours.py` lists, for every target:
+- the target's RUWE;
+- the Gaia DR3 sources within 63″ (3 pixels), with TESS magnitudes from Stassun et al. (2019);
+- the SPOC CROWDSAP.
+
+Output: `results/gaia_neighbours.csv`. No fit uses it.
+
+The neighbour flux sums are **upper limits**: every star inside the radius is counted in full, while SPOC uses the real aperture and PRF.
+
+- **WASP-2: RUWE 1.57 (> 1.4).** This independently points to an unresolved companion, consistent with the known 0.76″ star (see [WASP-2 b](#wasp-2-b)).
+- **WASP-36: neighbour flux 5.2% within 21″, while SPOC removes 0.7%.** All neighbours are in the TIC (closest 4.8″, Tmag 16.49 = 1.9% of the target). With the aperture taken into account, at most ~1% may be unaccounted, which is ≤ 0.5% on Rp/Rs. That is far below the 5% disagreement with Smith et al. (2012), so it does not explain it.
+- **HAT-P-20:** neighbour flux 21.2% within 21″ and 1 − CROWDSAP 21.3%. The two agree.
+- **All other stars:** RUWE < 1.4 and no flag.
+
 **A pipeline bug found on the way:** in one WASP-1 injection the χ² around a transit minimum was not convex. The fitted parabola then had c₂ < 0, the mid-time error was NaN, and the ephemeris fit failed. Such a transit is now skipped, like a minimum at the scan edge. No saved transit-time file contained a NaN, so no published result changes.
 
 ---
