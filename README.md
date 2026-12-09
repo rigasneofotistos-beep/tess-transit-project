@@ -26,6 +26,9 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [OGLE-TR-113 b](#ogle-tr-113-b) | `planets/OGLE-TR-113b.ipynb` | 94% of the aperture light is from other stars: Rp/Rs 4–5σ above the literature; single transits too noisy to time, so the pipeline's "period change" (ΔBIC 147) is spurious; sector-stacked times show none |
 | [KELT-16 b](#kelt-16-b) | `planets/KELT-16b.ipynb` | Shape agrees with Oberst et al. (2017) within 0.8σ in two sectors; dP/dt = −17 ± 8 ms/yr (2.2σ, ΔBIC 0.5): not a detection |
 | [XO-2N b](#xo-2n-b) | `planets/XO-2Nb.ipynb` | Shape agrees within 1.6σ in two sectors; no period change with TESS (7.6 ± 5.5 ms/yr), against a published decay claim (−13 ± 2 ms/yr) |
+| [WASP-5 b](#wasp-5-b) | `planets/WASP-5b.ipynb` | Shape agrees within 1.7σ in two sectors; no period change over 20 years (0.7 ± 1.2 ms/yr) |
+| [XO-5 b](#xo-5-b) | `planets/XO-5b.ipynb` | TESS prefers a more central transit (b 0.24 vs 0.55, 1.7σ) in both sectors; no period change |
+| [XO-1 b](#xo-1-b) | `planets/XO-1b.ipynb` | Rp/Rs 2.5% smaller than Torres et al. (2008) (−4.3σ, −2.0σ); weak period trend (ΔBIC 6.3) that goes away with scaled errors |
 
 **Setup:** Python 3.12, `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`.
 
@@ -214,6 +217,9 @@ From here on the planets are not chosen by me. `selection/CRITERIA.md` (written 
 | 13 | OGLE-TR-113 b | 1.43 | 4790 | 63 | Rp/Rs +4.1σ; others ≤ 1.1σ (Hoyer et al. 2016) | 47 (2.9 yr), **unreliable** | (3250 ± 1580) | 69 (23.9 yr) | (−32 ± 3) | (147) |
 | 14 | KELT-16 b | 0.97 | 6236 | 15 | all ≤ 0.5σ (Oberst et al. 2017) | 65 (3.0 yr) | −21 ± 44 | 89 (7.3 yr) | −17.3 ± 7.7 | 0.5 |
 | 15 | XO-2N b | 2.62 | 5332 | 20 | Rp/Rs +1.6σ; others ≤ 0.4σ (Crouzet et al. 2012) | 24 (3.1 yr) | 302 ± 177 | 51 (18.1 yr) | 7.6 ± 5.5 | −2.0 |
+| 16 | WASP-5 b | 1.63 | 5700 | 2 | all ≤ 1.7σ (Southworth et al. 2009) | 87 (7.9 yr) | 14.8 ± 8.9 | 112 (20.0 yr) | 0.7 ± 1.2 | −4.4 |
+| 17 | XO-5 b | 4.19 | 5510 | 47 | Rp/Rs −2.4σ; others ≤ 1.7σ (Burke et al. 2008) | 8 (1.0 yr) | −4800 ± 27500 | 34 (19.1 yr) | 21 ± 15 | −1.5 |
+| 18 | XO-1 b | 3.94 | 5750 | 24 | Rp/Rs −4.3σ; others ≤ 0.9σ (Torres et al. 2008) | 8 (2.1 yr) | −410 ± 5150 | 102 (18.0 yr) | −9.8 ± 3.0 | 6.3 |
 
 OGLE-TR-113 b: the per-transit TESS times and the fits built on them are shown in brackets because they are not valid (see [OGLE-TR-113 b](#ogle-tr-113-b)).
 
@@ -236,6 +242,9 @@ Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 | OGLE-TR-113 b | (−31.9 ± 2.6, χ²r 26, ΔBIC 147) | (−31.9 ± 13.3, ΔBIC 1.6) | (−9.7 ± 2.7, 5 removed) | −2.4 ± 5.0 (χ²r 2.2, ΔBIC −2.9) |
 | KELT-16 b | −17.3 ± 7.7 (χ²r 1.0) | −17.3 ± 7.7 | −17.3 ± 7.7 (none removed) | −17 ± 46 |
 | XO-2N b | 7.6 ± 5.5 (χ²r 3.0) | 7.6 ± 9.6 | 7.6 ± 5.5 (none removed) | −44 ± 10 (χ²r 1.8, ΔBIC 16.0) |
+| WASP-5 b | 0.7 ± 1.2 (χ²r 1.5) | 0.7 ± 1.4 | 0.7 ± 1.2 (none removed) | −16 ± 13 (χ²r 2.9) |
+| XO-5 b | 21 ± 15 (χ²r 1.1) | 21 ± 15 | 21 ± 15 (none removed) | −324 ± 152 |
+| XO-1 b | −9.8 ± 3.0 (χ²r 3.2, ΔBIC 6.3) | −9.8 ± 5.3 (ΔBIC −1.2) | −9.6 ± 3.0 (1 removed, ΔBIC 5.9) | 18 ± 11 (χ²r 3.4) |
 
 Transit shape in a second, independent sector (`checks/shape_second_sector.py`), to separate a sector problem from a real disagreement:
 
@@ -269,6 +278,12 @@ Transit shape in a second, independent sector (`checks/shape_second_sector.py`),
 | KELT-16 b | 41 | 0.1081 ± 0.0006 | 3.31 ± 0.08 | 0.22 ± 0.12 | |
 | XO-2N b | 20 | 0.1047 ± 0.0010 | 8.10 ± 0.27 | 0.22 ± 0.14 | 0.10304 ± 0.00037 |
 | XO-2N b | 47 | 0.1037 ± 0.0007 | 8.12 ± 0.17 | 0.16 ± 0.12 | |
+| WASP-5 b | 2 | 0.1083 ± 0.0006 | 5.73 ± 0.13 | 0.18 ± 0.12 | 0.1110 ± 0.0014 |
+| WASP-5 b | 29 | 0.1095 ± 0.0007 | 5.72 ± 0.15 | 0.21 ± 0.13 | |
+| XO-5 b | 47 | 0.0984 ± 0.0010 | 11.37 ± 0.44 | 0.24 ± 0.16 | 0.106 ± 0.003 |
+| XO-5 b | 60 | 0.1000 ± 0.0013 | 11.27 ± 0.48 | 0.25 ± 0.16 | |
+| XO-1 b | 24 | 0.1293 ± 0.0006 | 11.24 ± 0.24 | 0.21 ± 0.11 | 0.1326 ± 0.0005 |
+| XO-1 b | 51 | 0.1307 ± 0.0008 | 10.97 ± 0.31 | 0.31 ± 0.09 | |
 
 ### HAT-P-20 b
 A K3 dwarf with a star 1.1 mag fainter (i band) 6.9″ away, inside one TESS pixel. SPOC's crowding value CROWDSAP = 0.79 matches the TIC: the neighbour (TIC 26826072, Tmag 11.76, 1.47 mag fainter) gives 10^(−1.47/2.5)/(1 + 10^(−1.47/2.5)) = 20.5% of the aperture flux, so PDCSAP removes it once, as it should (a duplicate TIC entry of the neighbour is not counted twice; that would give CROWDSAP ≈ 0.66).
@@ -419,10 +434,28 @@ WASP-2 is a K1 dwarf with a faint star 0.76″ away (Daemgen et al. 2009). That 
   - TESS times are ~2 min **later** than the linear ephemeris of the published times, in all three sectors (sector-stacked O − C +2.4, +1.7, +2.5 min, each ± 0.3–0.4). A shrinking orbit would make them earlier.
 - **Disagreement with the literature:** Yalçınkaya et al. (2024, arXiv:2403.17690) report a decay of −12.95 ± 1.85 ms/yr for XO-2 b and ask for confirmation. With TESS we find +7.6 ± 5.5, 3.5σ from their value. **Open.** Hypotheses, not tested: a timing systematic between sources (χ²r 1.8–3 even without TESS), or a different set of published times (they include their own observations).
 
+
+### WASP-5 b
+- **Established:** Rp/Rs = 0.1083 ± 0.0006 (S2, −1.7σ from Southworth et al. 2009) and 0.1095 ± 0.0007 (S29, −1.0σ); a/Rs, b, i within 1.5σ. Southworth et al. give no b; b = 0.397 is derived from their a/Rs and i. Triaud et al. (2010) give b = 0.37 (+0.11/−0.06), also 1.3σ from ours (0.18 ± 0.12). Crowding is negligible (CROWDSAP 0.993, 0.991).
+- **MCMC:** chain/τ 32 → 74 with 12,000 steps.
+- **Timing: no period change.** Published + TESS times over 20 years: 0.7 ± 1.2 ms/yr, ΔBIC −4.4. TESS alone (7 sectors, 7.9 yr): 14.8 ± 8.9.
+- **A constant offset:** in all seven sectors the stacked TESS times are 1.6–2.2 min **earlier** than the linear ephemeris of the published times alone (χ² 75 for 7 sectors). The offset does not grow with time, so it is not a period change: the published-only ephemeris is shifted, or the published times carry a timing offset. Open; the same size as XO-2N's offset (+2 min, but later).
+
+### XO-5 b
+- **BLS needed a wider period range** (`period_range=(1.0, 5.0)`; P = 4.19 d is outside the default 0.5–3 d). The first run without it locked on P/2 and was discarded; it is the same setting as for XO-4 b and CoRoT-5 b.
+- **Shape:** Rp/Rs = 0.0984 ± 0.0010 (S47, −2.4σ from Burke et al. 2008), a/Rs = 11.4 ± 0.4 (+1.7σ), b = 0.24 ± 0.16 (−1.7σ). S60 gives the same (0.1000, 11.27, 0.25). Smith (2015) give b = 0.55 ± 0.03, 2.0σ from ours. **Likely** the b–a/Rs–k correlation: a more central transit needs a larger a/Rs and a smaller k for the same duration and depth. Only 5 transits per sector; reported, not resolved.
+- **MCMC:** chain/τ 28 → 72 with 12,000 steps.
+- **Timing:** 21 ± 15 ms/yr (ΔBIC −1.5), no change. Stacked O − C against the published ephemeris: +1.5 ± 0.5 and +2.5 ± 0.6 min (χ² 4.9 for 2).
+
+### XO-1 b
+- **BLS:** same period-range fix as XO-5 b.
+- **Rp/Rs:** 0.1293 ± 0.0006 (S24) and 0.1307 ± 0.0008 (S51): −4.3σ and −2.0σ from Torres et al. (2008, 0.1326 ± 0.0005), but 1.9σ and 0.1σ from Holman et al. (2006, 0.1310 ± 0.0006) and within 1.1σ of a TESS analysis (Patel & Espinoza 2022, 0.1315). Crowding is small (CROWDSAP 0.974, 0.981). The published values differ among themselves by more than their errors; ours sits inside their spread.
+- **MCMC:** chain/τ 28 → 61 with 12,000 steps.
+- **Timing: not a detection.** Published + TESS: −9.8 ± 3.0 ms/yr (3.3σ), ΔBIC 6.3, χ²r 3.2. With errors scaled by √χ²r: −9.8 ± 5.3, ΔBIC −1.2. Published times alone: +18 ± 11. The χ²r of 3.2 comes from the 94 published times (χ²r 3.4 alone), not from TESS.
 ---
 
 ## Pipeline checks: injection-recovery and red noise
-Agreement with the literature is a check, not proof that the quoted errors are right. Two tests on all planets so far (15, extended to 18 with batch 4 and 21 with batch 5) (main sector, notebook Config unchanged):
+Agreement with the literature is a check, not proof that the quoted errors are right. Two tests on all planets so far (15, extended to 18 with batch 4, 21 with batch 5 and 24 with batch 6) (main sector, notebook Config unchanged):
 
 - **Injection-recovery** (`checks/injection_recovery.py`). The real transits are divided out with the saved MCMC model. A planet of exactly that shape is injected at four other phases (0.22, 0.28, 0.72, 0.78 P; away from the transit and the secondary eclipse). Stages 1–6 then run unchanged on real TESS noise with known truth. Pull = (recovered − true) / quoted error, which should scatter with standard deviation 1.
 - **Red-noise β** (`checks/red_noise_beta.py`, Winn et al. 2008 time averaging over 10–30 min bins of the unbinned residuals). β = 1 means white noise. From now on Stage 7 prints β and saves it in the results JSON. It is reported only; no error is changed by it.
@@ -450,19 +483,22 @@ Agreement with the literature is a check, not proof that the quoted errors are r
 | OGLE-TR-113 b | 38 | 1.31 ± 0.15 | 1.10 | 1.06 | 0.93 |
 | KELT-16 b | 75 | 1.10 ± 0.09 | 1.20 | 1.06 | 1.04 |
 | XO-2N b | 36 | 1.13 ± 0.14 | 0.99 | 1.04 | 1.68 |
+| WASP-5 b | 64 | 1.02 ± 0.09 | 1.06 | 1.01 | 0.97 |
+| XO-5 b | 22 | 1.06 ± 0.16 | 0.97 | 1.00 | 0.95 |
+| XO-1 b | 21 | 0.95 ± 0.15 | 1.12 | 1.09 | 1.15 |
 
 ![Injection-recovery](figures/checks/injection_recovery.png)
 
 **Established:**
-- Transit times are unbiased: the mean time pull is +0.01 over 1014 injected transits (21 planets).
-- Pooled over all planets, the transit-time errors are about 25% too small: the pull std is 1.24 (1.25 for the first 18, 1.27 for the first 15).
+- Transit times are unbiased: the mean time pull is +0.03 over 1121 injected transits (24 planets).
+- Pooled over all planets, the transit-time errors are about 25% too small: the pull std is 1.22 (1.24 for the first 21, 1.25 for the first 18, 1.27 for the first 15).
 - For WASP-33 b (pulsations) the time errors are 2.4× too small, even after the per-transit χ² scaling. The errors on Rp/Rs and P are also about 2× too small there (pull rms 2.0 and 2.05).
 
 **Likely:**
-- A small shape bias: mean pulls −0.27 (Rp/Rs), +0.19 (a/Rs) and −0.15 (b) over 84 injections (21 planets). These injections are not independent (4 per planet share noise and truth), so this is not yet significant. If real, it is a fraction of 1σ.
+- A small shape bias: mean pulls −0.19 (Rp/Rs), +0.16 (a/Rs) and −0.11 (b) over 96 injections (24 planets). These injections are not independent (4 per planet share noise and truth), so this is not yet significant. If real, it is a fraction of 1σ.
 - The pooled time-error excess is driven by a few planets. In the others the pulls are consistent with 1.
 
-**Hypothesis:** β is a poor predictor of the timing errors (correlation r = 0.47). HAT-P-20 b and WASP-28 b have β ≈ 1.8–2.4 also out of transit, so it is not a model mismatch, yet their time pulls are ≈ 1 or below. Two possible reasons:
+**Hypothesis:** β is a poor predictor of the timing errors (correlation r = 0.48). HAT-P-20 b and WASP-28 b have β ≈ 1.8–2.4 also out of transit, so it is not a model mismatch, yet their time pulls are ≈ 1 or below. Two possible reasons:
 - correlated noise on 10–30 min scales that is mostly slow (a baseline shift) and moves the mid-time little;
 - for WASP-28 b, the per-transit χ² scaling already inflates the errors by 1.2–1.5.
 
@@ -499,6 +535,7 @@ The neighbour flux sums are **upper limits**: every star inside the radius is co
 - **OGLE-TR-113:** 62 sources within 21″ (5.4× the target's flux; 32× within 42″); SPOC removes 93.6%. The transit depth suggests SPOC removes too much (see [OGLE-TR-113 b](#ogle-tr-113-b)).
 - **KELT-16:** 13 sources within 21″ (12% of the target's flux; 122% within 42″); SPOC removes 29%.
 - **XO-2N:** XO-2S at 33″ (ΔT −0.03); SPOC removes 17%.
+- **WASP-5, XO-5, XO-1:** no source within 21″ that matters (≤ 0.1% of the target's flux); RUWE 1.07, 1.12, 1.00. SPOC removes 0.7%, 1.4% and 2.6%.
 - **All other stars:** RUWE < 1.4 and no flag.
 
 **A pipeline bug found on the way:** in one WASP-1 injection the χ² around a transit minimum was not convex. The fitted parabola then had c₂ < 0, the mid-time error was NaN, and the ephemeris fit failed. Such a transit is now skipped, like a minimum at the scan edge. No saved transit-time file contained a NaN, so no published result changes.
