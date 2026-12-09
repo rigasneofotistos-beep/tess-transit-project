@@ -351,7 +351,7 @@ WASP-2 is a K1 dwarf with a faint star 0.76″ away (Daemgen et al. 2009). That 
 - **Established:** the period from S21 alone (2.703252 ± 0.000042 d) is 3.2σ below the literature. The S21 ephemeris predicted S48 54 min late (3.3σ); the widened scan found all 8 transits. S48 alone gives a period within 0.6σ of the literature. The injection test gives time pulls with std 1.13 for this star, so the quoted timing errors are not too small. The cause in S21 is **open** (hypothesis: one or two transits affected by a systematic; not investigated).
 - A star 3.2″ away (ΔT = 3.8, 3% of the flux) is in the TIC; SPOC removes 3.5%. Consistent.
 - **Timing:** no period change (16.5 ± 13.5 ms/yr over 9.9 years).
-- **Literature 2023–2026:** no claim of a period change; recent periods agree to 10⁻⁶ d (Knudstrup et al. 2024; Exoplanet Watch).
+- **Literature 2023–2026:** no claim of a period change; recent periods agree to 10⁻⁶ d (Exoplanet Watch).
 
 ### CoRoT-5 b
 - **The faintest target so far** (Tmag 13.5; scatter 12,400 ppm per 2 min), in a crowded CoRoT field. SPOC attributes **49.5%** of the aperture flux to other stars (CROWDSAP 0.505); Gaia finds stars as bright as ΔT = 0.65 at 29″. Rp/Rs therefore rests on SPOC's crowding model: an error of 0.05 in CROWDSAP changes the depth by ~10% and Rp/Rs by ~5%.
@@ -363,7 +363,7 @@ WASP-2 is a K1 dwarf with a faint star 0.76″ away (Daemgen et al. 2009). That 
 
 ### XO-4 b
 - **Established:** Rp/Rs = 0.0856 ± 0.0004 in S20, 2.5σ below Villanueva et al. (2016); 0.0868 ± 0.0003 in S47, 0.6σ. The two sectors differ by 2.3σ. a/Rs, b, i agree within 0.8σ in both.
-- **Likely cause: SPOC's crowding correction changes between sectors.** CROWDSAP is 0.956 (S20), 0.926 (S47), 0.955 (S60), 0.962 (S74). The corrected depth scales as 1/CROWDSAP, so Rp/Rs scales as 1/√CROWDSAP: √(0.956/0.926) = 1.016, which predicts 0.0870 for S47 from S20 (measured 0.0868). The contaminating light comes from a star **44″ away (2 pixels), ΔT = 2.4 (11% of XO-4's flux)**: only its PSF wings reach the aperture, by an amount that depends on each sector's aperture. Gaia finds nothing else above 0.2% within 42″. So TESS Rp/Rs for this star carries a ~1% systematic from the crowding model, larger than its statistical error.
+- **Likely cause: SPOC's crowding correction changes between sectors.** CROWDSAP is 0.956 (S20), 0.926 (S47), 0.955 (S60), 0.962 (S74). The corrected depth scales as 1/CROWDSAP, so Rp/Rs scales as 1/√CROWDSAP: √(0.956/0.926) = 1.016, which predicts 0.0870 for S47 from S20 (measured 0.0868). Equivalently, k²·CROWDSAP (≈ the uncorrected depth) is 0.007005 (S20) and 0.006970 (S47), equal within 0.5%: the light reaching the aperture did not change, SPOC's *estimate* of it did, so at least one sector's CROWDSAP is off by ~3 percentage points (S60 and S74 resemble S20, so S47 is the odd one). The light SPOC models comes from a star **44″ away (2 pixels), ΔT = 2.4 (11% of XO-4's flux)**; at that distance the modelled amount depends strongly on the aperture shape and the PSF model. Gaia finds nothing else above 0.2% within 42″. So TESS Rp/Rs for this star carries a ~1% systematic from the crowding model, larger than its statistical error.
 - **b near 0** (0.15 ± 0.11): one-sided posterior; MCMC lengthened to 12,000 steps (chain/τ 28 → 68).
 - **Timing: not a detection.** Published + TESS times give ΔBIC 11.1 and dP/dt = −47 ± 12 ms/yr. But:
   - the reduced χ² is 3.6; with errors scaled by √χ²r, ΔBIC falls to 0.4;
