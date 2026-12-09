@@ -95,6 +95,32 @@ def bin_phase(ph, fl, er, width_min, lim):
     return np.array(xb), np.array(yb), np.array(eb)
 
 
+def red_noise_beta(t, res, cadence_s, bins_min=(10, 15, 20, 30)):
+    """Time-averaging red-noise factor beta (Winn et al. 2008) of unbinned residuals.
+
+    Residuals are cut into stretches without gaps (> 2 cadences); inside each stretch consecutive points are
+    averaged in non-overlapping bins of n points. For white noise the scatter of the bin means is
+    sigma_1 / sqrt(n) * sqrt(M / (M - 1)) (M = number of bins); beta = measured / expected.
+    bins_min: bin widths [min]; 10-30 min is the ingress/egress time scale that sets the timing errors.
+    Returns ({bin_min: beta}, median beta). beta = 1 means white noise; beta > 1 means errors from white-noise
+    statistics are too small by about that factor.
+    """
+    o = np.argsort(t)
+    t, res = t[o], res[o]
+    cuts = np.where(np.diff(t) > 2 * cadence_s / 86400)[0] + 1
+    chunks = np.split(res, cuts)
+    s1 = np.std(res)
+    out = {}
+    for bm in bins_min:
+        n = int(round(bm * 60 / cadence_s))
+        means = [ch[i:i + n].mean() for ch in chunks for i in range(0, len(ch) - n + 1, n)]
+        M = len(means)
+        if n < 2 or M < 10:
+            continue                                           # too few bins for a meaningful scatter
+        out[bm] = float(np.std(means) / (s1 / np.sqrt(n) * np.sqrt(M / (M - 1))))
+    return out, (float(np.median(list(out.values()))) if out else float("nan"))
+
+
 def transit_times(t, f, e, T0, P, k, a, b, f0, u1, u2, half, need, cadence_s,
                   scan=0.01, step=0.00002):
     """Mid-time of every fully covered transit: chi2 scan of a fixed shape + parabola at the minimum.
@@ -127,6 +153,9 @@ def transit_times(t, f, e, T0, P, k, a, b, f0, u1, u2, half, need, cadence_s,
         if j < 3 or j > len(shifts) - 4:
             continue                                           # minimum at the edge: unreliable
         c2, c1, c0 = np.polyfit(shifts[j - 3:j + 4], chi[j - 3:j + 4], 2)
+        if c2 <= 0:
+            continue                                           # chi2 not convex at the minimum: no error defined
+                                                               # (found by checks/injection_recovery.py, WASP-1)
         dbest = -c1 / (2 * c2)
         chi_r = chi[j] / (len(ts) - 1)
         out.append((ep, tc + dbest, np.sqrt(max(chi_r, 1) / c2)))
@@ -438,6 +467,7 @@ class Run:
         tt = transit_times(self.t_f[ok], self.fl_f[ok], self.er_f[ok], self.T0_bls + dt0, self.P_bls,
                            k, a, b, f0, c.u1, c.u2, self.timing_half, self.timing_need, c.exptime)
         E, T, Te = tt[:, 0], tt[:, 1], tt[:, 2]
+        self.tt5 = tt                                       # (epoch, t_mid, error) of the main sector
         print("Transits measured:", len(E), "| median timing error:", f"{np.median(Te) * 86400:.0f} s")
         coef, cov = np.polyfit(E, T, 1, w=1 / Te, cov="unscaled")
         self.P_new, self.T0_new = coef
@@ -524,6 +554,11 @@ class Run:
         print(f"{'P [d]':10s} {self.P_new:12.6f} +/- {self.P_err:.6f} {c.lit_P[0]:12.6f} +/- {c.lit_P[1]:.6f} "
               f"{abs(self.P_new - c.lit_P[0]) / np.hypot(self.P_err, c.lit_P[1]):5.1f}s")
         print(f"T14 = {T14 * 24:.3f} h | central depth = {depth * 1e6:.0f} ppm | baseline offset = {(f0 - 1) * 1e6:.0f} ppm")
+        # Red noise in the unbinned residuals (reported only; no error is changed by it)
+        res = self.y - self.m6(phase(self.x_t, self.T0_new, self.P_new), *med)
+        self.beta_bins, self.beta = red_noise_beta(self.x_t, res, c.exptime)
+        print("Red-noise beta (time averaging):",
+              ", ".join(f"{bm} min {v:.2f}" for bm, v in self.beta_bins.items()), f"| median {self.beta:.2f}")
         if plot:
             ph = phase(self.x_t, self.T0_new, self.P_new)
             xb, yb, eb = bin_phase(ph, self.y, self.yerr, 5, self.window)
@@ -543,6 +578,7 @@ class Run:
                    "T0_btjd": [self.T0_new, self.T0_err],
                    **{k_: list(map(float, v)) for k_, v in self.post.items()},
                    "T14_h": float(T14 * 24), "depth_ppm": float(depth * 1e6), "chain_over_tau": self.tau_ratio,
+                   "beta_red": self.beta, "beta_red_bins_min": {str(k_): v for k_, v in self.beta_bins.items()},
                    "u1u2_fixed": [c.u1, c.u2], "literature": c.lit_ref}
         path = c.resdir / f"{name}.json"
         path.write_text(json.dumps(results, indent=2))

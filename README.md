@@ -333,5 +333,52 @@ WASP-2 is a K1 dwarf with a faint star 0.76″ away (Daemgen et al. 2009). That 
 
 ---
 
+## Pipeline checks: injection-recovery and red noise
+Agreement with the literature is a check, not proof that the quoted errors are right. Two tests on all 15 planets of the sample so far (main sector, notebook Config unchanged):
+
+- **Injection-recovery** (`checks/injection_recovery.py`). The real transits are divided out with the saved MCMC model. A planet of exactly that shape is injected at four other phases (0.22, 0.28, 0.72, 0.78 P; away from the transit and the secondary eclipse). Stages 1–6 then run unchanged on real TESS noise with known truth. Pull = (recovered − true) / quoted error, which should scatter with standard deviation 1.
+- **Red-noise β** (`checks/red_noise_beta.py`, Winn et al. 2008 time averaging over 10–30 min bins of the unbinned residuals). β = 1 means white noise. From now on Stage 7 prints β and saves it in the results JSON. It is reported only; no error is changed by it.
+
+| Planet | Injected times | Std of time pulls | β (all) | β (out of transit) | Scatter / flux_err |
+|---|---|---|---|---|---|
+| HAT-P-12 b | 17 | 1.15 ± 0.20 | 1.02 | 1.09 | 0.99 |
+| HAT-P-20 b | 31 | 1.07 ± 0.14 | 1.77 | 1.74 | 1.17 |
+| TrES-1 b | 23 | 1.51 ± 0.23 | 1.41 | 1.26 | 1.12 |
+| WASP-12 b | 85 | 1.12 ± 0.09 | 1.02 | 1.04 | 0.97 |
+| WASP-19 b | 106 | 1.23 ± 0.09 | 1.37 | 1.42 | 1.03 |
+| WASP-1 b | 40 | 1.30 ± 0.15 | 1.09 | 0.99 | 1.00 |
+| WASP-28 b | 19 | 0.73 ± 0.12 | 2.32 | 2.42 | 1.46 |
+| WASP-2 b | 22 | 1.14 ± 0.18 | 1.55 | 1.27 | 1.07 |
+| WASP-33 b | 66 | 2.37 ± 0.21 | 2.67 | 2.67 | 4.19 |
+| WASP-36 b | 47 | 0.94 ± 0.10 | 1.03 | 0.99 | 0.94 |
+| WASP-3 b | 52 | 1.13 ± 0.11 | 1.12 | 1.10 | 1.05 |
+| WASP-43 b | 102 | 1.14 ± 0.08 | 1.28 | 1.36 | 1.02 |
+| WASP-46 b | 70 | 1.00 ± 0.08 | 1.12 | 1.01 | 0.94 |
+| WASP-4 b | 77 | 0.97 ± 0.08 | 1.04 | 1.05 | 0.97 |
+| XO-3 b | 30 | 1.23 ± 0.16 | 1.00 | 1.01 | 1.01 |
+
+![Injection-recovery](figures/checks/injection_recovery.png)
+
+**Established:**
+- Transit times are unbiased: the mean time pull is −0.01 over 787 injected transits.
+- Pooled over all planets, the transit-time errors are about 25% too small: the pull std is 1.27.
+- For WASP-33 b (pulsations) the time errors are 2.4× too small, even after the per-transit χ² scaling. The errors on Rp/Rs and P are also about 2× too small there (pull rms 2.0 and 2.05).
+
+**Likely:**
+- A small shape bias: mean pulls −0.32 (Rp/Rs), +0.26 (a/Rs) and −0.22 (b) over 60 injections. These injections are not independent (4 per planet share noise and truth), so this is not yet significant. If real, it is a fraction of 1σ.
+- The pooled time-error excess is driven by a few planets. In the others the pulls are consistent with 1.
+
+**Hypothesis:** β is a poor predictor of the timing errors (correlation r = 0.48). HAT-P-20 b and WASP-28 b have β ≈ 1.8–2.4 also out of transit, so it is not a model mismatch, yet their time pulls are ≈ 1 or below. Two possible reasons:
+- correlated noise on 10–30 min scales that is mostly slow (a baseline shift) and moves the mid-time little;
+- for WASP-28 b, the per-transit χ² scaling already inflates the errors by 1.2–1.5.
+
+The injection test measures the timing errors directly; β does not.
+
+**Not changed yet:** no published error has been changed. Whether to inflate the catalogue times per planet by the injection pull std is a decision for the homogeneous catalogue (v1.0).
+
+**A pipeline bug found on the way:** in one WASP-1 injection the χ² around a transit minimum was not convex. The fitted parabola then had c₂ < 0, the mid-time error was NaN, and the ephemeris fit failed. Such a transit is now skipped, like a minimum at the scan edge. No saved transit-time file contained a NaN, so no published result changes.
+
+---
+
 ## Tools
 Python 3.12 · lightkurve · numpy · scipy · emcee · corner · matplotlib
