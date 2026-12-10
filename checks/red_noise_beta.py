@@ -7,7 +7,7 @@ beta_median_oot uses only out-of-transit residuals: if it is much lower than bet
 from the transit model not matching the data in transit, not from correlated noise.
 Output: results/red_noise_beta.csv
 """
-import sys, io, json, contextlib
+import sys, time, io, json, contextlib
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -23,9 +23,17 @@ for slug, cfg in all_planet_configs().items():
     if only and slug not in only:
         continue
     r = json.loads((ROOT / f"results/{slug}_s{cfg.sector}.json").read_text())
-    run = tp.Run(cfg)
-    with contextlib.redirect_stdout(io.StringIO()):
-        run.stage1_data(plot=False); run.stage2_bls(plot=False); run.stage3_select(plot=False)
+    for attempt in range(4):                       # MAST can time out after hours of slow responses; retry the planet
+        try:
+            run = tp.Run(cfg)
+            with contextlib.redirect_stdout(io.StringIO()):
+                run.stage1_data(plot=False); run.stage2_bls(plot=False); run.stage3_select(plot=False)
+            break
+        except Exception as err:
+            if attempt == 3:
+                raise
+            print(f"{slug}: attempt {attempt + 1} failed ({type(err).__name__}); retrying in 60 s", flush=True)
+            time.sleep(60)
     k, a, b, f0 = r["Rp/Rs"][0], r["a/Rs"][0], r["b"][0], r["f0"][0]
     P, T0 = r["P_d"][0], r["T0_btjd"][0]
     res = run.y - f0 * run.model(tp.phase(run.x_t, T0, P), k, a, b, P)

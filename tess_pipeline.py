@@ -217,6 +217,7 @@ class Config:
     lit: dict                       # {"Rp/Rs": (v, err), "a/Rs": ..., "b": ..., "i [deg]": ...}
     lit_P: tuple                    # (P, err) [d]
     lit_ref: str
+    tic: int | None = None          # TIC ID; required when MAST returns more than one SPOC target for the name
     exptime: int = 120              # cadence [s]
     flux_column: str = "pdcsap_flux"
 
@@ -297,13 +298,27 @@ class Run:
         c = self.cfg
         for attempt in range(3):                                  # MAST connections sometimes drop
             try:
-                return lk.search_lightcurve(c.target, mission="TESS", author="SPOC",
-                                            sector=sector, exptime=c.exptime).download(flux_column=c.flux_column)
+                sr = self._select_target(lk.search_lightcurve(c.target, mission="TESS", author="SPOC",
+                                                              sector=sector, exptime=c.exptime))
+                return sr.download(flux_column=c.flux_column)
             except Exception as err:
                 if attempt == 2:
                     raise
                 print(f"Sector {sector}: download attempt {attempt + 1} failed ({err}); retrying")
                 time.sleep(5)
+
+    def _select_target(self, sr):
+        """Keep only the SPOC light curve of the intended star. A name search can return several TIC
+        entries at the same position (found on OGLE-TR-56: TIC 1425441230, Tmag 18.7, and TIC 1425441246,
+        Tmag 15.4, both in Sector 39), and download() silently takes the first. Refuse to guess."""
+        names = sorted(set(str(t) for t in sr.target_name))
+        if self.cfg.tic is not None:
+            sr = sr[sr.target_name == str(self.cfg.tic)]
+            if len(sr) == 0:
+                raise RuntimeError(f"TIC {self.cfg.tic} not among the search results {names}")
+        elif len(names) > 1:
+            raise RuntimeError(f"Several TIC targets for '{self.cfg.target}': {names}. Set Config(tic=...).")
+        return sr
 
     def _flatten(self, lc, T0, P, width):
         if width is None:
@@ -596,7 +611,7 @@ class Run:
         c = self.cfg
         k, a, b, f0 = self.med
         if c.timing_sectors is None:
-            sr = lk.search_lightcurve(c.target, mission="TESS", author="SPOC", exptime=c.exptime)
+            sr = self._select_target(lk.search_lightcurve(c.target, mission="TESS", author="SPOC", exptime=c.exptime))
             sectors = sorted(set(int(m.split()[-1]) for m in sr.mission))
         else:
             sectors = list(c.timing_sectors)

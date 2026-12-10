@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from nbconfig import all_planet_configs, ROOT
+import tess_pipeline as tp
 
 warnings.filterwarnings("ignore")
 RADIUS = 63.0          # arcsec, 3 TESS pixels
@@ -45,8 +46,8 @@ def gaia_cone(ra, dec, radius):
 def target_coords_and_crowd(cfg):
     import lightkurve as lk
     with contextlib.redirect_stdout(io.StringIO()):
-        lc = lk.search_lightcurve(cfg.target, mission="TESS", author="SPOC", sector=cfg.sector,
-                                  exptime=cfg.exptime).download()
+        lc = tp.Run(cfg)._select_target(lk.search_lightcurve(cfg.target, mission="TESS", author="SPOC",
+                                                             sector=cfg.sector, exptime=cfg.exptime)).download()
     m = lc.meta
     return float(m["RA_OBJ"]), float(m["DEC_OBJ"]), float(m.get("CROWDSAP", np.nan)), float(m.get("TESSMAG", np.nan))
 

@@ -125,3 +125,37 @@ def test_fit_period_change_recovers_injected_dpdt(capsys):
     expected = dPdE * 365.25 * 86400 * 1000 / P
     assert abs(ms - expected) < 4 * ms_err
     assert r["dBIC"] > 10
+
+
+# ---------------------------------------------------------------- target selection (several TICs for one name)
+class _FakeSearch:
+    """Stand-in for lightkurve's SearchResult: target_name column and boolean-mask indexing."""
+    def __init__(self, names):
+        self.target_name = np.array(names)
+    def __getitem__(self, mask):
+        return _FakeSearch(list(self.target_name[mask]))
+    def __len__(self):
+        return len(self.target_name)
+
+
+def _run(tic=None):
+    cfg = tp.Config(target="X", planet="X b", sector=1, u1=0.4, u2=0.2,
+                    lit={"Rp/Rs": (0.1, 0.01), "a/Rs": (5.0, 0.1), "b": (0.3, 0.1), "i [deg]": (87, 1)},
+                    lit_P=(2.0, 1e-6), lit_ref="test", tic=tic)
+    return tp.Run(cfg)
+
+
+def test_select_target_refuses_to_guess():
+    with pytest.raises(RuntimeError, match="Several TIC"):
+        _run()._select_target(_FakeSearch(["1425441230", "1425441246"]))
+
+
+def test_select_target_keeps_the_given_tic():
+    sr = _run(tic=1425441246)._select_target(_FakeSearch(["1425441230", "1425441246", "1425441246"]))
+    assert list(sr.target_name) == ["1425441246", "1425441246"]
+
+
+def test_select_target_single_name_unchanged_and_missing_tic_fails():
+    assert len(_run()._select_target(_FakeSearch(["7", "7"]))) == 2
+    with pytest.raises(RuntimeError, match="not among"):
+        _run(tic=5)._select_target(_FakeSearch(["7"]))

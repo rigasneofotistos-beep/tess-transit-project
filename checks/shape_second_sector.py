@@ -1,4 +1,4 @@
-r"""Run: .venv\Scripts\python.exe checks\shape_second_sector.py [hat-p-20] [wasp-36] [wasp-28] [xo-3] [wasp-46] [wasp-33] [wasp-2] [wasp-1] [kelt-3] [corot-5] [xo-4] [ogle-tr-113] [kelt-16] [xo-2n] [wasp-5] [xo-5] [xo-1]
+r"""Run: .venv\Scripts\python.exe checks\shape_second_sector.py [hat-p-20] [wasp-36] [wasp-28] [xo-3] [wasp-46] [wasp-33] [wasp-2] [wasp-1] [kelt-3] [corot-5] [xo-4] [ogle-tr-113] [kelt-16] [xo-2n] [wasp-5] [xo-5] [xo-1] [tres-5] [ogle-tr-56] [wasp-104]
 
 Transit shape (Stages 1-7) in a second, independent sector, to tell a sector-specific problem from a real
 disagreement with the literature. Same Config as the planet notebook except the sector. Not tuned: the result
@@ -62,6 +62,9 @@ SECOND = {  # slug: (notebook, second sector, reason)
     "wasp-5": ("planets/WASP-5b.ipynb", 29, "the next sector"),
     "xo-5": ("planets/XO-5b.ipynb", 60, "the next sector"),
     "xo-1": ("planets/XO-1b.ipynb", 51, "the next sector"),
+    "tres-5": ("planets/TrES-5b.ipynb", 55, "the next sector"),
+    "ogle-tr-56": ("planets/OGLE-TR-56b.ipynb", 91, "the next sector"),
+    "wasp-104": ("planets/WASP-104b.ipynb", 46, "the next sector"),
 }
 for slug, (nb, sec, why) in SECOND.items():
     CONFIGS[slug] = replace(notebook_config(ROOT / nb), sector=sec)

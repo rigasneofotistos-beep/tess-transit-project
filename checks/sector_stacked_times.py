@@ -29,6 +29,7 @@ from nbconfig import all_planet_configs
 ROOT = Path(__file__).resolve().parents[1]
 for slug in sys.argv[1:]:
     cfg = all_planet_configs()[slug]
+    run = tp.Run(cfg)
     res = json.loads((ROOT / f"results/{slug}_s{cfg.sector}.json").read_text())
     k, a, b = res["Rp/Rs"][0], res["a/Rs"][0], res["b"][0]
     beta = res.get("beta_red", 1.0)
@@ -42,11 +43,10 @@ for slug in sys.argv[1:]:
     print(f"{slug}: published ephemeris T0 = {T0:.5f} BTJD, P = {P:.8f} +/- {np.sqrt(cov[1, 1]):.1e} d "
           f"({len(T)} times) | shape k = {k:.4f}, a/Rs = {a:.2f}, b = {b:.2f} | beta = {beta:.2f}")
     rows = []
-    sectors = [s for s in sorted(set(lk.search_lightcurve(cfg.target, mission="TESS", author="SPOC",
-                                                          exptime=cfg.exptime).table["sequence_number"]))]
+    sr_all = run._select_target(lk.search_lightcurve(cfg.target, mission="TESS", author="SPOC", exptime=cfg.exptime))
+    sectors = sorted(set(sr_all.table["sequence_number"]))
     for s in sectors:
-        lc = lk.search_lightcurve(cfg.target, mission="TESS", author="SPOC", exptime=cfg.exptime,
-                                  sector=s).download(flux_column=cfg.flux_column).remove_nans().normalize()
+        lc = run._download(s).remove_nans().normalize()
         t, f, e = lc.time.value, lc.flux.value, lc.flux_err.value
         ep = np.round((t - T0) / P)
         ph = t - T0 - ep * P
