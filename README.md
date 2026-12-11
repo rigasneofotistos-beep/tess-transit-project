@@ -33,7 +33,7 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [OGLE-TR-56 b](#ogle-tr-56-b) | `planets/OGLE-TR-56b.ipynb` | **Not detected in TESS:** 99.3% of the aperture light is from other stars; the transit is below the noise (fitted amplitude 2.4 ± 1.4 × the published depth). All notebook numbers are invalid |
 | [WASP-104 b](#wasp-104-b) | `planets/WASP-104b.ipynb` | Shape agrees with K2 (Chen et al. 2021) within 1.3σ in two sectors; no period change (2.2 ± 3.2 ms/yr) |
 | [CoRoT-2 b](#corot-2-b) | `planets/CoRoT-2b.ipynb` | ΔBIC 491 for a decreasing period comes from the 79 CoRoT-era times; without them no period change (−3.8 ± 2.5 ms/yr) and TESS falls on the ephemeris within 0.2 min |
-| [WASP-11 b](#wasp-11-b) | `planets/WASP-11b.ipynb` | No period change (6.6 ± 5.8 ms/yr); TESS Rp/Rs 3.8% smaller than Bakos et al. (2009), 3.3σ, in two sectors (a close companion not in Gaia, hypothesis) |
+| [WASP-11 b](#wasp-11-b) | `planets/WASP-11b.ipynb` | No period change (6.6 ± 5.8 ms/yr); TESS Rp/Rs 3.8% smaller than Bakos et al. (2009), 3.3σ, in two sectors (a close companion, resolved only in Gaia DR4, may bias both values low) |
 
 **Setup:** Python 3.12, `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`.
 
@@ -343,6 +343,7 @@ A K3 dwarf with a star 1.1 mag fainter (i band) 6.9″ away, inside one TESS pix
 - **TESS alone:** 138 times over 8 years, a straight line fits (χ²r 0.99), dP/dt = 14 ± 10 ms/yr.
 - **With published times:** ΔBIC = 148 for a quadratic, but the period is *increasing* (+15.7 ± 1.3 ms/yr), and the fit is very poor (χ²r 14.9): 23 of 54 published times are more than 5σ from it, from all three sources in table4 (2016MNRAS.456..990C, 2017MNRAS.471..650M, 2018MNRAS.473.5126P), all in BJD_TDB. The published times alone give +175 ms/yr with χ²r 42.8. Ciceri et al. already found χ²ν = 22.7 for their own times and concluded that the timing errors are underestimated.
 - **Not established:** the period change. With errors scaled to the scatter ΔBIC falls to 5.1. An increasing period cannot be tidal decay; the likely cause is underestimated errors or systematics in the ground-based times.
+- **New with Gaia DR4 (2026-12):** DR4 fits an acceleration solution to WASP-46 (JerkColour, significance 5.4, flags 0, not blended): sky-plane acceleration 49 ± 9 m/s/yr, mostly in declination (−0.027 ± 0.005 mas/yr²). A line-of-sight acceleration of +38 ± 3 m/s/yr would produce the measured +15.7 ms/yr through the light-travel time (dP/dt = P a_r / c). **Established:** the host accelerates. **Likely:** an unseen companion. **Hypothesis:** the same companion causes the apparent period increase; Gaia does not measure the line-of-sight part or its sign. Test: radial velocities should show a trend of about +38 m/s/yr. See [Gaia DR4](#gaia-dr4-close-companions-and-acceleration-report-only).
 
 ### WASP-33 b
 WASP-33 is a bright (Tmag 7.9), fast-rotating A star. Five effects matter here, and the pipeline models none of them. All five were stated in the notebook before the fit:
@@ -517,7 +518,7 @@ WASP-2 is a K1 dwarf with a faint star 0.76″ away (Daemgen et al. 2009). That 
 
 ### WASP-11 b
 - **Shape:** Rp/Rs 0.1282 ± 0.0007 (S42) and 0.1283 ± 0.0004 (S58), 3.3σ and 3.6σ below Bakos et al. (2009, 0.1332 ± 0.0013); 2.5σ below Kokori et al. (2023, 0.131 ± 0.0008). a/Rs, b, i within 1.2σ. The two sectors agree (0.1σ).
-- **Contamination is not the obvious cause:** SPOC removes 3–5% (CROWDSAP 0.972, 0.955, 0.951). But the star has a low-mass companion (WASP-11 B, found by adaptive optics, Ngo et al. 2015) that Gaia does not resolve, so SPOC cannot remove it. **Hypothesis:** an unremoved companion contributing 7.4% of the light in the TESS band (relative to the band of Bakos et al.) would explain the whole difference; a red M dwarf contributes more in TESS than in bluer bands. Not tested: needs the companion's TESS-band flux.
+- **Contamination is not the obvious cause:** SPOC removes 3–5% (CROWDSAP 0.972, 0.955, 0.951). But the star has a low-mass companion (WASP-11 B, found by adaptive optics, Ngo et al. 2015) that Gaia DR3 does not resolve, so SPOC cannot remove it. **Hypothesis:** an unremoved companion contributing 7.4% of the light in the TESS band (relative to the band of Bakos et al.) would explain the whole difference; a red M dwarf contributes more in TESS than in bluer bands. Not tested: needs the companion's TESS-band flux. **Update with Gaia DR4:** DR4 resolves the companion (0.4″ from the primary, same parallax), ΔT ≈ 2.3 (no BP−RP for it, so the colour is assumed), i.e. ~11% of the TESS-band light. Since the companion was found in 2015, Bakos et al. (2009) did not remove it either, and a red companion dilutes a red ground-based band too: it may explain only part of the difference with them. **Likely:** both TESS and published Rp/Rs are biased low; corrected for 11%, the TESS value would be ≈ 0.136.
 - **Noise:** flux_err matches the scatter (1,716 vs 1,689 ppm); χ²r 0.91, β 0.98.
 - **Timing: no period change.** Published + TESS (35 times, 16.9 yr): 6.6 ± 5.8 ms/yr, ΔBIC −2.3. TESS alone (15 times, 3.2 yr): −317 ± 134 ms/yr (2.4σ, ΔBIC 2.9), not significant. Stacked sector times against the published ephemeris: +1.1, +1.9, +1.7 ± 0.2 min (prediction 1σ 0.9–1.1 min, χ² 7.0 for 3): a common offset within the ephemeris uncertainty.
 - **Literature:** a 2026 study (arXiv:2604.05570) analyses the transit timing of WASP-11 b; not yet compared here.
@@ -614,12 +615,29 @@ The neighbour flux sums are **upper limits**: every star inside the radius is co
 - **TrES-5:** 4 faint sources within 21" (2.6% of the target's flux); a star 45" away (ΔT +0.87) is outside 42". SPOC removes 8.8% (S41) and 2.3% (S55). RUWE 0.92.
 - **WASP-104:** two bright stars 29" away (ΔT −0.21, i.e. brighter than the target, and +1.74); together 1.4× the target's flux within 42". They explain SPOC's 29–33% correction and its change between sectors (see [WASP-104 b](#wasp-104-b)). RUWE 0.94.
 - **OGLE-TR-56:** 187 sources within 21" (51× the target's flux; 210× within 42"); SPOC removes 99.3%. The transit is not detected (see [OGLE-TR-56 b](#ogle-tr-56-b)).
-- **CoRoT-2 and WASP-11 (batch 8):** not yet in the table; the Gaia run was stopped (MAST timeouts) and is to be repeated. WASP-11's close companion (Ngo et al. 2015) is not resolved by Gaia, so it will not appear there in any case.
+- **CoRoT-2:** the known neighbour 4.3″ away (ΔT +2.84) and 25 fainter sources within 21″ (18% of the target's flux); SPOC removes 24%. RUWE 0.90.
+- **WASP-11: RUWE 3.60 (> 1.4).** It points to the close companion (Ngo et al. 2015), which DR3 does not resolve; DR4 does (see [Gaia DR4](#gaia-dr4-close-companions-and-acceleration-report-only)).
 - **All other stars:** RUWE < 1.4 and no flag.
 
 **A pipeline bug found on the way:** in one WASP-1 injection the χ² around a transit minimum was not convex. The fitted parabola then had c₂ < 0, the mid-time error was NaN, and the ephemeris fit failed. Such a transit is now skipped, like a minimum at the scan edge. No saved transit-time file contained a NaN, so no published result changes.
 
 ---
+
+### Gaia DR4: close companions and acceleration (report only)
+Gaia DR4 (released 2026-12-02, 66 months of data) is used in two report-only checks; no fit uses them, and the DR3 tables above are unchanged.
+
+`checks/gaia_neighbours.py --dr4` (output `results/gaia_dr4_neighbours.csv`): the same neighbour check with DR4. DR4 resolves close pairs that DR3 showed only as a high RUWE.
+- **WASP-11:** companion resolved at 0.4″ (DR3: RUWE 3.6), ~11% of the TESS-band light; see [WASP-11 b](#wasp-11-b).
+- **WASP-2:** the known 0.76″ companion is resolved (ΔT 4.4, 1.7% of the light). This agrees with the R-band share (1.76%) and confirms that it explains only part of the Rp/Rs difference ([WASP-2 b](#wasp-2-b)).
+- **WASP-12:** the known companions at 1.1″ (ΔT 4.0, 2.4%); timing only is used for this planet.
+- **TrES-1, WASP-33:** new sources within 3″ that are 8–10 mag fainter (< 0.1%): no effect.
+- **HAT-P-20:** DR4 lists the known 6.9″ neighbour as three sources near 5.8″ (RUWE 19–56 or missing), which doubles the summed neighbour flux (0.47 vs 0.21 in DR3). **Likely** duplicate entries; not used.
+- **OGLE-TR-56:** in the bulge field the brightest DR4 source within 3″ is not the TIC target (Tmag 19.3 vs 15.4); the planet is not detected anyway.
+
+`checks/gaia_acceleration.py` (output `results/gaia_dr4_acceleration.csv`): a distant companion accelerates the system, and a line-of-sight acceleration a_r makes the period appear to change at dP/dt = P a_r / c. For every planet the script gives the a_r needed to explain the measured dP/dt and the DR4 sky-plane acceleration, if DR4 fits one (4740.47 × acceleration [mas/yr²] / parallax [mas], in m/s/yr).
+- **WASP-46:** the only target with an acceleration solution: 49 ± 9 m/s/yr in the sky plane, against 38 ± 3 m/s/yr needed. See [WASP-46 b](#wasp-46-b).
+- **No acceleration solution** for WASP-4 (needs 12.5 m/s/yr), WASP-12 (99), WASP-19 (17), TrES-1 (15), TrES-5 (19), XO-4 (40), CoRoT-2 (72). This makes a companion less likely for the larger values, but does not exclude one: the acceleration can lie along the line of sight, which Gaia does not see.
+- **Gaia transit detections** (`vari_planetary_transit`) agree with our ephemerides within minutes where Gaia found the true period (KELT-16 +2 min, WASP-104 −1 min, XO-4 −12 min); elsewhere Gaia found an alias of the period and no comparison is made. Gaia times are not used as timing points (sparse sampling, no errors given).
 
 ## Tools
 Python 3.12 · lightkurve · numpy · scipy · emcee · corner · matplotlib
