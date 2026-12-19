@@ -22,6 +22,10 @@ BJD_2016 = 2457388.5
 BJD_2018 = 2458119.5
 ANALYSED = ["WASP-018", "WASP-019", "WASP-012", "WASP-004", "WASP-043", "HAT-P-12", "TrES-1"]
 N_NEW = 23
+# 2026-12-20: the user extended the sample to the whole pool (CRITERIA.md, "Extension"). With --all the same
+# rule and the same random stream continue past 23 until the pool is used up, so draws 1-23 are unchanged.
+if "--all" in __import__("sys").argv:
+    N_NEW = 10**6
 P_EDGES = [0, 1.5, 3, 10.0001]
 T_EDGES = [0, 5500, 6250, 1e6]
 

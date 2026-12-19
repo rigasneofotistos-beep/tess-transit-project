@@ -72,3 +72,17 @@ re-weighting the draw for the rest, using properties only, never results. Any ch
   the 7 planets were known, a link between the threshold and WASP-18 b cannot be formally ruled out. WASP-18 b
   therefore stays in the project and in the README, marked as the pilot outside the sample, and every comparison
   is shown with and without the literature-chosen planets.
+
+## Extension to the whole pool (added 2026-12-20, no criterion changed)
+
+- **Decision (the user, 2026-12-20):** after the 23 draws, analyse the 11 pool planets that were left, so the
+  sample becomes the **complete pool**: every planet that passes Step 1 (40), plus the pilot WASP-18 b.
+- **Why:** a complete sample ("all hot Jupiters that meet these data-quality criteria") is a stronger and more
+  useful catalogue than a random subset of it. The decision was taken after the 29 analyses; it uses no result,
+  because it adds every remaining pool planet, whatever its data show.
+- **Order:** `selection/build_sample.py --all` continues the same rule (cell with the fewest planets first, ties
+  by the list order) and the same random stream (`default_rng(42)`) past 23 until the pool is used up. Draws
+  1–23 and `pool.csv` are unchanged (checked). Draws 24–34, analysed in this order, 3 per batch:
+  HAT-P-8 b, Qatar-1 b, HAT-P-36 b | HAT-P-16 b, WASP-10 b, WASP-41 b | HAT-P-23 b, WASP-48 b, TrES-3 b |
+  TrES-2 b, HAT-P-5 b.
+- Step 3 (re-weighting at about 15 planets) no longer applies: with the whole pool there is nothing to re-weight.
