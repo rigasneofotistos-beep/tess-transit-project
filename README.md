@@ -35,6 +35,7 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [CoRoT-2 b](#corot-2-b) | `planets/CoRoT-2b.ipynb` | ΔBIC 491 for a decreasing period comes from the 79 CoRoT-era times; without them no period change (−3.8 ± 2.5 ms/yr) and TESS falls on the ephemeris within 0.2 min |
 | [WASP-11 b](#wasp-11-b) | `planets/WASP-11b.ipynb` | No period change (6.6 ± 5.8 ms/yr); TESS Rp/Rs 3.8% smaller than Bakos et al. (2009), 3.3σ, in two sectors (a close companion, resolved only in Gaia DR4, may bias both values low) |
 | [HAT-P-8 b](#hat-p-8-b) | `planets/HAT-P-8b.ipynb` | No period change (−9.9 ± 7.2 ms/yr); Rp/Rs 4–6σ below Latham et al. (2009), and the two sectors differ by 6σ at the same crowding correction |
+| [Qatar-1 b](#qatar-1-b) | `planets/Qatar-1b.ipynb` | 295 TESS transits in 20 sectors; shape within 0.9σ of Collins et al. (2017); ΔBIC 27 with published times disappears when their errors are scaled (no period change claimed) |
 | [HAT-P-36 b](#hat-p-36-b) | `planets/HAT-P-36b.ipynb` | Shape within 1.9σ of Bakos et al. (2012) in S22 (3.3σ in Rp/Rs in S49); no period change (1.8 ± 2.6 ms/yr) |
 | [HAT-P-16 b](#hat-p-16-b) | `planets/HAT-P-16b.ipynb` | Shape within 1.8σ of Buchhave et al. (2010); no period change (−10.2 ± 4.5 ms/yr, ΔBIC 1.3) |
 | [WASP-10 b](#wasp-10-b) | `planets/WASP-10b.ipynb` | ΔBIC 51 for a decreasing period, but both TESS sectors sit 4–5 min early by almost the same amount: an offset between eras, not a measured curvature |
@@ -241,6 +242,7 @@ From here on the planets are not chosen by me. `selection/CRITERIA.md` (written 
 | 22 | CoRoT-2 b | 1.74 | 5625 | 54 | Rp/Rs −2.5σ, b −2.2σ, i +2.3σ; a/Rs 1.1σ (Alonso et al. 2008) | 18 (2.1 yr) | −1240 ± 1660 | 135 (19.1 yr) | −36.0 ± 1.6 | 491 |
 | 23 | WASP-11 b | 3.72 | 4800 | 42 | Rp/Rs −3.3σ; others ≤ 1.0σ (Bakos et al. 2009) | 15 (3.2 yr) | −317 ± 134 | 35 (16.9 yr) | 6.6 ± 5.8 | −2.3 |
 | 24 | HAT-P-8 b | 3.08 | 6200 | 56 | Rp/Rs −3.9σ; others ≤ 1.4σ (Latham et al. 2009) | 14 (2.1 yr) | −3600 ± 3300 | 54 (16.8 yr) | −9.9 ± 7.2 | −2.1 |
+| 25 | Qatar-1 b | 1.42 | 5013 | 17 | all ≤ 0.9σ (Collins et al. 2017) | 295 (5.2 yr) | 5.0 ± 7.6 | 378 (13.7 yr) | 5.4 ± 0.9 | 27.0 |
 | 26 | HAT-P-36 b | 1.33 | 5620 | 22 | all ≤ 1.9σ (Bakos et al. 2012) | 42 (4.1 yr) | −14 ± 25 | 77 (13.2 yr) | 1.8 ± 2.6 | −3.9 |
 | 27 | HAT-P-16 b | 2.78 | 6140 | 17 | all ≤ 1.8σ (Buchhave et al. 2010) | 23 (5.0 yr) | −33 ± 39 | 51 (15.3 yr) | −10.2 ± 4.5 | 1.3 |
 | 28 | WASP-10 b | 3.09 | 4675 | 56 | all ≤ 1.7σ (Johnson et al. 2009) | 15 (2.1 yr) | −1940 ± 2850 | 56 (17.1 yr) | −22.2 ± 3.0 | 50.9 |
@@ -251,7 +253,7 @@ From here on the planets are not chosen by me. `selection/CRITERIA.md` (written 
 | 33 | TrES-2 b | 2.47 | 5850 | 26 | all ≤ 1.5σ (Holman et al. 2007) | 92 (4.2 yr) | −16 ± 39 | 191 (18.1 yr) | −3.6 ± 1.5 | 0.2 |
 | 34 | HAT-P-5 b | 2.79 | 5960 | 26 | all ≤ 1.1σ (Bakos et al. 2007) | 54 (4.1 yr) | 8 ± 74 | 77 (17.1 yr) | 4.1 ± 4.4 | −3.5 |
 
-OGLE-TR-113 b: the per-transit TESS times and the fits built on them are shown in brackets because they are not valid (see [OGLE-TR-113 b](#ogle-tr-113-b)). OGLE-TR-56 b: no TESS result is valid; the planet is left out of the other tables. CoRoT-2 b: the dP/dt and ΔBIC of the full set are driven by the CoRoT-era times; see [CoRoT-2 b](#corot-2-b). Draw 23 was the last of the original draw; draws 24–34 complete the pool. TrES-3 b: the full-set fit is in brackets because one published time ~14 h off (+1434σ) gives χ²r 6900; without the points > 5σ the result is 0.6 ± 0.9 ms/yr (see [TrES-3 b](#tres-3-b)). Draw 25 (Qatar-1 b, 20 sectors) is still running.
+OGLE-TR-113 b: the per-transit TESS times and the fits built on them are shown in brackets because they are not valid (see [OGLE-TR-113 b](#ogle-tr-113-b)). OGLE-TR-56 b: no TESS result is valid; the planet is left out of the other tables. CoRoT-2 b: the dP/dt and ΔBIC of the full set are driven by the CoRoT-era times; see [CoRoT-2 b](#corot-2-b). Draw 23 was the last of the original draw; draws 24–34 complete the pool. TrES-3 b: the full-set fit is in brackets because one published time ~14 h off (+1434σ) gives χ²r 6900; without the points > 5σ the result is 0.6 ± 0.9 ms/yr (see [TrES-3 b](#tres-3-b)). Qatar-1 b: the ΔBIC 27 does not survive error scaling (ΔBIC −1.2); see [Qatar-1 b](#qatar-1-b).
 
 Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 
@@ -280,6 +282,7 @@ Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 | CoRoT-2 b | −36.0 ± 1.6 (χ²r 54.8, ΔBIC 491) | −36.0 ± 12.0 (ΔBIC 4.1) | −33.1 ± 1.9 (59 removed, χ²r 6.3, ΔBIC 307) | −155 ± 6 (χ²r 59.3) |
 | WASP-11 b | 6.6 ± 5.8 (χ²r 2.6) | 6.6 ± 9.4 | 0.1 ± 6.0 (1 removed) | −37 ± 84 (χ²r 4.0) |
 | HAT-P-8 b | −9.9 ± 7.2 (χ²r 4.6) | −9.9 ± 15.3 | −14.9 ± 7.2 (1 removed, ΔBIC 0.3) | 85 ± 81 (χ²r 5.5) |
+| Qatar-1 b | 5.4 ± 0.9 (χ²r 6.9, ΔBIC 27.0) | 5.4 ± 2.5 (ΔBIC −1.2) | 4.0 ± 1.0 (6 removed, χ²r 1.06, ΔBIC 8.9) | −154 ± 9 (χ²r 24.4) |
 | HAT-P-36 b | 1.8 ± 2.6 (χ²r 1.4) | 1.8 ± 3.1 | 1.8 ± 2.6 (none removed) | −8 ± 21 (χ²r 2.0) |
 | HAT-P-16 b | −10.2 ± 4.5 (χ²r 3.0, ΔBIC 1.3) | −10.2 ± 7.8 (ΔBIC −2.2) | −10.2 ± 4.5 (none removed) | −328 ± 83 (χ²r 4.1, ΔBIC 12.4) |
 | WASP-10 b | −22.2 ± 3.0 (χ²r 2.7, ΔBIC 50.9) | −22.2 ± 4.9 (ΔBIC 16.3) | −22.2 ± 3.0 (none removed) | −33 ± 18 (χ²r 2.9, ΔBIC −0.4) |
@@ -338,6 +341,8 @@ Transit shape in a second, independent sector (`checks/shape_second_sector.py`),
 | WASP-11 b | 58 | 0.1283 ± 0.0004 | 12.26 ± 0.09 | 0.08 ± 0.07 | |
 | HAT-P-8 b | 56 | 0.0916 ± 0.0002 | 6.52 ± 0.05 | 0.09 ± 0.08 | 0.0953 ± 0.0009 |
 | HAT-P-8 b | 83 | 0.0898 ± 0.0002 | 6.48 ± 0.03 | 0.07 ± 0.06 | |
+| Qatar-1 b | 17 | 0.1452 ± 0.0011 | 6.35 ± 0.15 | 0.631 ± 0.023 | 0.14629 ± 0.00064 |
+| Qatar-1 b | 21 | 0.1440 ± 0.0010 | 6.32 ± 0.14 | 0.632 ± 0.022 | |
 | HAT-P-36 b | 22 | 0.1210 ± 0.0005 | 5.08 ± 0.07 | 0.13 ± 0.10 | 0.1186 ± 0.0012 |
 | HAT-P-36 b | 49 | 0.1228 ± 0.0005 | 5.14 ± 0.06 | 0.11 ± 0.09 | |
 | HAT-P-16 b | 17 | 0.1044 ± 0.0005 | 7.63 ± 0.17 | 0.19 ± 0.12 | 0.1071 ± 0.0014 |
@@ -579,6 +584,17 @@ WASP-2 is a K1 dwarf with a faint star 0.76″ away (Daemgen et al. 2009). That 
 - **Noise:** β 1.38 (1.35 out of transit), so some time-correlated noise.
 - **Timing: no period change.** Published + TESS (54 times, 16.8 yr): −9.9 ± 7.2 ms/yr, ΔBIC −2.1. One published time (Mancini et al. 2013) lies 8.8σ from the fit (kept); without it −14.9 ± 7.2. The S56 ephemeris predicted S83 14 min late (1σ 17.5 min); the widened scan found all 6 transits.
 
+### Qatar-1 b
+- **Shape:** all parameters within 0.9σ of Collins et al. (2017) in S17; S21 Rp/Rs 1.9σ below. β 1.02, scatter/flux_err 0.98: white noise.
+- **Data:** 20 SPOC 120-s sectors (near the northern ecliptic pole), 295 timed transits over 5.2 years. TESS alone: 5.0 ± 7.6 ms/yr, χ²r 1.04, ΔBIC −5.3.
+- **With published times (378, 13.7 yr): ΔBIC 27, but not robust.**
+  - +5.4 ± 0.9 ms/yr (an *increasing* period), χ²r 6.9.
+  - Errors scaled by √χ²r: 5.4 ± 2.5, **ΔBIC −1.2**.
+  - Six published times lie 6–40σ off (kept); five come from one paper (Mislis et al. 2015, MNRAS, 9 s errors). Without them χ²r 1.06 and ΔBIC 8.9, below the threshold of 10 fixed in advance.
+  - The published times alone disagree with each other (χ²r 24).
+  - **Established:** with the errors as published, a constant period does not fit. **Likely:** underestimated errors on a few published times, not a period change. No period change is claimed.
+- **Injection:** 55 times, pull std 0.94 ± 0.09.
+
 ### HAT-P-36 b
 - **Shape:** S22 within 1.9σ of Bakos et al. (2012) in all four parameters; S49 Rp/Rs 0.1228 ± 0.0005, 3.3σ above (0.1186 ± 0.0012). The two sectors differ by 2.6σ; CROWDSAP 0.985 and 0.983. Not resolved here.
 - **Timing: no period change.** Published + TESS (77 times, 13.2 yr): 1.8 ± 2.6 ms/yr, ΔBIC −3.9, χ²r 1.4. TESS alone (42 times, 4.1 yr) −14 ± 25.
@@ -630,7 +646,7 @@ WASP-2 is a K1 dwarf with a faint star 0.76″ away (Daemgen et al. 2009). That 
 ---
 
 ## Pipeline checks: injection-recovery and red noise
-Agreement with the literature is a check, not proof that the quoted errors are right. Two tests on all planets so far (15, extended to 18 with batch 4, 21 with batch 5 and 24 with batch 6 26 with batch 7 and 28 with batch 8; OGLE-TR-56 b, not detected, is left out) (main sector, notebook Config unchanged):
+Agreement with the literature is a check, not proof that the quoted errors are right. Two tests on all planets so far (15, extended to 18 with batch 4, 21 with batch 5 and 24 with batch 6 26 with batch 7 28 with batch 8 and 39 with the pool completion; OGLE-TR-56 b, not detected, is left out) (main sector, notebook Config unchanged):
 
 - **Injection-recovery** (`checks/injection_recovery.py`). The real transits are divided out with the saved MCMC model. A planet of exactly that shape is injected at four other phases (0.22, 0.28, 0.72, 0.78 P; away from the transit and the secondary eclipse). Stages 1–6 then run unchanged on real TESS noise with known truth. Pull = (recovered − true) / quoted error, which should scatter with standard deviation 1.
 - **Red-noise β** (`checks/red_noise_beta.py`, Winn et al. 2008 time averaging over 10–30 min bins of the unbinned residuals). β = 1 means white noise. From now on Stage 7 prints β and saves it in the results JSON. It is reported only; no error is changed by it.
@@ -666,6 +682,7 @@ Agreement with the literature is a check, not proof that the quoted errors are r
 | CoRoT-2 b | 30 | 1.39 ± 0.18 | 2.04 | 2.10 | 1.30 |
 | WASP-11 b | 19 | 0.95 ± 0.16 | 0.98 | 1.04 | 1.02 |
 | HAT-P-8 b | 36 | 1.05 ± 0.13 | 1.38 | 1.35 | 1.05 |
+| Qatar-1 b | 55 | 0.94 ± 0.09 | 1.02 | 1.07 | 0.98 |
 | HAT-P-36 b | 70 | 1.08 ± 0.09 | 1.22 | 1.14 | 1.03 |
 | HAT-P-16 b | 25 | 1.01 ± 0.15 | 0.99 | 1.04 | 1.03 |
 | WASP-10 b | 36 | 1.07 ± 0.13 | 1.11 | 0.96 | 1.01 |
@@ -679,12 +696,12 @@ Agreement with the literature is a check, not proof that the quoted errors are r
 ![Injection-recovery](figures/checks/injection_recovery.png)
 
 **Established:**
-- Transit times are unbiased: the mean time pull is +0.03 over 1290 injected transits (28 planets).
-- Pooled over all planets, the transit-time errors are about 25% too small: the pull std is 1.21 (1.21 for the first 26, 1.22 for the first 24, 1.24 for the first 21, 1.25 for the first 18, 1.27 for the first 15).
+- Transit times are unbiased: the mean time pull is +0.02 over 1800 injected transits (39 planets).
+- Pooled over all planets, the transit-time errors are about 20% too small: the pull std is 1.20 (1.21 for the first 28, 1.21 for the first 26, 1.22 for the first 24, 1.24 for the first 21, 1.25 for the first 18, 1.27 for the first 15).
 - For WASP-33 b (pulsations) the time errors are 2.4× too small, even after the per-transit χ² scaling. The errors on Rp/Rs and P are also about 2× too small there (pull rms 2.0 and 2.05).
 
 **Likely:**
-- A small shape bias: mean pulls −0.19 (Rp/Rs), +0.12 (a/Rs) and −0.08 (b) over 112 injections (28 planets). These injections are not independent (4 per planet share noise and truth), so this is not yet significant. If real, it is a fraction of 1σ.
+- A small shape bias: mean pulls −0.14 (Rp/Rs), +0.17 (a/Rs) and −0.13 (b) over 156 injections (39 planets). These injections are not independent (4 per planet share noise and truth), so this is not yet significant. If real, it is a fraction of 1σ.
 - The pooled time-error excess is driven by a few planets. In the others the pulls are consistent with 1.
 
 **Hypothesis:** β is a poor predictor of the timing errors (correlation r = 0.51). HAT-P-20 b and WASP-28 b have β ≈ 1.8–2.4 also out of transit, so it is not a model mismatch, yet their time pulls are ≈ 1 or below. Two possible reasons:
