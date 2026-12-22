@@ -6,8 +6,11 @@ Aim: volume with speed. The complete pool: the 7 analysed first (chosen from the
 rule (23 drawn first, then the 11 left in the pool, decided 2026-12-20; selection/CRITERIA.md,
 selection/sample.csv; analyse in draw order, 3 per batch). 41 planets in all (WASP-18 b is the pilot, outside the pool). Planets are grouped
 afterwards by planet/star properties, never by timing results. The series should end as a homogeneous
-catalogue of TESS transit times (2019–2026) that is useful to others (Zenodo DOI; a Research Note only if
-something stands out).
+catalogue of TESS transit times (2019–2026), frozen as v1.0 in the GitHub repo.
+- Purpose (decided 2026-12-23): show my work to possible employers, not publish science. No Zenodo DOI, no
+  Research Note, no LICENSE needed (optional, my choice). Spend effort on what an employer sees: the README
+  as a landing page (what I did, tools, 2-3 key figures), clean code, the January posts. Scientific rigour
+  stays exactly as strict.
 - After each batch of 3: tell me what was made, write the teaching doc per planet, and extend the physics &
   maths study doc (https://claude.ai/artifact/FkxLYDMPGnCd9r2rd2bBm3) with any new concept. The study doc is
   for my own learning, not the portfolio. From 2026-12-20: that doc stays as it is; new concepts go to a list
