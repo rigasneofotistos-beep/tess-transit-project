@@ -162,10 +162,16 @@ def transit_times(t, f, e, T0, P, k, a, b, f0, u1, u2, half, need, cadence_s,
     return np.array(out).reshape(-1, 3)
 
 
+TIME_SYSTEMS_OK = ("BJD_TDB", "BJD TDB", "BJD_TT")
+
+
 def load_literature_times(path, system):
     """Published mid-transit times from an Ivshina & Winn (2022) table4-style CSV.
 
-    Keeps BJD_TDB rows only and drops rows marked "This work" (their own TESS times: we measure TESS ourselves).
+    Keeps the time systems the selection rule counts (selection/CRITERIA.md, criterion 4): BJD_TDB, "BJD TDB"
+    (same system, other spelling) and BJD_TT (TT - TDB < 2 ms, negligible against errors of seconds). Until v1.0
+    only "BJD_TDB" was kept, so 46 valid rows were dropped (fixed for the v1.0 freeze). HJD and plain "BJD"
+    rows are not used. Rows marked "This work" (their own TESS times: we measure TESS ourselves) are dropped.
     Returns (t_mid in BTJD = BJD_TDB - 2457000, error [d], reference) arrays.
     """
     import pandas as pd
@@ -175,9 +181,9 @@ def load_literature_times(path, system):
         raise ValueError(f"No rows for system {system!r} in {path}")
     ref = s["Reference"].astype(str).str.strip()
     own_tess = ref == "This work"
-    tdb = s["Time System"] == "BJD_TDB"
+    tdb = s["Time System"].isin(TIME_SYSTEMS_OK)
     print(f"Literature times for {system}: {len(s)} rows | dropped {own_tess.sum()} 'This work' (TESS) | "
-          f"dropped {np.sum(~tdb & ~own_tess)} not in BJD_TDB")
+          f"dropped {np.sum(~tdb & ~own_tess)} not in BJD_TDB/BJD_TT")
     s = s[~own_tess & tdb]
     return (s["T_mid"].to_numpy(float) - 2457000.0, s["Uncertainty (days)"].to_numpy(float),
             s["Reference"].astype(str).to_numpy())
