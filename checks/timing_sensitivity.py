@@ -24,7 +24,10 @@ PLANETS = {"wasp-19": "WASP-019", "wasp-4": "WASP-004", "wasp-12": "WASP-012", "
            "ogle-tr-113": "OGLE-TR-113", "kelt-16": "KELT-16", "xo-2n": "XO-2N",
            "wasp-5": "WASP-005", "xo-5": "XO-5", "xo-1": "XO-1",
            "tres-5": "TrES-5", "ogle-tr-56": "OGLE-TR-056", "wasp-104": "WASP-104",
-           "corot-2": "CoRoT-02", "wasp-11": "WASP-011"}
+           "corot-2": "CoRoT-02", "wasp-11": "WASP-011",
+           "hat-p-8": "HAT-P-08", "qatar-1": "Qatar-1", "hat-p-36": "HAT-P-36", "hat-p-16": "HAT-P-16",
+           "wasp-10": "WASP-010", "wasp-41": "WASP-041", "hat-p-23": "HAT-P-23", "wasp-48": "WASP-048",
+           "tres-3": "TrES-3", "tres-2": "TrES-2A", "hat-p-5": "HAT-P-05"}
 
 
 def fit(E, T, Te):

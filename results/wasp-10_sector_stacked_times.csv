@@ -1,0 +1,3 @@
+sector,n_transits,mid_epoch,shift_min,err_min,pred_sigma_min,dchi2_transit_vs_flat
+56,9,1776.0000,-4.0608,0.1529,0.5312,67401.4136799216
+83,8,2014.0000,-4.7808,0.1853,0.6122,47659.33964486749

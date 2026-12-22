@@ -1,4 +1,4 @@
-r"""Run: .venv\Scripts\python.exe checks\shape_second_sector.py [hat-p-20] [wasp-36] [wasp-28] [xo-3] [wasp-46] [wasp-33] [wasp-2] [wasp-1] [kelt-3] [corot-5] [xo-4] [ogle-tr-113] [kelt-16] [xo-2n] [wasp-5] [xo-5] [xo-1] [tres-5] [ogle-tr-56] [wasp-104] [corot-2] [wasp-11]
+r"""Run: .venv\Scripts\python.exe checks\shape_second_sector.py [hat-p-20] [wasp-36] [wasp-28] [xo-3] [wasp-46] [wasp-33] [wasp-2] [wasp-1] [kelt-3] [corot-5] [xo-4] [ogle-tr-113] [kelt-16] [xo-2n] [wasp-5] [xo-5] [xo-1] [tres-5] [ogle-tr-56] [wasp-104] [corot-2] [wasp-11] [hat-p-8 ... hat-p-5]
 
 Transit shape (Stages 1-7) in a second, independent sector, to tell a sector-specific problem from a real
 disagreement with the literature. Same Config as the planet notebook except the sector. Not tuned: the result
@@ -67,6 +67,17 @@ SECOND = {  # slug: (notebook, second sector, reason)
     "wasp-104": ("planets/WASP-104b.ipynb", 46, "the next sector"),
     "corot-2": ("planets/CoRoT-2b.ipynb", 81, "the next sector"),
     "wasp-11": ("planets/WASP-11b.ipynb", 58, "the next sector"),
+    "hat-p-8": ("planets/HAT-P-8b.ipynb", 83, "the only other 120-s sector"),
+    "qatar-1": ("planets/Qatar-1b.ipynb", 21, "the next sector"),
+    "hat-p-36": ("planets/HAT-P-36b.ipynb", 49, "the next sector"),
+    "hat-p-16": ("planets/HAT-P-16b.ipynb", 57, "the next sector"),
+    "wasp-10": ("planets/WASP-10b.ipynb", 83, "the only other 120-s sector"),
+    "wasp-41": ("planets/WASP-41b.ipynb", 37, "the next sector"),
+    "hat-p-23": ("planets/HAT-P-23b.ipynb", 55, "the next sector"),
+    "wasp-48": ("planets/WASP-48b.ipynb", 26, "the next sector"),
+    "tres-3": ("planets/TrES-3b.ipynb", 26, "the next sector"),
+    "tres-2": ("planets/TrES-2b.ipynb", 40, "the next sector"),
+    "hat-p-5": ("planets/HAT-P-5b.ipynb", 40, "the next sector"),
 }
 for slug, (nb, sec, why) in SECOND.items():
     CONFIGS[slug] = replace(notebook_config(ROOT / nb), sector=sec)
