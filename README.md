@@ -12,10 +12,13 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 
 **Tools:** Python 3.12, NumPy, SciPy (`curve_fit`), emcee (MCMC), lightkurve and astropy (TESS data from MAST), astroquery (Gaia), pandas, Matplotlib, Jupyter, pytest (12 tests), Git. Core code: [`tess_pipeline.py`](tess_pipeline.py) (~730 lines, 8 stages from raw light curve to transit times), 12 check scripts in [`checks/`](checks/).
 
-| Transit model fit | Orbital decay of WASP-12 b | Are the error bars right? |
-|---|---|---|
-| ![WASP-19 b transit fit](figures/wasp-19/s7_transit_fit.png) | ![WASP-12 b O − C](figures/wasp-12/s8_multisector_oc.png) | ![Injection-recovery](figures/checks/injection_recovery.png) |
-| WASP-19 b, one TESS sector: 2-min data, limb-darkened model from MCMC, residuals | Published times (grey) + TESS (blue): the period shrinks by 31 ms per year | Transits injected into real TESS noise: times unbiased, errors ~20% small |
+![WASP-12 b O − C](figures/wasp-12/s8_multisector_oc.png)
+*Orbital decay of WASP-12 b: published transit times (grey) and TESS (blue) fall on a parabola, the period shrinks by 31 ms per year. Right: TESS alone.*
+
+| Transit model fit | Are the error bars right? |
+|---|---|
+| ![WASP-19 b transit fit](figures/wasp-19/s7_transit_fit.png) | ![Injection-recovery](figures/checks/injection_recovery.png) |
+| WASP-19 b, one TESS sector: 2-min data, limb-darkened model from MCMC, residuals | Transits injected into real TESS noise: times unbiased, errors ~20% too small |
 
 ## All planets
 
