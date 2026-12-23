@@ -7,7 +7,7 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [WASP-18 b](#wasp-18-b) | `01_first_lightcurve.ipynb` | Rp/Rs, a/Rs, b within 0.5σ of Deline et al. (2025) |
 | [WASP-19 b](#wasp-19-b) | `03_WASP19b_pipeline.ipynb`, `planets/WASP-19b.ipynb` | TESS alone (205 times): no decay (−2.4 ± 2.8 ms/yr); with published times a period change that is not robust |
 | [WASP-12 b](#wasp-12-b--validation) | `planets/WASP-12b.ipynb` | Known decay recovered: −31.2 ± 0.8 ms/yr (literature −29.8 ± 0.9) |
-| [WASP-4 b](#wasp-4-b--a-period-change-cause-disputed) | `planets/WASP-4b.ipynb` | Period decreasing (−4.8 ± 0.3 ms/yr, ΔBIC 253); cause not decided by timing |
+| [WASP-4 b](#wasp-4-b--a-period-change-cause-disputed) | `planets/WASP-4b.ipynb` | Period decreasing (−4.8 ± 0.3 ms/yr, ΔBIC 260); cause not decided by timing |
 | [WASP-43 b](#wasp-43-b--the-null-test) | `planets/WASP-43b.ipynb` | No period change (−0.4 ± 0.2 ms/yr), as expected |
 | [HAT-P-12 b](#hat-p-12-b--a-longer-period-32-d) | `planets/HAT-P-12b.ipynb` | No period change (−1.1 ± 3.5 ms/yr) |
 | [TrES-1 b](#tres-1-b) | `planets/TrES-1b.ipynb` | Period likely decreasing (−12.9 ± 1.9 ms/yr, ΔBIC 40), but not robust (ΔBIC 6.0 with errors scaled) |
@@ -15,7 +15,7 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [WASP-36 b](#wasp-36-b) | `planets/WASP-36b.ipynb` | No period change (1.2 ± 1.7 ms/yr); TESS Rp/Rs 5% smaller than Smith et al. (2012), 5σ, in two sectors |
 | [WASP-3 b](#wasp-3-b) | `planets/WASP-3b.ipynb` | No period change (−0.8 ± 1.5 ms/yr); shape within 3σ of Southworth (2011) |
 | [WASP-28 b](#wasp-28-b) | `planets/WASP-28b.ipynb` | No period change (−12 ± 13 ms/yr); shape agrees with Anderson et al. (2015) in Sector 70, Sector 42 is off by 2.5σ in Rp/Rs |
-| [XO-3 b](#xo-3-b) | `planets/XO-3b.ipynb` | No period change (6.5 ± 5.6 ms/yr), against a published decay claim; TESS Rp/Rs 3–5% smaller than Winn et al. (2008), 4–6σ, in two sectors |
+| [XO-3 b](#xo-3-b) | `planets/XO-3b.ipynb` | No period change from TESS and most published times; the full-set result (−26 ± 5 ms/yr, ΔBIC 21) rests on one Spitzer time (18σ); far from a published decay claim (≈ −196 ms/yr); TESS Rp/Rs 3–5% smaller than Winn et al. (2008), 4–6σ, in two sectors |
 | [WASP-46 b](#wasp-46-b) | `planets/WASP-46b.ipynb` | ΔBIC 148 for an *increasing* period, driven by published times that scatter far beyond their errors; not robust (ΔBIC 5 with errors scaled) |
 | [WASP-33 b](#wasp-33-b) | `planets/WASP-33b.ipynb` | Pulsating A star (reduced χ² 37 without a pulsation model); no period change (−2.2 ± 1.1 ms/yr, ΔBIC 0); Rp/Rs 4σ below a no-gravity-darkening fit of the same data, but within 1σ of three other analyses |
 | [WASP-2 b](#wasp-2-b) | `planets/WASP-2b.ipynb` | No period change (4.1 ± 3.6 ms/yr); TESS Rp/Rs 2.5–3.6% smaller than Southworth et al. (2010), 3–4σ, in two sectors; an uncatalogued close companion explains only part of it |
@@ -26,7 +26,7 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [OGLE-TR-113 b](#ogle-tr-113-b) | `planets/OGLE-TR-113b.ipynb` | 94% of the aperture light is from other stars: Rp/Rs 4–5σ above the literature; single transits too noisy to time, so the pipeline's "period change" (ΔBIC 147) is spurious; sector-stacked times show none |
 | [KELT-16 b](#kelt-16-b) | `planets/KELT-16b.ipynb` | Shape agrees with Oberst et al. (2017) within 0.8σ in two sectors; dP/dt = −17 ± 8 ms/yr (2.2σ, ΔBIC 0.5): not a detection |
 | [XO-2N b](#xo-2n-b) | `planets/XO-2Nb.ipynb` | Shape agrees within 1.6σ in two sectors; no period change with TESS (7.6 ± 5.5 ms/yr), against a published decay claim (−13 ± 2 ms/yr) |
-| [WASP-5 b](#wasp-5-b) | `planets/WASP-5b.ipynb` | Shape agrees within 1.7σ in two sectors; no period change over 20 years (0.7 ± 1.2 ms/yr) |
+| [WASP-5 b](#wasp-5-b) | `planets/WASP-5b.ipynb` | Shape agrees within 1.7σ in two sectors; no period change over 20 years (0.3 ± 1.1 ms/yr) |
 | [XO-5 b](#xo-5-b) | `planets/XO-5b.ipynb` | TESS prefers a more central transit (b 0.24 vs 0.55, 1.7σ) in both sectors; no period change |
 | [XO-1 b](#xo-1-b) | `planets/XO-1b.ipynb` | Rp/Rs 2.5% smaller than Torres et al. (2008) (−4.3σ, −2.0σ); weak period trend (ΔBIC 6.3) that goes away with scaled errors |
 | [TrES-5 b](#tres-5-b) | `planets/TrES-5b.ipynb` | Shape agrees with Maciejewski et al. (2016) within 1.8σ in two sectors; a published time 81 min off drives a "period change" (ΔBIC 14.3) that falls below ΔBIC 10 without it |
@@ -45,6 +45,8 @@ Transit analyses of hot Jupiters from public NASA TESS data, written from scratc
 | [TrES-3 b](#tres-3-b) | `planets/TrES-3b.ipynb` | Grazing transit (b = 0.88); no period change (0.6 ± 0.9 ms/yr without outliers); one published time is ~14 h off (+1434σ) |
 | [TrES-2 b](#tres-2-b) | `planets/TrES-2b.ipynb` | Shape within 1.5σ of Holman et al. (2007) in S26; Gaia DR4 resolves the known 1.2″ companion; no period change (−3.6 ± 1.5 ms/yr) |
 | [HAT-P-5 b](#hat-p-5-b) | `planets/HAT-P-5b.ipynb` | Shape within 1.1σ of Bakos et al. (2007); no period change (4.1 ± 4.4 ms/yr) |
+
+**Catalogue v1.0 (2026-12-23):** all 40 pool planets re-run with one frozen pipeline (git tag `v1.0`); every TESS transit time in one table, one row per planet with shape, ephemeris, timing fits and checks: [`catalogue/`](catalogue/README.md). The re-run reproduced every stored result to the last digit except where the v1.0 loader fix added published BJD_TT / "BJD TDB" times (WASP-4 b, WASP-5 b, XO-3 b; see their sections).
 
 **Setup:** Python 3.12, `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`.
 
@@ -156,7 +158,7 @@ From here on every planet runs through `tess_pipeline.py`; a notebook in `planet
 | Planet | P [d] | Shape sector | Shape vs literature | TESS times (span) | dP/dt TESS only [ms/yr] | + published times (span) | dP/dt all [ms/yr] | ΔBIC |
 |---|---|---|---|---|---|---|---|---|
 | WASP-12 b | 1.09 | 20 | all ≤ 0.4σ (Wong et al. 2022) | 119 (3.9 yr) | −24.0 ± 13.1 | 226 (15.8 yr) | **−31.2 ± 0.8** | **1433** |
-| WASP-4 b | 1.34 | 2 | all ≤ 0.7σ (Turner et al. 2022) | 120 (8.0 yr) | −0.3 ± 3.9 | 183 (18.9 yr) | −4.8 ± 0.3 | 253 |
+| WASP-4 b | 1.34 | 2 | all ≤ 0.7σ (Turner et al. 2022) | 120 (8.0 yr) | −0.3 ± 3.9 | 195 (18.9 yr) | −4.8 ± 0.3 | 260 |
 | WASP-43 b | 0.81 | 9 | a/Rs, b, i 2.8–2.9σ (Davoudi et al. 2021) | 136 (7.0 yr) | −0.8 ± 1.6 | 253 (15.2 yr) | −0.4 ± 0.2 | −2.3 |
 | HAT-P-12 b | 3.21 | 23 | all ≤ 1.3σ (Hartman et al. 2009) | 22 (4.1 yr) | +43 ± 81 | 69 (13.9 yr) | −1.1 ± 3.5 | −4.1 |
 
@@ -166,7 +168,7 @@ From here on every planet runs through `tess_pipeline.py`; a notebook in `planet
 |---|---|---|---|---|
 | WASP-12 b | −31.2 ± 0.8 | −31.2 ± 0.9 (ΔBIC 1204) | −31.2 ± 0.8 (none) | −31.4 ± 2.6 |
 | WASP-19 b | −3.8 ± 0.3 | −3.8 ± 0.4 (ΔBIC 65) | −2.8 ± 0.4 (4 removed) | −0.6 ± 1.3 |
-| WASP-4 b | −4.8 ± 0.3 | −4.8 ± 0.4 (ΔBIC 137) | −4.8 ± 0.3 (none) | −8.2 ± 1.0 |
+| WASP-4 b | −4.8 ± 0.3 | −4.8 ± 0.4 (ΔBIC 146) | −4.8 ± 0.3 (none) | −8.2 ± 1.0 |
 | WASP-43 b | −0.4 ± 0.2 | −0.4 ± 0.5 (ΔBIC −4.8) | −0.8 ± 0.2 (10 removed) | +3.1 ± 0.8 |
 | HAT-P-12 b | −1.1 ± 3.5 | −1.1 ± 7.3 (ΔBIC −4.2) | +1.2 ± 3.7 (4 removed) | −7.7 ± 11.3 |
 
@@ -176,7 +178,7 @@ Only WASP-12 b gives the same answer in every variant. That is what a real, stea
 The one hot Jupiter with well-established orbital decay (Wong et al. 2022: −29.81 ± 0.94 ms/yr). TESS alone (3.9 yr) gives a consistent but non-significant value; with the published times since 2008 the pipeline finds −31.2 ± 0.8 ms/yr (1.1σ from Wong et al.). The decay test is validated. On this planet a wide fit window (±2.5 × T14) left a 6.6σ curvature in the residuals, probably from the planet's phase curve; the default window is now ±1.5 × T14 (`checks/wasp12_window_test.py`).
 
 ### WASP-4 b — a period change, cause disputed
-The combined data show a decreasing period (ΔBIC = 253), but a quadratic ephemeris does not fit well (reduced χ² = 1.82, with no single outlier), and TESS alone over 8 years shows no curvature (−0.3 ± 3.9 ms/yr, 1.8σ from Turner et al.'s −7.33 ± 0.71). Published work is split between orbital decay (Turner et al. 2022; Baştürk et al. 2025) and a light-travel-time effect from a distant companion seen in radial velocities (Winn & Stefánsson 2025). Transit times alone cannot separate these; I report the period change, not its cause.
+The combined data show a decreasing period (ΔBIC = 260), but a quadratic ephemeris does not fit well (reduced χ² = 1.75, with no single outlier), and TESS alone over 8 years shows no curvature (−0.3 ± 3.9 ms/yr, 1.8σ from Turner et al.'s −7.33 ± 0.71). Published work is split between orbital decay (Turner et al. 2022; Baştürk et al. 2025) and a light-travel-time effect from a distant companion seen in radial velocities (Winn & Stefánsson 2025). Transit times alone cannot separate these; I report the period change, not its cause.
 
 ### WASP-43 b — the null test
 An early claim of orbital decay was later ruled out (Garai et al. 2021: −0.6 ± 1.2 ms/yr). The pipeline agrees: no significant period change with TESS alone or with the published times. The transit shape (Sector 9) differs from Davoudi et al. (2021) by 2.9σ in a/Rs and i, but agrees with Garai et al. (2021: a/Rs = 4.733, i = 81.68°); the two published analyses disagree with each other at that level. Ten published times lie more than 5σ from the ephemeris (reported in the notebook, kept), and the combined fit has reduced χ² ≈ 4: several published timing errors (1–2 s) are probably too small.
@@ -222,7 +224,7 @@ From here on the planets are not chosen by me. `selection/CRITERIA.md` (written 
 | 2 | WASP-36 b | 1.54 | 5959 | 8 | Rp/Rs −5.5σ; others 2.0–2.6σ (Smith et al. 2012) | 62 (7.0 yr) | −10 ± 14 | 112 (15.1 yr) | 1.2 ± 1.7 | −4.2 |
 | 3 | WASP-3 b | 1.85 | 6400 | 26 | Rp/Rs 0.9σ; a/Rs, b, i 2.7–3.0σ (Southworth 2011) | 78 (4.2 yr) | −17 ± 20 | 157 (17.5 yr) | −0.8 ± 1.5 | −4.8 |
 | 4 | WASP-28 b | 3.41 | 6150 | 42 | Rp/Rs +2.5σ; others ≤ 0.8σ (Anderson et al. 2015) | 16 (3.8 yr) | 164 ± 172 | 41 (15.6 yr) | −12 ± 13 | −2.9 |
-| 5 | XO-3 b | 3.19 | 6429 | 19 | Rp/Rs −3.9σ; others ≤ 0.6σ (Winn et al. 2008) | 20 (5.0 yr) | 76 ± 57 | 52 (21.0 yr) | 6.5 ± 5.6 | −2.6 |
+| 5 | XO-3 b | 3.19 | 6429 | 19 | Rp/Rs −3.9σ; others ≤ 0.6σ (Winn et al. 2008) | 20 (5.0 yr) | 76 ± 57 | 54 (21.0 yr) | [−26.0 ± 5.2] | [21.0] |
 | 6 | WASP-46 b | 1.43 | 5620 | 1 | Rp/Rs −2.6σ; others ≤ 0.3σ (Ciceri et al. 2016) | 138 (8.0 yr) | 14 ± 10 | 192 (16.0 yr) | +15.7 ± 1.3 | 148 |
 | 7 | WASP-33 b | 1.22 | 7166 | 18 | Rp/Rs −4.3σ; others ≤ 0.8σ (Kálmán et al. 2022, no gravity darkening) | 51 (5.0 yr) | −0.3 ± 9.6 | 80 (17.7 yr) | −2.2 ± 1.1 | 0.1 |
 | 8 | WASP-2 b | 2.15 | 5150 | 54 | Rp/Rs −3.9σ; others ≤ 0.7σ (Southworth et al. 2010) | 12 (2.1 yr) | 170 ± 2470 | 41 (17.9 yr) | 4.1 ± 3.6 | −2.4 |
@@ -233,7 +235,7 @@ From here on the planets are not chosen by me. `selection/CRITERIA.md` (written 
 | 13 | OGLE-TR-113 b | 1.43 | 4790 | 63 | Rp/Rs +4.1σ; others ≤ 1.1σ (Hoyer et al. 2016) | 47 (2.9 yr), **unreliable** | (3250 ± 1580) | 69 (23.9 yr) | (−32 ± 3) | (147) |
 | 14 | KELT-16 b | 0.97 | 6236 | 15 | all ≤ 0.5σ (Oberst et al. 2017) | 65 (3.0 yr) | −21 ± 44 | 89 (7.3 yr) | −17.3 ± 7.7 | 0.5 |
 | 15 | XO-2N b | 2.62 | 5332 | 20 | Rp/Rs +1.6σ; others ≤ 0.4σ (Crouzet et al. 2012) | 24 (3.1 yr) | 302 ± 177 | 51 (18.1 yr) | 7.6 ± 5.5 | −2.0 |
-| 16 | WASP-5 b | 1.63 | 5700 | 2 | all ≤ 1.7σ (Southworth et al. 2009) | 87 (7.9 yr) | 14.8 ± 8.9 | 112 (20.0 yr) | 0.7 ± 1.2 | −4.4 |
+| 16 | WASP-5 b | 1.63 | 5700 | 2 | all ≤ 1.7σ (Southworth et al. 2009) | 87 (7.9 yr) | 14.8 ± 8.9 | 123 (20.0 yr) | 0.3 ± 1.1 | −4.7 |
 | 17 | XO-5 b | 4.19 | 5510 | 47 | Rp/Rs −2.4σ; others ≤ 1.7σ (Burke et al. 2008) | 8 (1.0 yr) | −4800 ± 27500 | 34 (19.1 yr) | 21 ± 15 | −1.5 |
 | 18 | XO-1 b | 3.94 | 5750 | 24 | Rp/Rs −4.3σ; others ≤ 0.9σ (Torres et al. 2008) | 8 (2.1 yr) | −410 ± 5150 | 102 (18.0 yr) | −9.8 ± 3.0 | 6.3 |
 | 19 | TrES-5 b | 1.48 | 5171 | 41 | all ≤ 1.3σ (Maciejewski et al. 2016) | 123 (3.3 yr) | −232 ± 72 | 179 (14.9 yr) | −8.1 ± 1.8 | 14.3 |
@@ -253,7 +255,7 @@ From here on the planets are not chosen by me. `selection/CRITERIA.md` (written 
 | 33 | TrES-2 b | 2.47 | 5850 | 26 | all ≤ 1.5σ (Holman et al. 2007) | 92 (4.2 yr) | −16 ± 39 | 191 (18.1 yr) | −3.6 ± 1.5 | 0.2 |
 | 34 | HAT-P-5 b | 2.79 | 5960 | 26 | all ≤ 1.1σ (Bakos et al. 2007) | 54 (4.1 yr) | 8 ± 74 | 77 (17.1 yr) | 4.1 ± 4.4 | −3.5 |
 
-OGLE-TR-113 b: the per-transit TESS times and the fits built on them are shown in brackets because they are not valid (see [OGLE-TR-113 b](#ogle-tr-113-b)). OGLE-TR-56 b: no TESS result is valid; the planet is left out of the other tables. CoRoT-2 b: the dP/dt and ΔBIC of the full set are driven by the CoRoT-era times; see [CoRoT-2 b](#corot-2-b). Draw 23 was the last of the original draw; draws 24–34 complete the pool. TrES-3 b: the full-set fit is in brackets because one published time ~14 h off (+1434σ) gives χ²r 6900; without the points > 5σ the result is 0.6 ± 0.9 ms/yr (see [TrES-3 b](#tres-3-b)). Qatar-1 b: the ΔBIC 27 does not survive error scaling (ΔBIC −1.2); see [Qatar-1 b](#qatar-1-b).
+OGLE-TR-113 b: the per-transit TESS times and the fits built on them are shown in brackets because they are not valid (see [OGLE-TR-113 b](#ogle-tr-113-b)). OGLE-TR-56 b: no TESS result is valid; the planet is left out of the other tables. CoRoT-2 b: the dP/dt and ΔBIC of the full set are driven by the CoRoT-era times; see [CoRoT-2 b](#corot-2-b). Draw 23 was the last of the original draw; draws 24–34 complete the pool. XO-3 b: the full-set fit is in brackets because one Spitzer time (18σ) drives it; without it 4.5 ± 5.6 ms/yr (see [XO-3 b](#xo-3-b)). TrES-3 b: the full-set fit is in brackets because one published time ~14 h off (+1434σ) gives χ²r 6900; without the points > 5σ the result is 0.6 ± 0.9 ms/yr (see [TrES-3 b](#tres-3-b)). Qatar-1 b: the ΔBIC 27 does not survive error scaling (ΔBIC −1.2); see [Qatar-1 b](#qatar-1-b).
 
 Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 
@@ -263,7 +265,7 @@ Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 | WASP-36 b | 1.2 ± 1.7 | 1.2 ± 2.0 | 1.2 ± 1.7 (none removed) | 24 ± 17 |
 | WASP-3 b | −0.8 ± 1.5 | −0.8 ± 2.2 | −0.5 ± 1.5 (1 removed) | 8 ± 9 |
 | WASP-28 b | −12 ± 13 (χ²r 2.3) | −12 ± 20 | −12 ± 13 (none removed) | −57 ± 93 |
-| XO-3 b | 6.5 ± 5.6 (χ²r 1.7) | 6.5 ± 7.3 | 6.5 ± 5.6 (none removed) | −26 ± 109 |
+| XO-3 b | −26.0 ± 5.2 (χ²r 6.4) | −26.0 ± 13.1 (ΔBIC −0.1) | 4.5 ± 5.6 (1 removed, ΔBIC −3.3) | 172 ± 54 (χ²r 2.2) |
 | WASP-46 b | +15.7 ± 1.3 (χ²r 14.9, ΔBIC 148) | +15.7 ± 4.9 (ΔBIC 5.1) | +9.0 ± 1.6 (23 removed, ΔBIC 25) | +175 ± 8 (χ²r 42.8) |
 | WASP-33 b | −2.2 ± 1.1 (χ²r 6.6) | −2.2 ± 2.7 (ΔBIC −3.7) | −2.3 ± 1.1 (2 removed) | −0.7 ± 3.3 (χ²r 8.4) |
 | WASP-2 b | 4.1 ± 3.6 (χ²r 2.0) | 4.1 ± 5.0 | 4.1 ± 3.6 (none removed) | −10 ± 19 |
@@ -274,7 +276,7 @@ Timing sensitivity (`checks/timing_sensitivity.py`), dP/dt in ms/yr:
 | OGLE-TR-113 b | (−31.9 ± 2.6, χ²r 26, ΔBIC 147) | (−31.9 ± 13.3, ΔBIC 1.6) | (−9.7 ± 2.7, 5 removed) | −2.4 ± 5.0 (χ²r 2.2, ΔBIC −2.9) |
 | KELT-16 b | −17.3 ± 7.7 (χ²r 1.0) | −17.3 ± 7.7 | −17.3 ± 7.7 (none removed) | −17 ± 46 |
 | XO-2N b | 7.6 ± 5.5 (χ²r 3.0) | 7.6 ± 9.6 | 7.6 ± 5.5 (none removed) | −44 ± 10 (χ²r 1.8, ΔBIC 16.0) |
-| WASP-5 b | 0.7 ± 1.2 (χ²r 1.5) | 0.7 ± 1.4 | 0.7 ± 1.2 (none removed) | −16 ± 13 (χ²r 2.9) |
+| WASP-5 b | 0.3 ± 1.1 (χ²r 1.5) | 0.3 ± 1.4 | 0.3 ± 1.1 (none removed) | −5.9 ± 12.1 (χ²r 2.4) |
 | XO-5 b | 21 ± 15 (χ²r 1.1) | 21 ± 15 | 21 ± 15 (none removed) | −324 ± 152 |
 | XO-1 b | −9.8 ± 3.0 (χ²r 3.2, ΔBIC 6.3) | −9.8 ± 5.3 (ΔBIC −1.2) | −9.6 ± 3.0 (1 removed, ΔBIC 5.9) | 18 ± 11 (χ²r 3.4) |
 | TrES-5 b | −8.1 ± 1.8 (χ²r 44.5, ΔBIC 14.3) | −8.1 ± 12.2 (ΔBIC −4.7) | −7.0 ± 1.8 (2 removed, χ²r 1.3, ΔBIC 9.5) | −15.0 ± 3.6 (χ²r 146) |
@@ -391,7 +393,8 @@ A K3 dwarf with a star 1.1 mag fainter (i band) 6.9″ away, inside one TESS pix
 - **Eccentric orbit** (e ≈ 0.28). The transit model is circular; a circular fit measures the sky speed during transit, so it was expected to give a/Rs about 2.4% lower than the true value (g = (1 + e sin ω)/√(1 − e²) = 0.976; Kipping 2010), i.e. 6.90 instead of 7.07. TESS gives 7.04 ± 0.15 and 7.13 ± 0.15: consistent with both, because the literature error (0.31) is larger than the effect. b is not affected.
 - **Established:** TESS Rp/Rs = 0.0878 (S19) and 0.0865 (S59), smaller than Winn et al. (2008, z band) by 3.9σ and 5.7σ. Contamination is negligible (CROWDSAP 0.99). The two sectors differ by 2.0σ.
 - **Likely:** the published values themselves disagree (0.0906, Winn et al. 2008; 0.0915, Tsantaki et al. 2014; 0.08825 ± 0.00037, Wong et al. 2014, Spitzer 4.5 μm). TESS agrees with Wong et al. within 0.8σ (S19) and 3.0σ (S59).
-- **Timing: no period change**, 6.5 ± 5.6 ms/yr over 21 years (ΔBIC −2.6), stable in every variant. This disagrees with Yang & Wei (2022, PASP 134, 024401), who report a period derivative of −6.2 × 10⁻⁹ per orbit (decay timescale P/Ṗ = 1.4 Myr, i.e. Ṗ ≈ −6 × 10⁻⁹ ≈ −200 ms/yr) from TESS plus archival times. Their TESS times were 17.6 min earlier than an older ephemeris; here the published times lie within 19 min of the TESS linear ephemeris and a straight line fits all 52 times (χ²r 1.7). Not resolved here: which archival times and ephemeris they used. Two published times in BJD_TT (Wong et al. 2014) are not loaded: the loader keeps only rows labelled BJD_TDB, although the selection rule accepts BJD_TT too (open issue).
+- **Timing, v1.0:** with all 54 times the quadratic is preferred (−26.0 ± 5.2 ms/yr, ΔBIC 21.0), but the fit is poor (χ²r 6.4) and **one point drives it**: the Spitzer time of orbit 702 (Wong et al. 2014, BJD_TT, ± 0.43 min) lies 7.9 min (18σ) from the line through the other times. The other Spitzer time (orbit 349) is 4σ off. Without the one point > 5σ: 4.5 ± 5.6 ms/yr (ΔBIC −3.3); with errors scaled by √χ²r: ΔBIC −0.1. TESS alone: no curvature. **Established:** one published time decides the result. **Not established:** a period change. **Hypothesis:** the Spitzer time or its error is wrong, or the eccentric orbit (e ≈ 0.28) shifts timing between bands or epochs; not tested. Before v1.0 the two BJD_TT times were not loaded (loader bug, fixed), and the result was 6.5 ± 5.6 ms/yr (ΔBIC −2.6).
+- **Literature:** Yang & Wei (2022, PASP 134, 024401) report Ṗ = −6.2 × 10⁻⁹ ± 2.9 × 10⁻¹⁰ (dimensionless, "days per orbit per day" in their text; the abstract says "per orbit"), i.e. P/Ṗ = 1.4 Myr and ≈ −196 ms/yr, from TESS plus archival times. Our value, even with the Spitzer point, is far smaller. Their TESS times were 17.6 min earlier than an older ephemeris; here the published times lie within 19 min of the TESS linear ephemeris. A later study of the near-UV transit (arXiv:2605.05068, read only in summary) also finds no timing variations explained by decay. Not resolved here: which archival times and ephemeris Yang & Wei used.
 
 ### WASP-46 b
 - **Established:** shape agrees with Ciceri et al. (2016) within 0.3σ in a/Rs, b, i in both sectors; Rp/Rs is 2.6σ low in Sector 1 and 0.1σ in Sector 27 (the sectors differ by 1.8σ). CROWDSAP 0.91: 9% of the aperture flux is removed by SPOC.
@@ -516,7 +519,7 @@ WASP-2 is a K1 dwarf with a faint star 0.76″ away (Daemgen et al. 2009). That 
 ### WASP-5 b
 - **Established:** Rp/Rs = 0.1083 ± 0.0006 (S2, −1.7σ from Southworth et al. 2009) and 0.1095 ± 0.0007 (S29, −1.0σ); a/Rs, b, i within 1.5σ. Southworth et al. give no b; b = 0.397 is derived from their a/Rs and i. Triaud et al. (2010) give b = 0.37 (+0.11/−0.06), also 1.3σ from ours (0.18 ± 0.12). Crowding is negligible (CROWDSAP 0.993, 0.991).
 - **MCMC:** chain/τ 32 → 74 with 12,000 steps.
-- **Timing: no period change.** Published + TESS times over 20 years: 0.7 ± 1.2 ms/yr, ΔBIC −4.4. TESS alone (7 sectors, 7.9 yr): 14.8 ± 8.9.
+- **Timing: no period change.** Published + TESS times over 20 years: 0.3 ± 1.1 ms/yr, ΔBIC −4.7 (123 times; 0.7 ± 1.2 with 112 before the v1.0 loader fix added 11 BJD_TT times). TESS alone (7 sectors, 7.9 yr): 14.8 ± 8.9.
 - **A constant offset:** in all seven sectors the stacked TESS times are 1.6–2.2 min **earlier** than the linear ephemeris of the published times alone (χ² 75 for 7 sectors). The offset does not grow with time, so it is not a period change: the published-only ephemeris is shifted, or the published times carry a timing offset. Open; the same size as XO-2N's offset (+2 min, but later).
 
 ### XO-5 b
