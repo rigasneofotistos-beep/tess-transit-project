@@ -2,6 +2,23 @@
 
 Transit analyses of hot Jupiters from public NASA TESS data, written from scratch in Python: light-curve cleaning, detrending, period search, a custom limb-darkened transit model, MCMC uncertainties and individual transit times. Each planet is compared with published analyses, and disagreements are reported, not tuned away.
 
+## At a glance
+
+- **41 hot Jupiters analysed**; for the 40 of the pool, 2459 individual transit times from TESS sectors 1–106 (2018–2026), all measured by one frozen pipeline ([catalogue v1.0](catalogue/README.md)).
+- **Unbiased sample:** 34 of the planets were drawn by a fixed rule written before any result ([`selection/CRITERIA.md`](selection/CRITERIA.md)), not picked for being interesting.
+- **Validated:** recovers the known orbital decay of WASP-12 b (−31.2 ± 0.8 ms/yr against −29.8 ± 0.9 published) and the null result of WASP-43 b.
+- **Checked, not assumed:** 1800 transits injected into the real light curves and recovered, red-noise β, a second sector per planet, Gaia DR3/DR4 neighbours, a full seeded re-run that reproduces every stored number.
+- **Honest results:** most large period-change signals found with published times do not survive error scaling or one-point tests; each case is traced below (established / likely / hypothesis).
+
+**Tools:** Python 3.12, NumPy, SciPy (`curve_fit`), emcee (MCMC), lightkurve and astropy (TESS data from MAST), astroquery (Gaia), pandas, Matplotlib, Jupyter, pytest (12 tests), Git. Core code: [`tess_pipeline.py`](tess_pipeline.py) (~730 lines, 8 stages from raw light curve to transit times), 12 check scripts in [`checks/`](checks/).
+
+| Transit model fit | Orbital decay of WASP-12 b | Are the error bars right? |
+|---|---|---|
+| ![WASP-19 b transit fit](figures/wasp-19/s7_transit_fit.png) | ![WASP-12 b O − C](figures/wasp-12/s8_multisector_oc.png) | ![Injection-recovery](figures/checks/injection_recovery.png) |
+| WASP-19 b, one TESS sector: 2-min data, limb-darkened model from MCMC, residuals | Published times (grey) + TESS (blue): the period shrinks by 31 ms per year | Transits injected into real TESS noise: times unbiased, errors ~20% small |
+
+## All planets
+
 | Planet | Notebook | Main result |
 |---|---|---|
 | [WASP-18 b](#wasp-18-b) | `01_first_lightcurve.ipynb` | Rp/Rs, a/Rs, b within 0.5σ of Deline et al. (2025) |
