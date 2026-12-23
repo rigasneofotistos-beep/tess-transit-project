@@ -635,7 +635,10 @@ class Run:
             try:
                 l = self._download(s)
             except Exception as err:
-                print(f"Sector {s}: download failed ({err})"); continue
+                # A sector that MAST lists but that cannot be downloaded is a failure, not a skip: skipping it
+                # silently changes the result with network luck (found in the v1.0 re-run: WASP-48 b lost
+                # Sector 82 when the connection dropped, 147 instead of 156 times, with no error).
+                raise RuntimeError(f"Sector {s}: download failed after retries ({err}); re-run later") from err
             l = self._flatten(l.remove_nans().normalize(), T0r, Pr, self.mask)
             ts, fs, es = arr(l.time), arr(l.flux), arr(l.flux_err)
             g = np.isfinite(fs) & np.isfinite(es) & (es > 0)
